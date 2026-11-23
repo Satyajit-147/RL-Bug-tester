@@ -1,11 +1,19 @@
 # rl-qa-tester: an automatic game tester (Phase 1, ViZDoom)
 
-Team 19. A program that plays Doom levels by itself and reports their bugs: walls you can
-walk through, pits you can't climb out of, switches that open nothing, and so on.
+A program that plays Doom levels by itself and reports their bugs: walls you can walk through, pits you can't climb out of, switches that open nothing, and so on.
 
-To show it works, we **plant known bugs** in levels, keep a hidden **answer key**, let a
-tester play, and score its bug reports against the key: how many planted bugs it found
-(recall), and how many of its reports were real (precision).
+## Team 19 — Members
+
+| Name | Roll Number |
+|---|---|
+| Satyajit S | CS24B1102 |
+| Sanjay | CS24B1073 |
+| Karthikeyan RS | CS24B1107 |
+| Keerthivasan PB | CS24B1078 |
+
+---
+
+To show it works, we **plant known bugs** in levels, keep a hidden **answer key**, let a tester play, and score its bug reports against the key: how many planted bugs it found (recall), and how many of its reports were real (precision).
 
 Beyond finding bugs, a **Fixer loop** repairs them: QA finds a bug, the Fixer edits the
 level, QA re-tests, and a fix is kept only if the bug is gone and nothing else broke.
