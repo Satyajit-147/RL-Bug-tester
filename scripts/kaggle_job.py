@@ -39,10 +39,11 @@ def kaggle(*args: str) -> str:
     return out.stdout
 
 
-def upload_code(message: str) -> None:
+def upload_code(message: str, commit: str) -> None:
     with tempfile.TemporaryDirectory(prefix="qa_ds") as d:
         subprocess.run(["git", "-C", str(REPO), "archive", "--format=tar.gz", "-o",
                         f"{d}/code.tar.gz", "HEAD"], check=True)  # fmt: skip
+        Path(d, "commit.txt").write_text(commit + "\n")  # the notebook checks it (SETUP)
         Path(d, "dataset-metadata.json").write_text(json.dumps({
             "title": DATASET, "id": f"{USER}/{DATASET}", "licenses": [{"name": "CC0-1.0"}]}))
         kaggle("datasets", "version", "-p", d, "-m", message)
@@ -63,7 +64,14 @@ else:  # Kaggle sometimes unpacks the archive itself
     src = pathlib.Path(sorted(glob.glob("/kaggle/input/**/pyproject.toml", recursive=True))[0]).parent
     subprocess.run(["cp", "-r", f"{src}/.", str(work)], check=True)
 os.chdir(work)
-print(subprocess.run(["git", "log", "-1", "--oneline"], capture_output=True, text=True).stdout or "code unpacked")
+# A kernel attaches the dataset's newest *processed* version, which can still be the
+# previous upload: stop rather than run old code (it ran a whole job once).
+EXPECT = "__COMMIT__"
+got = [pathlib.Path(p).read_text().strip() for p in glob.glob("/kaggle/input/**/commit.txt", recursive=True)]
+if got != [EXPECT]:
+    raise SystemExit(f"code dataset holds {got or 'no commit.txt'}, expected {EXPECT}: "
+                     "the upload was not processed yet; push the kernel again (--no-upload)")
+print("code at", EXPECT)
 '''
 
 LAUNCH = '''import os, sys, time, signal, subprocess, pathlib, json
@@ -194,12 +202,12 @@ def main(argv: list[str] | None = None) -> None:
                          capture_output=True, text=True, check=True).stdout.strip()  # fmt: skip
     if not args.no_upload:
         print(f"uploading code {sha} ...", flush=True)
-        upload_code(f"code at {sha}")
+        upload_code(f"code at {sha}", sha)
     with tempfile.TemporaryDirectory(prefix="qa_k") as d:
         launch = launch_cell(waves, ["--total-steps", str(args.total_steps)]
                              if args.total_steps else [], gate)  # fmt: skip
         dry_run(launch, Path(d) / "dry")
-        nb = {"cells": [code(SETUP), code('!pip install -q -e ".[train]"'),
+        nb = {"cells": [code(SETUP.replace("__COMMIT__", sha)), code('!pip install -q -e ".[train]"'),
                         code(preflight_cell(args.cpu)), code(launch), code(SUMMARY)],
               "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python",
                                           "name": "python3"}},
