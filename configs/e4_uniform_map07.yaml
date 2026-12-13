@@ -1,0 +1,20 @@
+# E4 reset heuristic (PLAN: Experiment grid): t4_goexplore_map07.yaml with heuristic: uniform.
+# Compare with t4_goexplore_map07 (mixed) at the same budget; 3 seeds.
+run_name: e4_uniform_map07
+agent: goexplore
+total_steps: 1_000_000
+n_envs: 4            # a CPU session has 4 cores; each worker keeps its own archive
+seed: 0
+maps:
+  variant: buggy
+  curriculum:
+    - {until: 1_000_000, maps: [MAP07], weights: [1.0]}
+reward:
+  alpha: 0.5
+goexplore:
+  p_reset: 0.5
+  horizon: 500
+  heuristic: uniform
+  productivity_guard: true
+  max_cells: 20_000
+  repeat: 0.9
