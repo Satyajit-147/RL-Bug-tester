@@ -1,0 +1,25 @@
+# E3 alpha sweep (PLAN: Experiment grid): T3b (PPO + curiosity + Bug Book) on MAP07 with
+# alpha = 0.0, otherwise identical to t3b_map07.yaml (alpha 0.5) and t3a_map07.yaml (alpha 1),
+# which supply the other two points of the sweep. 600k steps, 3 seeds.
+run_name: e3_alpha0_map07
+agent: ppo
+total_steps: 600_000
+n_envs: 2
+seed: 0
+device: auto
+ckpt_every: 100_000
+metrics_every: 10_000
+maps:
+  variant: buggy
+  curriculum:
+    - {until: 600_000, maps: [MAP07], weights: [1.0]}
+reward:
+  alpha: 0.0
+  adversarial:
+    novelty_scale: 0.05   # as in t3b_map07.yaml (D44)
+eval:
+  every: 200_000
+  episodes: 5
+  final_episodes: 10
+  maps: [MAP07]
+  variant: buggy
