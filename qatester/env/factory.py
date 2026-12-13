@@ -76,7 +76,8 @@ def map_names(st: list[Stage]) -> set[str]:
 
 def make_env(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage],
              coverage: Mapping[str, CoverageTracker] | None, queue: Any,
-             rank: int, record_dir: Path | None, initial_steps: int = 0) -> CurriculumEnv:  # fmt: skip
+             rank: int, record_dir: Path | None, initial_steps: int = 0,
+             track_recipe: bool = False) -> CurriculumEnv:  # fmt: skip
     """Worker `rank`'s env. Seeds derive from the run seed, so workers differ.
 
     Workers start their engines a moment apart: two ViZDoom instances starting in the
@@ -91,7 +92,7 @@ def make_env(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage],
         e.cfg_path, GroundTruth.load(e.groundtruth_path),
         coverage.get(first) if coverage else None, queue, seed, record_dir,
         reward_cfg=cfg.reward.to_reward_config(), oracle_cfg=cfg.oracle_config(),
-        trace_policy=cfg.trace_policy, map_name=first,
+        trace_policy=cfg.trace_policy, map_name=first, track_recipe=track_recipe,
     )  # fmt: skip
     return CurriculumEnv(env, entries, st, coverage, cfg.n_envs, rng, initial_steps)
 

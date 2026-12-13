@@ -64,6 +64,9 @@ class Finding:
     confidence: float
     evidence: dict[str, Any]
     demo_path: Path | None = None
+    # Go-Explore only (D52): how to play the episode again from the map start, as the
+    # env's recipe (game seed, actions and save points, the tic the oracles began at).
+    replay: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)

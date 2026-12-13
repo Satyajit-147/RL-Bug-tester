@@ -46,13 +46,16 @@ def _worker(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage],
     exit_on_sigterm()
     # No demos for Go-Explore: a demo only replays from the map start, and in a process
     # that has recorded one, ViZDoom freezes the game clock after every load (D46).
-    env = make_env(cfg, entries, st, coverage, queue, rank,
-                   None if cfg.agent == "goexplore" else record_dir)  # fmt: skip
+    # Its env keeps recipes instead, which the report turns into demos (D52).
+    ge_run = cfg.agent == "goexplore"
+    env = make_env(cfg, entries, st, coverage, queue, rank, None if ge_run else record_dir,
+                   track_recipe=ge_run)  # fmt: skip
     if cfg.agent == "goexplore":
         g = cfg.goexplore
         ge = GoExplore(g.p_reset, g.horizon, g.heuristic, g.productivity_guard, g.max_cells,
                        g.repeat, patience=g.patience, patience_min_resets=g.patience_min_resets,
-                       patience_max_steps=g.patience_max_steps)  # fmt: skip
+                       patience_max_steps=g.patience_max_steps,
+                       layer_novelty=g.layer_novelty)  # fmt: skip
         try:
             episodes = [{"rank": rank, **e}
                         for e in ge.run(env, steps, np.random.default_rng([cfg.seed, rank, 1]))]

@@ -91,6 +91,16 @@ def emit_reports(cfg: RunConfig, run_id: str, run_dir: Path, entries: Mapping[st
     for name in sorted(names):
         e = entries[name]
         dest = cfg.results_dir / run_id / name
+        repro = None
+        if cfg.agent == "goexplore":  # its findings carry recipes, not demos (D52)
+            from qatester.replay import reproduce
+
+            truth = GroundTruth.load(e.groundtruth_path)
+
+            def repro(f: Mapping[str, Any], out_demo: Path, e: MapEntry = e,
+                      truth: GroundTruth = truth, name: str = name) -> bool:  # fmt: skip
+                return reproduce(e.cfg_path, truth, name, dict(f), out_demo, cfg.oracle_config())
+
         build_report(
             run_id=run_id, map_name=name,
             findings=[f for f in findings if f["map"] == name],
@@ -100,7 +110,7 @@ def emit_reports(cfg: RunConfig, run_id: str, run_dir: Path, entries: Mapping[st
             truth=GroundTruth.load(e.groundtruth_path), spec=load_spec(e.spec_path),
             meta=meta, out_dir=dest, wad_path=wad_of(e.cfg_path),
             eps=cfg.report.dbscan_eps_mu, min_samples=cfg.report.dbscan_min_samples,
-            weights=cfg.report.severity_weights, temperature=temperature,
+            weights=cfg.report.severity_weights, temperature=temperature, reproduce=repro,
         )  # fmt: skip
         out[name] = dest / "report.html"
     return out

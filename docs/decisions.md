@@ -964,6 +964,46 @@ The other 7 kept fixes were real: 3 switch tags restored, 2 pits raised, a telep
 pair moved back to its room centres, and an over-cap pickup changed to a stimpack (not
 the original medikit, but no longer over the cap).
 
+## 2026-12-13 — Pending work: replays, puzzle levels, E3-E7, calibration
+
+### D52. Go-Explore findings get demos: recipes replayed from the map start
+STATUS "Known limitations" 2: Go-Explore findings had no demo, since a .lmp replays only
+from the map start and a process that recorded one freezes the clock after a load (D46).
+**Measured first** (scratch probes on MAP02/03/05/07): replaying Go-Explore's actions
+from the map start does not land in the same state. `save()` itself advances the game
+2 tics with the last action's buttons still held (measured: tic 94 before a save, 96
+after), and even repeating the exact save/load sequence with the same seeds matched only
+2 of 12 chains bit for bit. So an exact replay is not on offer; a verified one is.
+**What is built.** With `track_recipe` (Go-Explore workers only) the env keeps the ops
+that led to the current state from a new episode: the game seed, each action, and a
+marker at each save. An archive entry keeps the recipe of its save, and a run loaded
+from it continues that recipe, so every finding carries one (`Finding.replay`; the
+cross-episode `unreachable` family has no single episode and gets none). When the
+report has no demo for a cluster, `qatester.replay.reproduce` plays the recipe of the
+representative (then up to 2 more members) in a recording env, holding the last
+buttons for 2 tics at each save marker, and runs the oracles over the replayed records
+from the tic the original run began at. The .lmp is kept only if the same family and
+kind fire within 128 mu (the scoring radius); the report says the demo is a replay from
+the map start. No detector changed.
+**Result** (5 hand-made maps, 60k steps each, patience 0.1): 9 of 12 reports now have
+a demo (0 before). Each of the 9 .lmp files, replayed on its own by
+`replay.replay_records` through the oracles, shows its bug again. Without one: an
+`unreachable` report (no single episode, by nature), a `confined` softlock (a 6,000-step
+patient run drifts too far over many save/load hops) and one of four trap reports on
+MAP02. Regression test: `test_goexplore_reports_come_with_a_demo_that_shows_the_bug_again`.
+
+### D53. Layer novelty for puzzle levels (optional, off by default)
+STATUS "Known limitations" 3: on generated maps a switch can open a door rooms away. The
+open-door mask is part of the cell (D46), so pressing the switch does make a new cell,
+at the switch. But the frontier term measures x, y only, and the switch's surroundings
+are already reached, so that cell looks like any other and the restart that would carry
+the open door to its room is rarely drawn. `goexplore.layer_novelty` multiplies each
+restart weight by 1 / sqrt(cells sharing its keys and open doors): a new layer starts
+with one cell, so it is drawn about sqrt(n) times more often than a cell of the old
+layer. It uses only the archive. Tested on the 18 unseen generated maps with a
+switch-operated door (bug-free builds, `configs/puzzle_goexplore_{base,layers}.yaml`):
+results in docs/results/ABLATIONS.md and D54.
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.

@@ -159,6 +159,9 @@ class GoExploreConfig(_Model):
     patience: float = Field(default=0.0, ge=0.0, lt=1.0)
     patience_min_resets: int = 2  # restarts a cell needs before it can look confined
     patience_max_steps: int = 6_000  # safety cap; the map's time limit normally ends a run first
+    # Layer novelty (D53): weight restarts by 1 / sqrt(cells sharing their keys and open
+    # doors), so the state right after a switch opens a far door is drawn often enough.
+    layer_novelty: bool = False
 
 
 class RunConfig(_Model):

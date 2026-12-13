@@ -15,6 +15,7 @@ which `close()` also calls.
 
 from __future__ import annotations
 
+import base64
 import math
 import multiprocessing as mp
 import shutil
@@ -59,6 +60,10 @@ _I = {v: i for i, v in enumerate(GAME_VARIABLES)}
 TURN_DELTA = vzd.Button.TURN_LEFT_RIGHT_DELTA
 TracePolicy = Literal["all", "findings", "none"]
 Obs = dict[str, np.ndarray]
+# A recipe op that is not an action: save_state() ran here. A save advances the game 2
+# tics with the last action's buttons still held (measured, D52), so a replay must too.
+SAVE_OP = 255
+SAVE_TICS = 2
 
 
 def _cfg_value(cfg_path: Path, key: str) -> str:
@@ -103,6 +108,7 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         init_backoff_s: float = 2.0,
         map_name: str | None = None,
         display: bool = False,
+        track_recipe: bool = False,
     ) -> None:
         super().__init__()
         self.queue = oracle_queue
@@ -142,6 +148,14 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         self._pending_demos: list[tuple[Path, Path]] = []  # (recording, destination)
         self.in_episode = False
         self.closed = False
+        # Recipes (D52): Go-Explore findings have no demo, since a load cannot be recorded.
+        # The env instead keeps the ops that led here from the map start, so a finding can
+        # be played again later with a recording (qatester.replay.reproduce).
+        self.track_recipe = track_recipe
+        self.recipe: bytearray | None = None
+        self.recipe_seed = 0
+        self.recipe_from_tic = 0
+        self.episode_replays: dict[int, dict[str, Any] | None] = {}
         self._reset_episode_state()
 
     def _configure_map(self, cfg_path: Path, groundtruth: GroundTruth,
@@ -280,7 +294,15 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
             self._end_episode()
         self.episode += 1
         self.game_seed = int(self.np_random.integers(2**31 - 1))
+        if "game_seed" in options:  # replaying a recipe from the map start
+            self.game_seed = int(options["game_seed"])
         self.game.set_seed(self.game_seed)
+        if self.track_recipe:
+            # A load continues the recipe of the save it loads; without one it is unknown.
+            seed, ops = options.get("recipe") or (self.game_seed, None)
+            fresh = "load_state" not in options
+            self.recipe_seed = self.game_seed if fresh else int(seed)
+            self.recipe = bytearray() if fresh else (bytearray(ops) if ops is not None else None)
         self.demo_path = None
         rec: list[str] = []
         if self.record_dir is not None and "load_state" not in options:
@@ -329,6 +351,7 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         state = self.game.get_state()
         self.taken = self.world.taken(state.objects) if state is not None else set()
         rec = self._record(state, action=0, finished=False, wall_s=0.0)
+        self.recipe_from_tic = rec.tic if loaded else 0
         self.keys = rec.keys
         self.traversal.update(rec.x, rec.y)
         self.cell = self.truth.cell_of(rec.x, rec.y)
@@ -354,6 +377,8 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         self.in_episode = False
         if self.last is not None and self.records and not self.records[-1].done:
             self._observe(replace(self.last, done=True, notifications=()))
+        if self.track_recipe:
+            self.episode_replays[self.episode] = self.replay_info()
         if self.record_dir is not None and self.records and (
             self.trace_policy == "all" or (self.trace_policy == "findings" and self.episode_findings)
         ):
@@ -371,6 +396,8 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         a = int(action)
         if not 0 <= a < N_ACTIONS:
             raise ValueError(f"action {a} out of range")
+        if self.recipe is not None:
+            self.recipe.append(a)
         res = self.supervisor.call(self.game.make_action, self._buttons(a), self.frame_skip)
         if res.error is not None or res.hung:
             return self._engine_failure(a, res)
@@ -479,6 +506,8 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         findings = [f for o in self.oracles for f in o.observe(rec)]
         if self.demo_path is not None:
             findings = [replace(f, demo_path=self.demo_path) for f in findings]
+        if findings and self.recipe is not None:
+            findings = [replace(f, replay=self.replay_info()) for f in findings]
         self.episode_findings += findings
         for f in findings:
             self._post({"type": "finding", "finding": f})
@@ -573,6 +602,16 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         tmp = self._short() / "s.sav"
         self.game.save(str(tmp))
         shutil.move(tmp, save_path)
+        if self.recipe is not None:
+            self.recipe.append(SAVE_OP)
+
+    def replay_info(self) -> dict[str, Any] | None:
+        """The current recipe: play `ops` from a new episode with game seed `seed` to get
+        here again; the oracles of this episode began at `from_tic`. None if unknown."""
+        if self.recipe is None:
+            return None
+        return {"seed": self.recipe_seed, "ops": base64.b64encode(bytes(self.recipe)).decode(),
+                "from_tic": self.recipe_from_tic}  # fmt: skip
 
     def load_state(self, save_path: Path) -> Obs:
         """Go-Explore reset: restore a saved state and start a new oracle episode there.
@@ -593,6 +632,10 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
                 if f.demo_path is None and "episode" in f.evidence else f
                 for f in findings
             ]  # fmt: skip
+        if self.track_recipe:
+            findings = [replace(f, replay=self.episode_replays.get(f.evidence["episode"]))
+                        if f.replay is None and "episode" in f.evidence else f
+                        for f in findings]  # fmt: skip
         for f in findings:
             self._post({"type": "finding", "finding": f})
         reach = next((o for o in self.oracles if o.name == "unreachable"), None)

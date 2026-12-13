@@ -18,12 +18,18 @@ episode time to explore from it. Reset points are drawn by one of four heuristic
 The ReMiDi-style productivity guard multiplies every weight by
 (1 + new_cells_after_reset) / (1 + resets_from). When the archive is full, the least
 recently used entry is evicted with its save file.
+
+Layer novelty (optional, D53) multiplies every weight by 1 / sqrt(n), n the number of
+archived cells with the same keys and open doors. A switch that opens a door rooms away
+starts a new layer of one cell, at the switch: the frontier term cannot see it (it
+measures in x, y only, and the switch's surroundings are already reached), so without
+this the restart that would carry the open door to its room is rarely drawn.
 """
 
 from __future__ import annotations
 
 import math
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -59,6 +65,9 @@ class Entry:
     # Farthest any run restarted from this cell got from it (Chebyshev, in grid cells).
     # A cell whose restarts never get far looks like a trap: patience starts there.
     max_reach: int = 0
+    # The env's recipe for the saved arrival, (game seed, ops), when it tracks one (D52):
+    # a run loaded from here continues it, so its findings can be replayed from the start.
+    recipe: tuple[int, bytes] | None = None
 
     @property
     def best_return(self) -> float:
@@ -68,12 +77,14 @@ class Entry:
 
 class Archive:
     def __init__(self, save_dir: Path, max_cells: int = 20_000,
-                 heuristic: Heuristic = "mixed", guard: bool = True) -> None:  # fmt: skip
+                 heuristic: Heuristic = "mixed", guard: bool = True,
+                 layer_novelty: bool = False) -> None:  # fmt: skip
         self.save_dir = save_dir
         self.save_dir.mkdir(parents=True, exist_ok=True)
         self.max_cells = max_cells
         self.heuristic = heuristic
         self.guard = guard
+        self.layer_novelty = layer_novelty
         self.entries: OrderedDict[Cell, Entry] = OrderedDict()  # least recently used first
         self.reached_xy: set[tuple[int, int]] = set()
         self.evicted = 0
@@ -116,6 +127,7 @@ class Archive:
 
     def weights(self, heuristic: Heuristic | None = None) -> np.ndarray:
         h = heuristic or self.heuristic
+        layers = Counter(c[3:] for c in self.entries) if self.layer_novelty else None
         out = []
         for e in self.entries.values():
             w = 1.0
@@ -125,6 +137,8 @@ class Archive:
                 w *= 1.0 / (1.0 + self._frontier_d(e.cell))
             if self.guard:
                 w *= (1.0 + e.new_cells_after_reset) / (1.0 + e.resets_from)
+            if layers is not None:
+                w /= math.sqrt(layers[e.cell[3:]])
             out.append(w)
         return np.asarray(out, dtype=float)
 

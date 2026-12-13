@@ -9,17 +9,22 @@ the engine at every `frame_skip`-th tic, so the oracles see what they saw in tra
 
 from __future__ import annotations
 
+import base64
+import math
 import os
 import shutil
 import tempfile
+from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
+import numpy as np
 import vizdoom as vzd
 
 from qatester.env.actions import BUTTONS
-from qatester.env.vizdoom_env import _I, GAME_VARIABLES, TURN_DELTA
+from qatester.env.vizdoom_env import _I, GAME_VARIABLES, SAVE_OP, SAVE_TICS, TURN_DELTA, QADoomEnv
 from qatester.env.world import World
 from qatester.mapgen.groundtruth import GroundTruth
 from qatester.oracles.base import EpisodeContext, Finding, OracleConfig, StepRecord
@@ -107,3 +112,51 @@ def oracle_findings(records: list[StepRecord], truth: GroundTruth, map_name: str
         o.reset(ctx)
     found = [f for r in records for o in oracles for f in o.observe(r)]
     return found + [f for o in oracles for f in o.finalize()]
+
+
+def reproduce(cfg_path: Path, truth: GroundTruth, map_name: str, finding: dict[str, Any],
+              out_demo: Path, cfg: OracleConfig | None = None, frame_skip: int = 4,
+              match_mu: float = 128.0) -> bool:  # fmt: skip
+    """Turn a Go-Explore finding's recipe into a demo (D52).
+
+    The recipe (`finding["replay"]`) is played from a new episode with the recorded game
+    seed, recording a .lmp; at each save point the last buttons are held for SAVE_TICS,
+    as the engine did. Save and load do not restore the state bit for bit, so the path
+    may drift from the original. The oracles then judge the replayed records from
+    `from_tic` on, as they did in the run, and the demo is written to `out_demo` only if
+    the same family and kind fire within `match_mu` of the finding. True if it did."""
+    rp = finding.get("replay")
+    if not rp:
+        return False
+    ops = base64.b64decode(rp["ops"])
+    with tempfile.TemporaryDirectory(prefix="qa") as d:
+        env = QADoomEnv(cfg_path, truth, seed=0, record_dir=Path(d), oracle_cfg=cfg,
+                        frame_skip=frame_skip, trace_policy="none", map_name=map_name)  # fmt: skip
+        try:
+            env.reset(options={"game_seed": rp["seed"]})
+            demo = env.demo_path
+            prev = 0
+            for op in ops:
+                if op == SAVE_OP:
+                    env.game.make_action(env._buttons(prev), SAVE_TICS)
+                    continue
+                prev = op
+                _, _, term, trunc, _ = env.step(np.int64(op))
+                if term or trunc:
+                    break
+            records = list(env.records)
+        finally:
+            env.close()
+        if records and not records[-1].done:  # the run was cut here, as a load cuts it
+            records.append(replace(records[-1], done=True, notifications=()))
+        found = oracle_findings([r for r in records if r.tic >= rp["from_tic"]], truth,
+                                map_name, frame_skip, cfg)  # fmt: skip
+        x, y = finding["position"][0], finding["position"][1]
+        hit = any(f.oracle == finding["oracle"] and f.kind == finding["kind"]
+                  and math.hypot(f.position[0] - x, f.position[1] - y) <= match_mu
+                  for f in found)  # fmt: skip
+        if hit and demo is not None and demo.exists():
+            out_demo.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(demo, out_demo)
+            return True
+    return False

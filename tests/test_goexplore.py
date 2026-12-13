@@ -76,6 +76,23 @@ def test_heuristics_and_productivity_guard(tmp_path: Path) -> None:
     assert e.resets_from >= 1
 
 
+
+def test_layer_novelty_favours_a_newly_opened_door(tmp_path: Path) -> None:
+    """D53: a switch opening a far door starts a new (keys, doors) layer of one cell. The
+    frontier term cannot see it (its x, y are reached), layer novelty can."""
+    a = Archive(tmp_path, layer_novelty=True)
+    calls: list[Path] = []
+    for i in range(16):
+        a.visit(cell_of(64 * i, 0, 0, []), 1, 1, _saver(calls))
+    switch = cell_of(64 * 8, 0, 0, [], doors=1)  # the same spot, the far door now open
+    a.visit(switch, 1, 2, _saver(calls))
+    w = dict(zip(a.entries, a.weights("mixed"), strict=True))
+    closed = cell_of(64 * 8, 0, 0, [])
+    assert w[switch] > 3 * w[closed]
+    a.layer_novelty = False
+    w = dict(zip(a.entries, a.weights("mixed"), strict=True))
+    assert w[switch] == w[closed]  # off: the open door is invisible to the weights
+
 class _Corridor:
     """A fake env, no engine: the player random-walks along x one 64 mu cell per step and
     the episode times out `limit` steps after its reset (also after a load). A load puts
@@ -205,3 +222,36 @@ def test_goexplore_run_loads_saves_and_explores_with_the_clock_running(tmp_path:
     assert summary["archives"]["MAP01"]["cells"] >= 20
     assert summary["archives"]["MAP01"]["productive_resets"] >= 1
     assert rep["coverage"]["cell"] > 0.2
+
+
+def test_goexplore_reports_come_with_a_demo_that_shows_the_bug_again(tmp_path: Path) -> None:
+    """D52: Go-Explore findings carry recipes (game seed, actions, save points), and the
+    report turns a representative's recipe into a .lmp. That demo, replayed on its own
+    through the oracles from the tic the run began at, shows the same bug again."""
+    from qatester.mapgen.groundtruth import GroundTruth
+    from qatester.replay import oracle_findings, replay_records
+
+    cfg = load_config(REPO / "configs" / "t4_goexplore_map07.yaml", {
+        "runs_dir": tmp_path / "runs", "results_dir": tmp_path / "results",
+        "total_steps": 8_000, "n_envs": 1,
+        "maps": {"variant": "buggy",
+                 "curriculum": [{"until": 8_000, "maps": ["MAP05"], "weights": [1.0]}]},
+        "goexplore": {"horizon": 200},
+    })  # fmt: skip
+    reports = run(cfg)
+    out = reports["MAP05"].parent
+    rep = json.loads((out / "report.json").read_text())
+    replayed = [f for f in rep["findings"] if f["repro"]["demo"]]
+    assert replayed, f"no Go-Explore report got a demo: {rep['findings']}"
+    raw = [json.loads(line) for line in (tmp_path / "runs" / "t4_goexplore_map07_seed0" /
+                                         "findings.jsonl").read_text().splitlines()]  # fmt: skip
+    assert all(r["replay"] for r in raw if r["oracle"] != "unreachable")
+    truth = GroundTruth.load(next((tmp_path / "runs").glob("*/build/corpus/MAP05.groundtruth.json")))
+    for f in replayed:
+        recs = replay_records(out / f["repro"]["demo"], out / rep["wad"], rep["map_lump"], truth)
+        again = oracle_findings([r for r in recs if r.tic >= f["repro"]["replayed_from_tic"]],
+                                truth, "MAP05")  # fmt: skip
+        assert any(g.oracle == f["oracle"] and g.kind == f["kind"]
+                   and np.hypot(g.position[0] - f["position"][0],
+                                g.position[1] - f["position"][1]) <= 128
+                   for g in again), f["id"]  # fmt: skip
