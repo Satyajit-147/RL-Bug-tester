@@ -8,6 +8,7 @@ see the defect list (they get `GroundTruth.intent_only()`).
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass, field, fields
 from pathlib import Path
@@ -51,6 +52,7 @@ class StepRecord:
     truncated: bool = False  # the episode ended on its time limit
     error: str | None = None  # engine exception raised at this step
     step_wall_s: float = 0.0  # wall-clock seconds the step took
+    monster_mu: float = math.inf  # distance to the nearest monster, engine objects (D54)
 
 
 @dataclass(frozen=True)
@@ -107,6 +109,9 @@ class StuckConfig:
     conf_saturation_tics: int = 350
     vertical_drop_mu: float = 24.0
     vertical_confidence: float = 0.9
+    # D54: a monster this close during the window can be what holds the player (its body
+    # blocks movement like a wall), so the window is no evidence the level is broken.
+    monster_clear_mu: float = 64.0
 
 
 @dataclass(frozen=True)

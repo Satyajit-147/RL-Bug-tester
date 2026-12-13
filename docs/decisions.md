@@ -284,6 +284,7 @@ oracles:
     conf_saturation_tics: 350
     vertical_drop_mu: 24.0
     vertical_confidence: 0.9
+    monster_clear_mu: 64.0  # D54
   bounds:
     player_radius_mu: 16.0
     z_tolerance_mu: 8.0
@@ -1002,7 +1003,27 @@ restart weight by 1 / sqrt(cells sharing its keys and open doors): a new layer s
 with one cell, so it is drawn about sqrt(n) times more often than a cell of the old
 layer. It uses only the archive. Tested on the 18 unseen generated maps with a
 switch-operated door (bug-free builds, `configs/puzzle_goexplore_{base,layers}.yaml`):
-results in docs/results/ABLATIONS.md and D54.
+results in docs/results/ABLATIONS.md and D55.
+
+### D54. Oracle fix: an imp pinning the player in a corner is not a wedge
+STATUS left two false alarms on bug-free generated maps unexplained. **GEN1000024's
+wedge** (scripted tester): rerun alone (scripted, 400k steps, seed 0) it came back 4
+times in 3 episodes, at (877-880, 731-744), the north-east corner of room r11, which
+holds the map's one imp. Replaying the 3 demos and reading the engine's objects: in each
+the imp stood 38-55 mu from the player for the whole window while the player's health
+fell (79 -> 13, 61 -> 22, 82 -> 16). Two walls blocked two directions and the imp's body
+the rest: the stuck family saw pushes in 3+ directions without movement, which is its
+wedge rule, but the cause is a monster, not the level. The original report, at
+(880, 295), is the matching corner of r10, which opens onto r11.
+**Fix.** `StepRecord.monster_mu`, the distance to the nearest monster object (from the
+engine, like position; the env and `replay.replay_records` fill it). A wedge window with
+any record under `stuck.monster_clear_mu = 64` (imp radius 20 + player 16 + margin) is no
+evidence. The frozen block gains this one threshold. ViZDoom's objects carry no health,
+so a corpse counts too; planted bugs involve no monsters, so no planted bug can be hidden
+by it (all engine defect tests pass). **Check.** The same rerun: 4 raw findings before, 0
+after. Regression test `test_a_monster_pinning_the_player_in_a_corner_is_not_a_wedge`.
+**GEN1000003's confined** (random tester, 1 report in 3.9M steps) did not come back in a
+400k-step rerun on that map alone, so it stays unexplained; it has no replay to study.
 
 ## Open issues found in PLAN.md
 

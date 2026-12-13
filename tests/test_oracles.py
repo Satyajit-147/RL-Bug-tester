@@ -403,3 +403,30 @@ def test_the_teleport_margin_grows_with_a_longer_step(truth: Truths) -> None:
 
     assert "wall_traversal" not in kinds(6)  # a 6-tic step: margin 72 mu
     assert "wall_traversal" in kinds(4)  # a normal 4-tic step: 60 mu is too far
+
+
+def test_a_monster_pinning_the_player_in_a_corner_is_not_a_wedge(truth: Truths) -> None:
+    """Regression (D54): on a bug-free generated map (GEN1000024) an imp held a scripted
+    tester in a room corner, 38-55 mu away, while it pushed in every direction and lost
+    health. The imp's body blocked it, not the level, and the stuck family called it a
+    wedge (the false alarm in the unseen-maps run)."""
+    from dataclasses import replace
+
+    from qatester.oracles.base import EpisodeContext
+    from qatester.oracles.stuck import StuckOracle
+
+    m = truth["MAP01", "fixed"]
+    tr = Trace(m).walk_to(496, 16).face(270)
+    for _ in range(6):
+        for direction in ("forward", "left", "back", "right"):
+            tr.push(20, (direction,))
+
+    def run(monster_mu: float) -> list[str]:
+        o = StuckOracle()
+        o.reset(EpisodeContext("MAP01", 0, 0, m.intent_only(), 4))
+        recs = [replace(r, monster_mu=monster_mu) for r in tr.records]
+        return [f.kind for r in recs for f in o.observe(r)] + [f.kind for f in o.finalize()]
+
+    assert "wedge" in run(math.inf)  # no monster about: the same pushes are a wedge
+    assert "wedge" in run(200.0)  # a monster across the room does not hold anyone
+    assert "wedge" not in run(48.0)  # an imp at arm's length can

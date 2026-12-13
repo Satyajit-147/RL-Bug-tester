@@ -41,7 +41,7 @@ from qatester.env.reward import ADV_PARTS, VALID_PARTS, EpisodeReward, RewardCon
 from qatester.env.shaping import GoalDistance
 from qatester.env.supervisor import CallResult, Supervisor
 from qatester.env.trace import episode_stem, write_trace
-from qatester.env.world import World, count_pickups_in_view, keys_mask
+from qatester.env.world import World, count_pickups_in_view, keys_mask, nearest_monster_mu
 from qatester.mapgen.groundtruth import GroundTruth
 from qatester.oracles.base import EpisodeContext, Finding, OracleConfig, StepRecord
 from qatester.oracles.level import TraversalTracker
@@ -525,12 +525,15 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
             text = state.notifications_buffer or ""
             fresh = tuple(m for m in text.splitlines() if m and m not in self.notifications)
             self.notifications = text
+            monster = nearest_monster_mu(state.objects, float(v[_I[GV.POSITION_X]]),
+                                         float(v[_I[GV.POSITION_Y]]))  # fmt: skip
         else:
             v = [g.get_game_variable(gv) for gv in GAME_VARIABLES]
             last = self.last
             floors = last.sector_floors if last else ()
             ceilings = last.sector_ceilings if last else ()
             taken, fresh = self.taken, ()
+            monster = last.monster_mu if last else math.inf
         act = ACTIONS[action]
         return StepRecord(
             tic=g.get_episode_time(),
@@ -543,7 +546,7 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
             ammo=float(v[_I[GV.AMMO2]]), keys=self.world.keys_held(taken),
             killcount=int(v[_I[GV.KILLCOUNT]]), action=action, move_dirs=act.move_dirs,
             use=act.use, jump=act.jump, sector_floors=floors, sector_ceilings=ceilings,
-            notifications=fresh, done=finished, step_wall_s=wall_s,
+            notifications=fresh, done=finished, step_wall_s=wall_s, monster_mu=monster,
         )  # fmt: skip
 
     def _frame(self, state: Any) -> np.ndarray:

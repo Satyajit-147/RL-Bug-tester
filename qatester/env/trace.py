@@ -39,6 +39,7 @@ SCHEMA = pa.schema([
     ("sector_floors", pa.list_(pa.float32())), ("sector_ceilings", pa.list_(pa.float32())),
     ("notifications", pa.list_(pa.string())), ("done", pa.bool_()),
     ("truncated", pa.bool_()), ("error", pa.string()), ("step_wall_s", pa.float32()),
+    ("monster_mu", pa.float32()),
 ])  # fmt: skip
 assert tuple(SCHEMA.names) == FIELDS, "trace schema out of step with StepRecord"
 
@@ -58,7 +59,8 @@ def read_trace(path: Path) -> tuple[list[StepRecord], dict[str, Any]]:
     cols = table.to_pydict()
     out = []
     for i in range(table.num_rows):
-        row: dict[str, Any] = {n: cols[n][i] for n in FIELDS}
+        row: dict[str, Any] = {n: cols[n][i] for n in FIELDS if n in cols}  # older traces
+        # lack newer fields (monster_mu, D54): those keep StepRecord's default
         for n in SET_FIELDS:
             row[n] = frozenset(row[n])
         for n in TUPLE_FIELDS:

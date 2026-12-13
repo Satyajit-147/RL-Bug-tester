@@ -25,7 +25,7 @@ import vizdoom as vzd
 
 from qatester.env.actions import BUTTONS
 from qatester.env.vizdoom_env import _I, GAME_VARIABLES, SAVE_OP, SAVE_TICS, TURN_DELTA, QADoomEnv
-from qatester.env.world import World
+from qatester.env.world import World, nearest_monster_mu
 from qatester.mapgen.groundtruth import GroundTruth
 from qatester.oracles.base import EpisodeContext, Finding, OracleConfig, StepRecord
 from qatester.oracles.registry import make_oracles
@@ -63,6 +63,7 @@ def replay_records(demo: Path, wad: Path, doom_map: str, truth: GroundTruth,
         taken: set[str] = set()
         floors: tuple[float, ...] = ()
         ceilings: tuple[float, ...] = ()
+        monster = math.inf
         names = {b: i for i, b in enumerate(BUTTONS)}
         t0: int | None = None
         while not g.is_episode_finished():
@@ -75,6 +76,8 @@ def replay_records(demo: Path, wad: Path, doom_map: str, truth: GroundTruth,
                 taken |= world.taken(state.objects)
                 floors = tuple(s.floor_height for s in state.sectors)
                 ceilings = tuple(s.ceiling_height for s in state.sectors)
+                monster = nearest_monster_mu(state.objects, g.get_game_variable(GV.POSITION_X),
+                                             g.get_game_variable(GV.POSITION_Y))  # fmt: skip
             if not finished and (tic - t0) % frame_skip != frame_skip - 1:
                 continue
             v: list[float] = (
@@ -93,7 +96,7 @@ def replay_records(demo: Path, wad: Path, doom_map: str, truth: GroundTruth,
                 killcount=int(v[_I[GV.KILLCOUNT]]),
                 move_dirs=frozenset(d for b, d in MOVES if a[names[b]]),
                 use=bool(a[names["USE"]]), jump=bool(a[names["JUMP"]]),
-                sector_floors=floors, sector_ceilings=ceilings, done=finished,
+                sector_floors=floors, sector_ceilings=ceilings, done=finished, monster_mu=monster,
                 truncated=finished and not dead and tic >= limit,
             ))  # fmt: skip
     finally:
