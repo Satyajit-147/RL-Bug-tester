@@ -1108,7 +1108,33 @@ a policy nothing changes, not even the random stream. The agent is the curriculu
 have this env's observation and action spaces, and the loader refuses any that do not.
 Experiment: the puzzle benchmark (D53) with the agent on every restart
 (`puzzle_goexplore_ppo`) and on half (`puzzle_goexplore_ppo_half`), 2 seeds each, the
-same 18 unseen maps and budget as `puzzle_goexplore_base`. Results: below, when in.
+same 18 unseen maps and budget as `puzzle_goexplore_base`.
+Results (docs/results/ABLATIONS.md, the puzzle table):
+
+| Explorer | Mean coverage | Better / worse / same maps | Wilcoxon p (two-sided) |
+|---|---|---|---|
+| sticky random (base) | 61.5% | baseline | |
+| + layer novelty (D53) | 64.5% | 8 / 7 / 3 | 0.36 |
+| PPO on every restart | **46.0%** | 1 / 16 / 1 | **0.001** |
+| PPO on half the restarts | 64.1% | 8 / 6 / 4 | 0.43 |
+
+The agent as the only explorer is significantly *worse* than random play. Its restarts
+find a new cell 38% of the time against 69% for sticky random, and its archives hold 169
+cells per map and worker against 312. The loss is mostly in the keys and doors part of a
+cell, not in floor area: 1.5 cells per (x, y) place against 2.1, so it changes the
+level's state (opens doors, picks up keys) far less often. That fits what was known about
+this agent: on its own training maps it never reaches a level's goal (STATUS, the
+curriculum agent). It learned to roam near where it starts, not to work a switch or door,
+and Go-Explore can only keep progress an explorer makes. Sampling its actions does not
+make up for it: a confident policy samples close to its most likely action. Mixed half
+and half with random play it is as good as layer novelty (64.1%), and best on some maps
+(GEN1000014 81% against 56%, GEN1000015 84% against 62%), but over 18 maps it is not
+significantly better than random play alone. No false alarms in any of the 72 map runs.
+Decision: the option stays off by default (`policy: null`). Option A does not fix the
+puzzle limitation (STATUS, limitation 3). A frozen agent helps Go-Explore only if it
+already knows how to make progress in new levels, which this one does not; that needs an
+agent trained for it, such as Option B (PPO trained from archive restarts, so it learns
+from the deep states Go-Explore reaches).
 
 ## Open issues found in PLAN.md
 
