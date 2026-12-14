@@ -1025,6 +1025,15 @@ after. Regression test `test_a_monster_pinning_the_player_in_a_corner_is_not_a_w
 **GEN1000003's confined** (random tester, 1 report in 3.9M steps) did not come back in a
 400k-step rerun on that map alone, so it stays unexplained; it has no replay to study.
 
+### D56. A worker stuck in interpreter teardown no longer loses a run
+`puzzle_goexplore_layers_seed1` on Kaggle (Python 3.13) explored its 900k steps in
+about 35 minutes, then the main process waited in `Pool.__exit__` for a worker that was
+stuck in its atexit finalizers (its SIGTERM handler raised SystemExit inside one) until
+the launcher's 8-hour watchdog killed the job. The findings are written only after the
+rollout returns, so the run left nothing. One run in about 30 since D46. `run_rollout`
+now gives finished workers `EXIT_GRACE_S = 120` s to exit once their results are in, then
+kills any still alive before leaving the pool. The run was redone locally.
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.

@@ -1,0 +1,107 @@
+{
+ "run_id": "e3_alpha075_map07_seed1",
+ "map": "MAP07",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 600064,
+ "wall_clock_s": 2790.2,
+ "coverage": {
+  "cell": 0.6921768707482994,
+  "entity": 0.42857142857142855,
+  "connection": 0.8181818181818182,
+  "abstract_states": 843
+ },
+ "findings": [
+  {
+   "id": "MAP07-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    158.610028723464,
+    1130.0886578575476,
+    -60.5567066521265
+   ],
+   "room": "r20",
+   "cluster_size": 1,
+   "first_seen_step": 600064,
+   "repro": {
+    "demo": "demos/MAP07-soft-01.lmp",
+    "save": null,
+    "episode": 28,
+    "env_seed": 1001,
+    "tic_range": [
+     6346,
+     21014
+    ],
+    "steps": 5253
+   },
+   "evidence": {
+    "episode": 28,
+    "sector": 8,
+    "rooms": [
+     "r20"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r20: every way out was tried and failed."
+  },
+  {
+   "id": "MAP07-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1420.5653076171875,
+    1107.1544189453125,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 341178,
+   "repro": {
+    "demo": "demos/MAP07-stuck-01.lmp",
+    "save": null,
+    "episode": 32,
+    "env_seed": 1000,
+    "tic_range": [
+     10374,
+     10374
+    ],
+    "steps": 2593
+   },
+   "evidence": {
+    "episode": 32,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1421, 1107): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r12",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 2,
+ "temperature": 1.0
+}

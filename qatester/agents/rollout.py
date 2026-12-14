@@ -24,6 +24,9 @@ from qatester.env.factory import make_env
 from qatester.env.supervisor import exit_on_sigterm
 
 
+EXIT_GRACE_S = 120.0  # how long finished workers get to exit (D56)
+
+
 def make_agent(kind: str, rng: np.random.Generator) -> Agent:
     if kind == "random":
         return RandomAgent(rng)
@@ -97,8 +100,17 @@ def run_rollout(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage]
                 (cfg, entries, st, coverage, queue, r, share[r], record_dir) for r in range(n)
             ])  # fmt: skip
             # Let the workers exit on their own: leaving the `with` would SIGTERM them
-            # mid-cleanup, which only prints noise.
+            # mid-cleanup, which only prints noise. Their results are in hand, so one
+            # stuck in interpreter teardown is killed after a grace period: on Kaggle one
+            # hung there for 8 h and the run's findings were never written (D56).
             pool.close()
+            deadline = time.monotonic() + EXIT_GRACE_S
+            for p in list(pool._pool):  # the worker processes
+                p.join(max(0.0, deadline - time.monotonic()))
+                if p.is_alive():
+                    print(f"rollout: worker {p.pid} did not exit in {EXIT_GRACE_S:.0f} s; "
+                          "killing it (its results are already in)", flush=True)
+                    p.kill()
             pool.join()
         items = []
         while not queue.empty():
