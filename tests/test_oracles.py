@@ -356,6 +356,38 @@ def test_a_switch_pressed_through_a_wall_is_not_an_attempt(tmp_path: Path) -> No
     assert attempts(1380.0, 960.0, 0.0) == []  # through r22's wall: the engine ignores it
 
 
+def test_a_switch_whose_door_is_already_open_is_not_a_failed_attempt(tmp_path: Path) -> None:
+    """Regression (D57): Go-Explore restarted from saves made after a switch had opened
+    its door (Door_Open stays open). Every later press of that switch did nothing, and each
+    counted as a failed attempt; with the door's room never entered, `unreachable/
+    broken_trigger` fired on three bug-free puzzle maps. The replays showed the door at its
+    full open height (ceiling 124 over floor 0) from the restart on."""
+    from qatester.demo.lab import make_level
+    from qatester.oracles.base import AttemptConfig, StepRecord
+    from qatester.oracles.level import AttemptTracker
+
+    level = make_level(tmp_path, seed=4288885,
+                       kinds=["one_way_lift", "bad_pickup", "wrong_special"])  # fmt: skip
+    lv = Level(level.truth.intent_only())
+    door = lv.portals["p_r22_r12"]
+    s = lv.portal_sector[door.id]
+    floors = tuple(float(x["floor"]) for x in lv.sectors)
+
+    def attempts(open_height: float) -> list[str]:
+        ceilings = tuple(floors[i] + open_height if i == s else float(x["ceiling"])
+                         for i, x in enumerate(lv.sectors))  # fmt: skip
+        tracker = AttemptTracker(lv, AttemptConfig())
+        out: list[str] = []
+        for i, use in enumerate([False, True] + [False] * 12):
+            rec = StepRecord(tic=4 * i, x=1450.0, y=960.0, z=0.0, angle=180.0, use=use,
+                             sector_floors=floors, sector_ceilings=ceilings)  # fmt: skip
+            out += tracker.update(rec, [])
+        return out
+
+    assert attempts(0.0) == [door.id]  # shut and it stays shut: a failed press
+    assert attempts(124.0) == []  # open from the start: the press has nothing to do
+
+
 def test_moves_commanded_mid_jump_are_not_escape_attempts(truth: Truths) -> None:
     """Regression (D47): a Go-Explore run pushed left into a wall, then jumped and pressed
     back while airborne, barely moving (Doom gives almost no air control), and walked off

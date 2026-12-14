@@ -138,6 +138,9 @@ class AttemptConfig:
     stall_mu_per_tic: float = 1.0
     face_cone_deg: float = 45.0
     player_radius_mu: float = 16.0
+    # D57: a door whose ceiling is this far above its floor is already open, so a press on
+    # it or its switch has nothing to do (a Go-Explore load can start with it open).
+    door_open_mu: float = 8.0
 
 
 @dataclass(frozen=True)

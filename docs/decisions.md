@@ -314,6 +314,7 @@ oracles:
     stall_mu_per_tic: 1.0
     face_cone_deg: 45.0
     player_radius_mu: 16.0
+    door_open_mu: 8.0  # D57
 ```
 
 ### D28. M4 accepted 2026-10-24
@@ -1024,6 +1025,22 @@ by it (all engine defect tests pass). **Check.** The same rerun: 4 raw findings 
 after. Regression test `test_a_monster_pinning_the_player_in_a_corner_is_not_a_wedge`.
 **GEN1000003's confined** (random tester, 1 report in 3.9M steps) did not come back in a
 400k-step rerun on that map alone, so it stays unexplained; it has no replay to study.
+
+### D57. Oracle fix: a press on a door that is already open is no attempt
+The puzzle benchmark (D53) runs Go-Explore on bug-free builds, so every report there is a
+false alarm. Four came up in three runs (code 2dbebc9, before D54). **Three were
+`unreachable/broken_trigger`** on GEN1000005, GEN1000015 and GEN1000022, each behind a
+switch-operated door. Replaying their demos from the run's start tic: the door sector was
+at its full open height (ceiling 124 over floor 0) from the first record on, and every
+counted failure (5, 11 and 7) was a switch press on that open door. Go-Explore had
+restarted from a save made after the switch opened the door (Door_Open stays open), so
+the press could do nothing; the tracker only excused a door that had moved since the
+episode began, which a load hides. Then the room behind was never entered and the family
+fired. Fix: a press on a door or locked door whose live ceiling is more than
+`attempts.door_open_mu = 8` above its floor is no attempt (the frozen block gains it).
+Lifts are untouched. **The fourth** was a wedge on GEN1000014 with the map's imp 37 mu
+away: the D54 case. Re-judged from their demos with both fixes, none of the four is
+reported. Regression test `test_a_switch_whose_door_is_already_open_is_not_a_failed_attempt`.
 
 ### D56. A worker stuck in interpreter teardown no longer loses a run
 `puzzle_goexplore_layers_seed1` on Kaggle (Python 3.13) explored its 900k steps in

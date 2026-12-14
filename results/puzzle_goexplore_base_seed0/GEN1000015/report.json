@@ -1,0 +1,78 @@
+{
+ "run_id": "puzzle_goexplore_base_seed0",
+ "map": "GEN1000015",
+ "wad_sha256": {
+  "qa_scenarios_fixed.wad": "238325d609d5a3a52b0cc24f3769f95da6c28299340539e6d4705ae2bec66692"
+ },
+ "git_sha": "unknown",
+ "env_steps": 900000,
+ "wall_clock_s": 505.8,
+ "coverage": {
+  "cell": 0.4444444444444444,
+  "entity": 0.14285714285714285,
+  "connection": 0.4444444444444444,
+  "abstract_states": 561
+ },
+ "findings": [
+  {
+   "id": "GEN1000015-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.41,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    672.0,
+    384.0,
+    0.0
+   ],
+   "room": "r10",
+   "cluster_size": 1,
+   "first_seen_step": 626116,
+   "repro": {
+    "demo": "demos/GEN1000015-unreach-01.lmp",
+    "save": null,
+    "episode": 318,
+    "env_seed": 2,
+    "tic_range": [
+     0,
+     4040
+    ],
+    "steps": 1010,
+    "replayed_from_tic": 2030
+   },
+   "evidence": {
+    "episode": 318,
+    "rooms": [
+     "r10"
+    ],
+    "cells_unvisited": 30,
+    "failed_attempts": {
+     "p_r11_r10": 5
+    }
+   },
+   "summary": "Repeated tries to open the way into r10 failed in r10 near (672, 384)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r03",
+   "cells_unvisited": 64,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r22",
+   "cells_unvisited": 64,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP16",
+ "wad": "qa_scenarios_fixed.wad",
+ "raw_findings": 1,
+ "temperature": 1.0
+}
