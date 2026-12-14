@@ -23,7 +23,6 @@ from qatester.env.curriculum import MapEntry, Stage
 from qatester.env.factory import make_env
 from qatester.env.supervisor import exit_on_sigterm
 
-
 EXIT_GRACE_S = 120.0  # how long finished workers get to exit (D56)
 
 
@@ -105,7 +104,7 @@ def run_rollout(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage]
             # hung there for 8 h and the run's findings were never written (D56).
             pool.close()
             deadline = time.monotonic() + EXIT_GRACE_S
-            for p in list(pool._pool):  # the worker processes
+            for p in list(pool._pool):  # type: ignore[attr-defined]  # the workers
                 p.join(max(0.0, deadline - time.monotonic()))
                 if p.is_alive():
                     print(f"rollout: worker {p.pid} did not exit in {EXIT_GRACE_S:.0f} s; "

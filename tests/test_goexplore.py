@@ -15,9 +15,10 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def _saver(calls: list[Path]):  # type: ignore[no-untyped-def]
-    def save(path: Path) -> None:
+    def save(path: Path) -> bool:
         calls.append(path)
         path.write_bytes(b"s")
+        return True
 
     return save
 
@@ -28,6 +29,18 @@ def test_cells_separate_floors_keys_and_doors() -> None:
     assert cell_of(100, 100, 64, []) != base  # a balcony above
     assert cell_of(100, 100, 0, ["key_red"]) != base
     assert cell_of(100, 100, 0, [], doors=1) != base  # the moment a door is open (D46)
+
+
+def test_archive_skips_a_save_that_wrote_nothing(tmp_path: Path) -> None:
+    # D58: ViZDoom writes no file when the player dies during the save.
+    a = Archive(tmp_path)
+    c = cell_of(0, 0, 0, [])
+    assert a.visit(c, depth=100, step=1, save=lambda p: False) is False
+    assert c not in a.entries
+    calls: list[Path] = []
+    assert a.visit(c, depth=100, step=2, save=_saver(calls)) is True
+    assert a.visit(c, depth=50, step=3, save=lambda p: False) is False
+    assert a.entries[c].depth == 100, "a failed re-save keeps the old, still valid entry"
 
 
 def test_archive_saves_new_cells_and_earlier_arrivals(tmp_path: Path) -> None:
@@ -112,12 +125,13 @@ class _Corridor:
     def is_episode_finished(self) -> bool:
         return self.finished
 
-    def save_state(self, path: Path) -> None:
+    def save_state(self, path: Path) -> bool:
         assert not self.finished, "saved a finished episode (ViZDoom would write nothing)"
         self.saves[Path(path)] = self.x
         if self.dead_after is not None and self.t >= self.dead_after:
             self.late.add(Path(path))
         Path(path).write_bytes(b"s")
+        return True
 
     def _info(self) -> dict:  # type: ignore[type-arg]
         return {"pos": (self.x, 0.0, 0.0), "keys": [], "doors": 0, "tic": 4 * self.t,

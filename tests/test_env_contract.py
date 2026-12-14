@@ -220,6 +220,17 @@ def test_save_and_load_state(env01: QADoomEnv, tmp_path: Path) -> None:
     assert not info["findings"], "loading must not look like a wall traversal"
 
 
+def test_save_as_the_player_dies_reports_no_file(env01: QADoomEnv, tmp_path: Path) -> None:
+    # D58: the episode is not over yet when the save starts, but the death lands in the
+    # tics it takes, and ViZDoom then writes nothing.
+    env01.reset()
+    for _ in range(5):
+        env01.step(0)
+    env01.game.send_game_command("kill")
+    assert env01.save_state(tmp_path / "d.sav") is False
+    assert not (tmp_path / "d.sav").exists()
+
+
 def test_save_while_moving_drifts_at_most_two_tics(env01: QADoomEnv, tmp_path: Path) -> None:
     env01.reset()
     for _ in range(25):

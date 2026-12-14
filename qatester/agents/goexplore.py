@@ -101,10 +101,13 @@ class GoExplore:
         qa = env.unwrapped
         saved: list[Any] = []  # (path, recipe) of the save the archive just made, if any
 
-        def save(path: Path) -> None:
-            qa.save_state(path)
+        def save(path: Path) -> bool:
+            if not qa.save_state(path):
+                saved.clear()
+                return False
             ops = getattr(qa, "recipe", None)
             saved[:] = [path, (qa.recipe_seed, bytes(ops)) if ops is not None else None]
+            return True
 
         while True:
             name = env.pick() if hasattr(env, "pick") else env.map_name

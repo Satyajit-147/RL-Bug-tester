@@ -94,20 +94,21 @@ class Archive:
         return len(self.entries)
 
     def visit(self, cell: Cell, depth: int, step: int,
-              save: Callable[[Path], None]) -> bool:  # fmt: skip
+              save: Callable[[Path], bool]) -> bool:  # fmt: skip
         """The explorer is in `cell` at episode tic `depth`. Saves the state (via `save`)
-        if the cell is new or reached earlier than before; True if it is new."""
+        if the cell is new or reached earlier than before; True if it is new. A save that
+        writes nothing (`save` returns False) leaves the archive as it was (D58)."""
         e = self.entries.get(cell)
         if e is not None:
             e.visits += 1
             self.entries.move_to_end(cell)
-            if depth < e.depth:
-                save(e.save_path)
+            if depth < e.depth and save(e.save_path):
                 e.depth, e.last_improved_step = depth, step
             return False
         path = self.save_dir / f"c{self._next_file}.sav"
         self._next_file += 1
-        save(path)
+        if not save(path):
+            return False
         self.entries[cell] = Entry(cell, path, depth, step, visits=1, last_improved_step=step)
         self.reached_xy.add((cell[0], cell[1]))
         while len(self.entries) > self.max_cells:

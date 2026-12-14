@@ -1049,7 +1049,19 @@ stuck in its atexit finalizers (its SIGTERM handler raised SystemExit inside one
 the launcher's 8-hour watchdog killed the job. The findings are written only after the
 rollout returns, so the run left nothing. One run in about 30 since D46. `run_rollout`
 now gives finished workers `EXIT_GRACE_S = 120` s to exit once their results are in, then
-kills any still alive before leaving the pool. The run was redone locally.
+kills any still alive before leaving the pool. The run was redone locally (see D58).
+
+### D58. A save that ViZDoom does not write is skipped, not a crashed worker
+The local rerun of `puzzle_goexplore_layers_seed1` lost its findings too, for a different
+reason: one worker died with `FileNotFoundError` moving `s.sav` into the archive
+(GEN1000014), and the pool's teardown then waited on another worker (the D56 hang; that
+run had started seconds before the D56 fix was saved). Measured: when the player dies in
+the tics a save takes, `is_episode_finished()` is still False when the save starts, and
+ViZDoom writes no file. `save_state` now returns False when no file appears, and the
+archive then leaves the cell unsaved (a new cell is not added; a faster arrival keeps the
+old save). Behaviour is unchanged whenever a save succeeds, so earlier results stand.
+Tests: `test_save_as_the_player_dies_reports_no_file`,
+`test_archive_skips_a_save_that_wrote_nothing`.
 
 ## Open issues found in PLAN.md
 

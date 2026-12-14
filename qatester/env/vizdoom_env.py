@@ -597,16 +597,21 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
             self._demo_tmp = Path(tempfile.mkdtemp(prefix="qa"))
         return self._demo_tmp
 
-    def save_state(self, save_path: Path) -> None:
+    def save_state(self, save_path: Path) -> bool:
+        """Save the game to `save_path`; False if ViZDoom wrote no file. It writes none when
+        the player dies in the tics the save takes, which the episode only shows after (D58)."""
         # ViZDoom writes no file at all when asked to save a finished episode (measured):
         # fail clearly here instead of with a missing-file error in shutil.move.
         if self.game.is_episode_finished():
             raise EpisodeFinishedError("cannot save: the episode has already ended")
         tmp = self._short() / "s.sav"
         self.game.save(str(tmp))
+        if not tmp.exists():
+            return False
         shutil.move(tmp, save_path)
         if self.recipe is not None:
             self.recipe.append(SAVE_OP)
+        return True
 
     def replay_info(self) -> dict[str, Any] | None:
         """The current recipe: play `ops` from a new episode with game seed `seed` to get
