@@ -27,7 +27,7 @@ level, QA re-tests, and a fix is kept only if the bug is gone and nothing else b
 5. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how every part works, module by module.
 6. [CONTRIBUTING.md](CONTRIBUTING.md): how to make changes without breaking anything.
 7. [docs/decisions.md](docs/decisions.md): the log of every deviation from the plan
-   (D1–D51), and why. [docs/PLAN.md](docs/PLAN.md) is the original build specification;
+   (D1–D58), and why. [docs/PLAN.md](docs/PLAN.md) is the original build specification;
    [docs/FIXER_PLAN.md](docs/FIXER_PLAN.md) is the plan for the Fixer.
 
 ## Headline results so far
@@ -39,6 +39,8 @@ level, QA re-tests, and a fix is kept only if the bug is gone and nothing else b
 | 39 maps no tester was tuned on (66 planted bugs) | Random and scripted testers find **73-77% of planted bugs at 98% precision**. Go-Explore + patience on the 7 hand-made maps among them: **10 of 11**. |
 | Fixer loop (non-learned Fixer, 8 generated levels, 16 planted bugs) | **13 of 16 bugs repaired** (engine-verified), every level still finishable. |
 | Trained PPO tester (curriculum, 71 maps) | Precision 100% (51 of 51 reports real), recall 17-24%: it judges well, but doesn't reach most bugs. |
+| Ablations (E3, E4, E5) and puzzle levels | Best settings: Go-Explore with the default *mixed* restart choice; for PPO, reward balance α = 0.75 (70% explored vs 60% at 0.5). Layer novelty on switch-door maps: 61.5% → 64.5%. None significant at 3 seeds; see [docs/results/ABLATIONS.md](docs/results/ABLATIONS.md). |
+| Regression (E7) and calibration | The Bug Book drops **19 of 19** bugs once they are fixed and never confirms one on the fixed build. Detector confidence calibrated: ECE 0.082 → 0.0007. |
 | Curiosity bonus (M7) | Did **not** significantly improve exploration over plain PPO (p = 0.50). An honest negative result, explained in [docs/STATUS.md](docs/STATUS.md). |
 
 ## How it works (one picture)

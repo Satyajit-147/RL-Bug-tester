@@ -133,6 +133,22 @@ error on MAP03/05/07 from 0.082 to 0.0007; fitted on generated training maps and
 on generated test maps, from 0.073 to 0.018. The report shows both raw and calibrated
 confidence.
 
+### Regression: does the Bug Book drop bugs that were fixed? (E7)
+
+`python scripts/regression.py <result folders> --rounds 25` → `results/e7_regression.json`.
+Inputs: T1 and T2 at 300k steps on MAP02-MAP07 and Go-Explore + patience at 60k steps on
+each of MAP02-MAP06 (`configs/e7_*.yaml`), all on the buggy builds. Every report with a
+demo becomes a Bug Book entry; each round replays every entry on both builds.
+
+| Entries | Bug shows again on the buggy build | ...on the fixed build | Removed from the Bug Book | Rounds to remove (max) |
+|---|---|---|---|---|
+| 19 | **18** | **0** | **19 of 19** | 20 (= its starting frequency, capped at 20) |
+
+So the decrement-and-remove rule clears a fixed bug in as many rounds as it was seen,
+and never confirms one on the fixed build. The one entry that does not show again on the
+buggy build either is MAP04's `broken_trigger`: an `unreachable` report spans many
+episodes, so its single demo cannot show it.
+
 ### Fixer loop: detect → fix → re-test (non-learned Fixer)
 
 8 generated levels (seeds 201, 302, 403, 504, 1201, 1302, 1403, 1504), 2 planted bugs each.

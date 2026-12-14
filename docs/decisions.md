@@ -1026,6 +1026,34 @@ after. Regression test `test_a_monster_pinning_the_player_in_a_corner_is_not_a_w
 **GEN1000003's confined** (random tester, 1 report in 3.9M steps) did not come back in a
 400k-step rerun on that map alone, so it stays unexplained; it has no replay to study.
 
+### D55. Results of the pending experiments, and which settings to use (2026-12-14)
+Tables: docs/results/ABLATIONS.md; summaries in STATUS.md. MAP07, 3 new seeds per
+variant against the 5-seed baselines; Holm-corrected one-sided Mann-Whitney and A12.
+- **E3, reward balance α (PPO + curiosity, 600k).** Explored 33 / 35 / 60 / 70 / 64% and
+  0 / 0 / 0.8 / 1.3 / 0.4 bugs for α = 0 / 0.25 / 0.5 / 0.75 / 1. α ≤ 0.25 never leaves
+  the first room: with too little "play properly" reward the agent never learns the
+  door. α = 0.75 is best on all three counts (coverage, bugs, spread) but not
+  significantly (p = 1.0 after Holm, A12 = 0.60).
+- **E4, Go-Explore restart choice (1M).** Every heuristic ends at 92% with 3 of 4 bugs
+  and 0 false alarms; the default `mixed` reaches 90% first (472k steps against
+  560-613k). No difference is significant.
+- **E5.** No Bug Book: 63% vs 60%, no difference (the Bug Book is there for regression,
+  E7, not exploration). No productivity guard: faster at 200k (68% vs 49%),
+  slower to 90% (533k vs 472k); not significant. Absolute position: not run.
+- **E7.** 19 Bug Book entries: 18 show again on the buggy build, 0 on the fixed build,
+  all 19 removed within 20 rounds.
+- **Calibration.** The detectors are under-confident (98% of reports real, mean
+  confidence 0.91); a temperature of 0.29 cuts held-out ECE from 0.082 to 0.0007.
+- **Puzzle levels (D53).** Layer novelty: 61.5% → 64.5% mean coverage on 18 unseen
+  switch-door maps, better on 8, worse on 7, Wilcoxon p = 0.18.
+**Decision: which settings to use.** Go-Explore + patience (`goexplore.patience: 0.1`),
+restart heuristic `mixed`, productivity guard on: the main tester (92%, 4 of 4 bugs, 0
+false alarms on MAP07). Layer novelty off by default; turn it on for levels gated by
+switches far from their doors. For PPO testers α = 0.75 is the better setting, but the
+configs keep α = 0.5 until more seeds show a significant difference. Keep the Bug Book:
+it costs nothing in coverage and E7 shows it does its regression job. Report calibrated
+confidence with the fitted temperature.
+
 ### D57. Oracle fix: a press on a door that is already open is no attempt
 The puzzle benchmark (D53) runs Go-Explore on bug-free builds, so every report there is a
 false alarm. Four came up in three runs (code 2dbebc9, before D54). **Three were
