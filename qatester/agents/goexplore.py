@@ -100,7 +100,10 @@ def load_policy(path: str | Path, seed: int) -> Any:
 
     th.set_num_threads(1)
     th.manual_seed(seed)
-    model = RecurrentPPO.load(resolve_policy(path), device="cpu")
+    # The training schedules are pickled functions, whose bytecode does not load under
+    # another Python version (a 3.13 checkpoint segfaults on 3.12). Playing needs none.
+    unused = {"learning_rate": 0.0, "lr_schedule": lambda _: 0.0, "clip_range": lambda _: 0.0}
+    model = RecurrentPPO.load(resolve_policy(path), device="cpu", custom_objects=unused)
     if model.observation_space != observation_space() or model.action_space.n != N_ACTIONS:
         raise ValueError(f"{path}: trained on other observations or actions than this env's")
     return model
