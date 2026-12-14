@@ -1,0 +1,28 @@
+# Go-Explore + PPO, Option A (D59): puzzle_goexplore_base with the trained curriculum
+# agent (T3b on 71 maps, 2M steps; Kaggle kernel rl-qa-tester-t3b-curriculum) exploring
+# every restart instead of the sticky random policy. Seed s uses that run's seed-s agent;
+# the 18 test maps were never in its training. Launch with
+#   --kernel-source rl-qa-tester-t3b-curriculum
+run_name: puzzle_goexplore_ppo
+agent: goexplore
+total_steps: 900_000
+n_envs: 4
+seed: 0
+maps:
+  variant: fixed
+  generated: {split: test, count: 32, start: 0}
+  curriculum:
+    - {until: 900_000, maps: [GEN1000002, GEN1000004, GEN1000005, GEN1000006, GEN1000007, GEN1000011, GEN1000012, GEN1000013, GEN1000014, GEN1000015, GEN1000017, GEN1000019, GEN1000020, GEN1000022, GEN1000023, GEN1000029, GEN1000030, GEN1000031],
+       weights: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+reward:
+  alpha: 0.5
+goexplore:
+  p_reset: 0.5
+  horizon: 500
+  heuristic: mixed
+  productivity_guard: true
+  max_cells: 20_000
+  repeat: 0.9
+  layer_novelty: false
+  policy: runs/t3b_seed{seed}/ckpt/model.zip
+  policy_share: 1.0

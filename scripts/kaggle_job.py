@@ -186,6 +186,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--total-steps", type=int, help="override every job's total steps (a probe)")
     ap.add_argument("--cpu", action="store_true",
                     help="a CPU-only session (no GPU quota): one job per wave, 4 cores")
+    ap.add_argument("--kernel-source", action="append", default=[],
+                    help="attach another kernel's output, e.g. rl-qa-tester-t3b-curriculum "
+                    "(its checkpoints appear under /kaggle/input)")
     ap.add_argument("--gate", help="WAVE:THRESHOLD - stop after that wave unless some run's mean "
                     "validity over its last 10 metrics rows reaches THRESHOLD")
     args = ap.parse_args(argv)
@@ -223,7 +226,7 @@ def main(argv: list[str] | None = None) -> None:
             "id": kid, "title": f"rl-qa-tester {args.name}", "code_file": "job.ipynb",
             "language": "python", "kernel_type": "notebook", "is_private": True,
             "enable_gpu": not args.cpu, "enable_internet": True,
-            "dataset_sources": [f"{USER}/{DATASET}"], "kernel_sources": [],
+            "dataset_sources": [f"{USER}/{DATASET}"], "kernel_sources": [f"{USER}/{k}" for k in args.kernel_source],
             "competition_sources": []}))  # fmt: skip
         accel = [] if args.cpu else ["--accelerator", "NvidiaTeslaT4"]
         print(kaggle("kernels", "push", "-p", d, *accel).strip())

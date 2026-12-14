@@ -162,6 +162,11 @@ class GoExploreConfig(_Model):
     # Layer novelty (D53): weight restarts by 1 / sqrt(cells sharing their keys and open
     # doors), so the state right after a switch opens a far door is drawn often enough.
     layer_novelty: bool = False
+    # D59: a trained RecurrentPPO checkpoint (.zip) explores between restarts instead of the
+    # sticky random policy; "{seed}" in the path becomes the run's seed. On Kaggle the path
+    # may be relative to an attached kernel's output. Needs the [train] extra (torch).
+    policy: str | None = None
+    policy_share: float = Field(default=1.0, gt=0.0, le=1.0)  # share of restarts it explores
 
 
 class RunConfig(_Model):

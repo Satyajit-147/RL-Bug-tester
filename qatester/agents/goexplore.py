@@ -9,8 +9,9 @@
 The explorer between resets is a sticky random policy (repeat the last action with
 probability `repeat`), as in Ecoffet et al.'s exploration phase, not the PPO policy the
 plan's T4 runs: it needs no GPU, and its coverage comes from the archive, which is what
-M8 measures (docs/decisions.md D46). Each map has its own archive. Every reset is an
-episode boundary for the env and its oracles.
+M8 measures (docs/decisions.md D46). Optionally a trained PPO agent explores instead
+(`policy`, D59): the plan's T4 with a frozen policy. Each map has its own archive. Every
+reset is an episode boundary for the env and its oracles.
 """
 
 from __future__ import annotations
@@ -57,6 +58,54 @@ class StickyRandom:
         return self.last
 
 
+class PolicyExplorer:
+    """A trained RecurrentPPO agent as the explorer (D59). Its actions are sampled, not its
+    most likely ones, so restarts from one cell still spread out; its LSTM memory starts
+    empty at every restart, since a load puts it somewhere that memory never saw."""
+
+    def __init__(self, model: Any) -> None:
+        self.model = model
+        self.state: Any = None
+        self.start = np.ones((1,), dtype=bool)
+
+    def reset(self) -> None:
+        self.state = None
+        self.start[:] = True
+
+    def act(self, obs: Obs) -> int:
+        action, self.state = self.model.predict(obs, state=self.state, episode_start=self.start,
+                                                deterministic=False)  # fmt: skip
+        self.start[:] = False
+        return int(action)
+
+
+def resolve_policy(path: str | Path) -> Path:
+    """`path` as given or, on Kaggle, under /kaggle/input (an attached kernel's output)."""
+    p = Path(path)
+    if p.exists():
+        return p
+    hits = sorted(Path("/kaggle/input").glob(f"**/{p}")) if not p.is_absolute() else []
+    if not hits:
+        raise FileNotFoundError(f"no policy checkpoint at {p}")
+    return hits[0]
+
+
+def load_policy(path: str | Path, seed: int) -> Any:
+    """Load a RecurrentPPO checkpoint on the CPU, one torch thread per worker. Torch is the
+    [train] extra, so it is imported only here."""
+    import torch as th
+    from sb3_contrib import RecurrentPPO
+
+    from qatester.env.observation import observation_space
+
+    th.set_num_threads(1)
+    th.manual_seed(seed)
+    model = RecurrentPPO.load(resolve_policy(path), device="cpu")
+    if model.observation_space != observation_space() or model.action_space.n != N_ACTIONS:
+        raise ValueError(f"{path}: trained on other observations or actions than this env's")
+    return model
+
+
 def save_root() -> Path:
     """Save files go to local disk: /kaggle/temp on Kaggle (PLAN: Kaggle rules)."""
     base = Path("/kaggle/temp")
@@ -78,6 +127,8 @@ class GoExplore:
     patience_min_resets: int = 2
     patience_max_steps: int = 6_000
     layer_novelty: bool = False  # D53: favour restarts in rare (keys, open doors) layers
+    policy: Any = None  # D59: a loaded PPO agent explores instead of the sticky random one
+    policy_share: float = 1.0  # ...on this share of restarts (the rest: sticky random)
     steps: int = 0
     iterations: int = 0
     loads: int = 0
@@ -85,6 +136,7 @@ class GoExplore:
     patient_steps: int = 0
     patient_timeouts: int = 0  # patient runs that ended by the time limit (softlock-checkable)
     dead_starts: int = 0  # archived starts that loaded into an already ended episode
+    policy_runs: int = 0  # restarts explored by `policy`
     curve: list[dict[str, Any]] = field(default_factory=list)
 
     def archive(self, name: str) -> Archive:
@@ -97,7 +149,9 @@ class GoExplore:
         """Go-Explore, one env step at a time, forever: yields (step info, episode over).
         `env` is a CurriculumEnv (it picks the map and takes `options["map"]`) or a plain
         QADoomEnv on one map (the demo)."""
-        explorer = StickyRandom(rng, self.repeat)
+        sticky = StickyRandom(rng, self.repeat)
+        agent = PolicyExplorer(self.policy) if self.policy is not None else None
+        explorer: StickyRandom | PolicyExplorer = sticky
         qa = env.unwrapped
         saved: list[Any] = []  # (path, recipe) of the save the archive just made, if any
 
@@ -136,6 +190,11 @@ class GoExplore:
                     continue
             else:
                 obs, info = env.reset(options={"map": name})
+            explorer = sticky
+            # No extra random draw without a policy, so earlier runs reproduce exactly.
+            if agent is not None and (self.policy_share >= 1.0 or rng.random() < self.policy_share):
+                explorer = agent
+                self.policy_runs += 1
             explorer.reset()
             self.iterations += 1
             self.patient_runs += patient
@@ -180,6 +239,7 @@ class GoExplore:
         return {"steps": self.steps, "iterations": self.iterations, "loads": self.loads,
                 "patient_runs": self.patient_runs, "patient_steps": self.patient_steps,
                 "patient_timeouts": self.patient_timeouts, "dead_starts": self.dead_starts,
+                "policy_runs": self.policy_runs,
                 "archives": {k: a.summary() for k, a in self.archives.items()},
                 "curve": self.curve}  # fmt: skip
 

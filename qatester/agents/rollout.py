@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 
 from qatester.agents.base import Agent
-from qatester.agents.goexplore import GoExplore
+from qatester.agents.goexplore import GoExplore, load_policy
 from qatester.agents.random_agent import RandomAgent
 from qatester.agents.scripted_agent import WallFollower
 from qatester.config import RunConfig
@@ -54,15 +54,19 @@ def _worker(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage],
                    track_recipe=ge_run)  # fmt: skip
     if cfg.agent == "goexplore":
         g = cfg.goexplore
+        policy = (load_policy(g.policy.format(seed=cfg.seed), seed=1000 * cfg.seed + rank)
+                  if g.policy else None)  # fmt: skip
         ge = GoExplore(g.p_reset, g.horizon, g.heuristic, g.productivity_guard, g.max_cells,
                        g.repeat, patience=g.patience, patience_min_resets=g.patience_min_resets,
                        patience_max_steps=g.patience_max_steps,
-                       layer_novelty=g.layer_novelty)  # fmt: skip
+                       layer_novelty=g.layer_novelty, policy=policy,
+                       policy_share=g.policy_share)  # fmt: skip
         try:
             episodes = [{"rank": rank, **e}
                         for e in ge.run(env, steps, np.random.default_rng([cfg.seed, rank, 1]))]
             summary = ge.summary()
-            print(f"go-explore worker {rank}: {ge.steps} steps, {ge.loads} loads, archives "
+            print(f"go-explore worker {rank}: {ge.steps} steps, {ge.loads} loads, "
+                  f"{ge.policy_runs} policy runs, archives "
                   f"{ {k: a['cells'] for k, a in summary['archives'].items()} }", flush=True)
             if queue is not None:
                 queue.put({"type": "goexplore", "rank": rank, "summary": summary})

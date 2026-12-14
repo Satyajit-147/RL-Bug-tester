@@ -1091,6 +1091,25 @@ old save). Behaviour is unchanged whenever a save succeeds, so earlier results s
 Tests: `test_save_as_the_player_dies_reports_no_file`,
 `test_archive_skips_a_save_that_wrote_nothing`.
 
+### D59. Go-Explore + PPO, Option A: the trained agent explores between restarts
+STATUS "What is not done": the plan's T4 explores from each restart with the trained
+agent; ours used a sticky random explorer (D46). Option A, the cheap half of that: a
+*frozen* trained agent replaces the random explorer, and the archive, restarts and
+saves stay as they are (training PPO from archive restarts, Option B, is not built).
+`goexplore.policy` names a RecurrentPPO checkpoint ("{seed}" becomes the run's seed;
+on Kaggle it is found under an attached kernel's output) and `goexplore.policy_share`
+the share of restarts it explores, the rest staying sticky random. The agent samples
+its actions (not its most likely one), so restarts from one cell still spread out, and
+its LSTM memory starts empty at every restart, since a load puts it somewhere that
+memory never saw. It runs on the CPU, one torch thread per worker; torch stays out of
+the light local install, so its end-to-end test runs in the Kaggle pre-flight. Without
+a policy nothing changes, not even the random stream. The agent is the curriculum T3b
+(71 maps, 2M steps): its seed-s checkpoint for seed s. Its checkpoints were checked to
+have this env's observation and action spaces, and the loader refuses any that do not.
+Experiment: the puzzle benchmark (D53) with the agent on every restart
+(`puzzle_goexplore_ppo`) and on half (`puzzle_goexplore_ppo_half`), 2 seeds each, the
+same 18 unseen maps and budget as `puzzle_goexplore_base`. Results: below, when in.
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.
