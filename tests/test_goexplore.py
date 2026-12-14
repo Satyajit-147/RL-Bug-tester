@@ -320,10 +320,11 @@ def test_goexplore_with_a_trained_policy_runs_end_to_end(tmp_path: Path) -> None
 
     from qatester.agents.policy import policy_kwargs
     from qatester.env.actions import N_ACTIONS
-    from qatester.env.observation import observation_space
+    from qatester.env.observation import observation_space as obs_space
 
     class Spaces(gym.Env):  # type: ignore[type-arg]
-        observation_space = observation_space()
+        # (a class body cannot see the function's names it rebinds, hence the alias)
+        observation_space = obs_space()
         action_space = gym.spaces.Discrete(N_ACTIONS)
 
     RecurrentPPO("MultiInputLstmPolicy", Spaces(), policy_kwargs=policy_kwargs(),
