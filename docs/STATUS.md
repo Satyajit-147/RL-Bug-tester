@@ -109,11 +109,17 @@ random play. On the puzzle benchmark (18 unseen switch-door maps, 2 seeds):
 | layer novelty, for reference | 64.5% | 8 / 7 | 0.36 |
 
 A negative result. On its own the agent is significantly worse than random play: only
-38% of its restarts find somewhere new (69% for random), and it opens doors and picks up
-keys far less often. It learned to roam near where it starts, not to work a level's
-switches, the same reason it never reaches a goal above. Half and half with random play
-it is level with layer novelty, not significantly better. A frozen agent cannot add
-skills it does not have; Option B (training PPO from archive restarts) is what would.
+38% of its restarts find somewhere new (69% for random). Half and half, the seeds
+disagree (+7.5 and -2.4 points): no better than random play.
+
+A check (`scripts/check_explorer.py`) rules out the agent being broken by how it is run:
+on its training maps it picks up keys and opens doors at its training rates (14.8% vs
+20.2%, p = 0.31; 1.6% vs 1.8%), and its novelty and time inputs inside Go-Explore look
+like training's. What it does wrong, measured on the puzzle maps: it travels further per
+run than random play (62 cells vs 40) but takes the *same route* every time (new cells
+per run equal, ~15), and opens a door in 6% of runs against 51%. Go-Explore needs
+restarts that spread out and doors that open. A frozen agent cannot add skills it does
+not have; Option B (training PPO from archive restarts) is what would.
 
 ### Why M7 failed (D44, D45)
 

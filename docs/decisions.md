@@ -1123,13 +1123,37 @@ find a new cell 38% of the time against 69% for sticky random, and its archives 
 cells per map and worker against 312. The loss is mostly in the keys and doors part of a
 cell, not in floor area: 1.5 cells per (x, y) place against 2.1, so it changes the
 level's state (opens doors, picks up keys) far less often. That fits what was known about
-this agent: on its own training maps it never reaches a level's goal (STATUS, the
-curriculum agent). It learned to roam near where it starts, not to work a switch or door,
-and Go-Explore can only keep progress an explorer makes. Sampling its actions does not
-make up for it: a confident policy samples close to its most likely action. Mixed half
-and half with random play it is as good as layer novelty (64.1%), and best on some maps
-(GEN1000014 81% against 56%, GEN1000015 84% against 62%), but over 18 maps it is not
-significantly better than random play alone. No false alarms in any of the 72 map runs.
+this agent: on its own training maps it rarely reaches a level's goal (STATUS, the
+curriculum agent), and Go-Explore can only keep progress an explorer makes. Mixed half
+and half with random play the mean is 64.1%, but the seeds disagree (+7.5 points on seed
+0, -2.4 on seed 1), so it is no better than random play alone. No false alarms in any of
+the 72 map runs.
+
+Check (`scripts/check_explorer.py`, `results/check_explorer_seed{0,1}.json`, one Kaggle
+CPU session): was the agent weakened by how it is loaded and run here, or is it this
+weak? Three parts, both seeds.
+- It plays as in training. Alone on the 16 generated training maps it played most in
+  the second half of training, with its saved visit counts (D39), 4 episodes each: keys
+  in 14.8% of 128 episodes against 20.2% of its 109 training episodes on the same maps
+  (Fisher p = 0.31), doors 1.6% against 1.8% (p = 1.0). Goals 0 against 5 (p = 0.02
+  alone, 0.06 after Holm over the three rates): rare either way, and not what the
+  puzzle maps test.
+- Its inputs are not the cause. Fresh visit counts instead of its training ones change
+  nothing consistently (keys 15.6% against 14.8%). Inside Go-Explore its novelty inputs
+  average 0.17-0.19, near the 0.11-0.12 of its training maps, and the time input never
+  passes 0.9, so a load deep in a level does not show it "almost out of time".
+- What it does differently, measured on the 18 puzzle maps: 6 runs of 500 steps from the
+  start per map and explorer, visit counts kept across a map's runs. The agent travels
+  further per run than sticky random (62 cells against 40) but takes the same route each
+  time: new cells per run are equal (14.7 against 15.0), and after its first run it adds
+  almost nothing. It opens a door in 6% of runs against 51%, and presses USE with
+  something usable ahead 3% of the time against 41% (sticky random's built-in USE rule,
+  D46). Go-Explore needs restarts that spread out and doors that open; it gets neither.
+  Sampling its actions instead of taking the most likely one does not spread it out: the
+  policy is confident.
+Found on the way: the checkpoints' pickled training schedules segfault on another
+Python version (saved on 3.13); `load_policy` now replaces them, as playing needs none.
+The Kaggle runs above loaded on 3.13 and were not affected.
 Decision: the option stays off by default (`policy: null`). Option A does not fix the
 puzzle limitation (STATUS, limitation 3). A frozen agent helps Go-Explore only if it
 already knows how to make progress in new levels, which this one does not; that needs an
