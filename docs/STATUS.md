@@ -1,4 +1,4 @@
-# Project status (2026-11-15)
+# Project status (2026-12-14)
 
 What is built, what the results are, what is missing. The *why* behind every change from
 the plan is in [decisions.md](decisions.md) (cited as D-numbers below).
@@ -20,7 +20,7 @@ pass before the next one starts.
 | M6 | Testers T1 (random), T2 (scripted), T3a (PPO) running; PPO learns MAP01 | ✅ passed: 100% / 90% goal rate at eval (D40) |
 | M7 | T3b (PPO + curiosity + Bug Book) explores MAP07 significantly better than T3a | ❌ failed twice (D44, D45): a documented negative result |
 | M8 | T4 Go-Explore covers ≥ 80% of MAP07 at 1M steps | ✅ passed: 92% on all 5 seeds (D46) |
-| M9 | Full evaluation E1-E7, figures, calibration | 🟡 partial: E1, E2, E6 done with figures ([results/RESULTS.md](results/RESULTS.md)); E3, E4, E5, E7, calibration not done |
+| M9 | Full evaluation E1-E7, figures, calibration | ✅ done except one ablation: E1, E2, E6 ([results/RESULTS.md](results/RESULTS.md)); E3, E4, E5 ([results/ABLATIONS.md](results/ABLATIONS.md)); E7 and calibration (below). The E5 absolute-position ablation was not run |
 | Demo | QA Lab app: generate maps, plant bugs, watch a tester, reveal the answer key | ✅ done |
 | — | Go-Explore patience: confirm "stuck forever" bugs | ✅ 4/4 MAP07 bugs on all 5 seeds (D48) |
 | Fixer F0 | Six edit ops that can repair every bug kind | ✅ all 16 planted bugs, all 7 kinds, in the engine (D49) |
@@ -74,9 +74,10 @@ writing (`configs/unseen_goexplore_patience_gen.yaml`).
 By type (random / scripted): trap pits 11/12 and 11/12, broken locks 11/11 and 10/11,
 teleport loops 9/10 and 9/10, one-way lifts 6/7 and 5/7, bad pickups 6/8 and 6/8, leaky
 walls 6/10 and 7/10, dead switches 2/8 and 0/8. The two false alarms are on generated
-maps with no planted bug: a "confined" in a lift's lower room (GEN1000003) and a
-"wedge" in a corner (GEN1000024). Neither has been replayed yet, so whether each is a
-detector edge case or a real flaw in the generated level is open.
+maps with no planted bug. The "wedge" in a corner (GEN1000024) was the map's imp pinning
+the player: a detector edge case, fixed (D54). The "confined" in a lift's lower room
+(GEN1000003, 1 report in 3.9M steps) did not come back in a 400k-step rerun and is still
+unexplained.
 
 ### Bug detectors (precision)
 
@@ -105,6 +106,32 @@ goal: reaching the bugs, not judging them, is the bottleneck.
   a count-based bonus does not reliably teach that.
 - Go-Explore (M8) fixes exactly this failure: it saves the game at every new place and
   restarts from there, so progress past a door is never lost.
+
+### Reward balance, restart choice and ablations (E3, E4, E5)
+
+All on MAP07, 3 new seeds per variant against the 5-seed baselines above. Full tables:
+[results/ABLATIONS.md](results/ABLATIONS.md) (`python scripts/ablations.py`).
+
+| Experiment | Variants | Best | Significant? |
+|---|---|---|---|
+| E3 reward balance α (PPO + curiosity, 600k) | α = 0 / 0.25 / 0.5 / 0.75 / 1: explored 33% / 35% / 60% / **70%** / 64%, bugs 0 / 0 / 0.8 / **1.3** / 0.4 | **α = 0.75**: highest coverage, most bugs, smallest spread (± 7). α ≤ 0.25 never leaves the first room | no (Holm p = 1.0, A12 0.60) |
+| E4 Go-Explore restart choice (1M) | mixed / frontier / count / uniform: all 92%, 3 of 4 bugs, 0 false alarms; 90% reached at 472k / 587k / 560k / 613k steps | **mixed** (the default): fastest to 90% | no (A12 0.23-0.27) |
+| E5 no Bug Book (PPO, 600k) | 63% vs 60% with it | no difference | no |
+| E5 no productivity guard (Go-Explore, 1M) | 92%, 90% at 533k vs 472k | faster early (68% at 200k vs 49%), slower to 90% | no |
+| E5 absolute position | not run (needs an observation change and GPU training) | | |
+
+With 3 seeds per variant no difference reaches p < 0.05 after Holm correction; the
+directions are what to go by, and they all agree with the defaults except α (0.75 over
+0.5 for PPO).
+
+### Confidence calibration
+
+`python scripts/calibrate.py` → `results/calibration.json`. The detectors are
+*under*-confident: 98% of 308 graded reports are real, but their mean confidence is
+0.91. One temperature fitted on MAP02/04/06 (T = 0.29) brings the expected calibration
+error on MAP03/05/07 from 0.082 to 0.0007; fitted on generated training maps and tested
+on generated test maps, from 0.073 to 0.018. The report shows both raw and calibrated
+confidence.
 
 ### Fixer loop: detect → fix → re-test (non-learned Fixer)
 
@@ -181,12 +208,9 @@ exit works, but whether that report was real was not checked.
 | Item | Why not / what it needs |
 |---|---|
 | **T4 with the PPO policy.** The plan's T4 explores from each restart with the trained agent; ours uses a sticky random explorer that presses USE when something usable is in front (D46) | GPU training with save/load resets inside PPO rollouts (treat each reset as an episode boundary for GAE): days of work |
-| **E3** alpha sweep (reward balance α ∈ {0, 0.5, 1} on T3b, 3 seeds) | ~4 GPU hours |
-| **E5** component ablations (no Bug Book, no productivity guard, absolute position) | ~6 GPU hours |
-| **E4** reset heuristic comparison (mixed vs frontier vs uniform on T4) | CPU only now that T4 is CPU: configs + runs, ~half a day |
+| **E5 absolute-position ablation** (E3, E4, the other E5 ablations, E7 and calibration are done, above) | an observation change plus PPO retraining on GPU, 3 seeds: ~6 GPU hours |
 | **E6** on unseen maps | ✅ done for T1, T2 and T4 + patience (above); the trained PPO agent was not evaluated there |
-| **E7** regression: replay the Bug Book of a buggy build on the fixed build | CPU only; `qatester/replay.py` exists; needs a script |
-| **Calibration** (fit temperature on MAP02/04/06, report ECE on MAP03/05/07) | CPU only; `qatester/report/calibrate.py` exists; needs runs + a script |
+| More seeds for E3-E5 | 3 seeds per variant show directions but no significant differences; 10 would need ~3× the runs |
 | **PPO in the demo app** | CPU PyTorch locally + a checkpoint from the Kaggle outputs |
 | Higher recall from PPO | research: the agent must reach more of each level |
 | **Learned Fixer** (F2-F6 in [FIXER_PLAN.md](FIXER_PLAN.md)) | the loop runs with a non-learned Fixer; an LLM Fixer (Qwen + GRPO, rewarded by QA's re-test) and the Planter that makes the loop co-evolve are designed, not built |
@@ -201,12 +225,19 @@ Kaggle GPU quota: 30 hours a week per account, reset every Saturday 00:00 UTC.
    out* with the player stuck, and plain Go-Explore restarts every 500 steps. Patience
    lets 10% of its steps play to the time-out and finds the lift on every seed; it is off
    by default, so turn it on (`goexplore.patience: 0.1`) for new runs.
-2. **Go-Explore findings have no replay.** A ViZDoom demo replays only from the map start,
-   and in a process that has recorded a demo, ViZDoom freezes the clock after every
-   load (D46). Go-Explore reports carry a position but no `.lmp`.
+2. **Some Go-Explore findings have no replay** (mostly fixed, D52). A ViZDoom demo replays
+   only from the map start, and save/load drifts by a few tics, so an exact replay is not
+   possible. Go-Explore now records how it reached each save, replays that from the map
+   start, and keeps the `.lmp` only if the same bug shows again: 9 of 12 reports on 5
+   hand-made maps get one. The rest (an `unreachable` report, which spans episodes, and
+   long patient runs that drift too far) carry a position only.
 3. **Puzzle levels limit exploration.** On generated maps a switch can open a door in
-   another room. Random-style exploration rarely presses the right switch, so demo runs
-   explore 25-85% of a map and find 0-3 of its 2-3 bugs.
+   another room. Random-style exploration rarely presses the right switch. Layer novelty
+   (D53, `goexplore.layer_novelty: true`) restarts more often from the first cells after
+   a door opened: on 18 unseen switch-door maps, 2 seeds each, mean coverage 61.5% →
+   64.5%, with big gains where a door hides much of the map (+27, +20, +14 points) and
+   small losses on maps already well covered; not significant (Wilcoxon p = 0.18). It
+   stays off by default; still the main open limitation.
 4. **Results are on Doom-like levels generated by our own generator**, with 7 bug types we
    defined. Real game bugs are messier.
 
@@ -216,5 +247,8 @@ Kaggle GPU quota: 30 hours a week per account, reset every Saturday 00:00 UTC.
   uploads the code as a private Kaggle dataset and pushes a notebook that runs a
   pre-flight test cell before any long job; GPU jobs can have a progress gate that stops
   a run whose agent isn't learning; a watchdog kills a finished run that hangs on exit.
-- Every finding carries a seed, map, step count and (for non-Go-Explore testers) a replay,
-  so any report can be reproduced with `scripts/replay.py`.
+- Every finding carries a seed, map, step count and a replay (Go-Explore: when the
+  replay from the map start shows the bug again, D52), so a report can be reproduced with
+  `scripts/replay.py`.
+- A Go-Explore worker survives a save that ViZDoom does not write (the player dies
+  during it, D58), and a worker that hangs on exit is killed once its results are in (D56).

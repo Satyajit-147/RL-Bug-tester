@@ -1,0 +1,23 @@
+# E7 input and D52 check: Go-Explore + patience on MAP03, 60k steps; its reports carry demos
+# replayed from the map start (D52), which scripts/regression.py replays on both builds.
+run_name: e7_goexplore_MAP03
+agent: goexplore
+total_steps: 60_000
+n_envs: 4
+seed: 0
+maps:
+  variant: buggy
+  curriculum:
+    - {until: 60_000, maps: [MAP03], weights: [1.0]}
+reward:
+  alpha: 0.5
+goexplore:
+  p_reset: 0.5
+  horizon: 500
+  heuristic: mixed
+  productivity_guard: true
+  max_cells: 20_000
+  repeat: 0.9
+  patience: 0.1
+  patience_min_resets: 2
+  patience_max_steps: 6_000
