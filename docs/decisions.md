@@ -284,6 +284,7 @@ oracles:
     conf_saturation_tics: 350
     vertical_drop_mu: 24.0
     vertical_confidence: 0.9
+    monster_clear_mu: 64.0  # D54
   bounds:
     player_radius_mu: 16.0
     z_tolerance_mu: 8.0
@@ -313,6 +314,7 @@ oracles:
     stall_mu_per_tic: 1.0
     face_cone_deg: 45.0
     player_radius_mu: 16.0
+    door_open_mu: 8.0  # D57
 ```
 
 ### D28. M4 accepted 2026-10-24
@@ -963,6 +965,131 @@ unreached) is left for the learned Fixer, which will search harder for such shor
 The other 7 kept fixes were real: 3 switch tags restored, 2 pits raised, a teleport
 pair moved back to its room centres, and an over-cap pickup changed to a stimpack (not
 the original medikit, but no longer over the cap).
+
+## 2026-12-13 — Pending work: replays, puzzle levels, E3-E7, calibration
+
+### D52. Go-Explore findings get demos: recipes replayed from the map start
+STATUS "Known limitations" 2: Go-Explore findings had no demo, since a .lmp replays only
+from the map start and a process that recorded one freezes the clock after a load (D46).
+**Measured first** (scratch probes on MAP02/03/05/07): replaying Go-Explore's actions
+from the map start does not land in the same state. `save()` itself advances the game
+2 tics with the last action's buttons still held (measured: tic 94 before a save, 96
+after), and even repeating the exact save/load sequence with the same seeds matched only
+2 of 12 chains bit for bit. So an exact replay is not on offer; a verified one is.
+**What is built.** With `track_recipe` (Go-Explore workers only) the env keeps the ops
+that led to the current state from a new episode: the game seed, each action, and a
+marker at each save. An archive entry keeps the recipe of its save, and a run loaded
+from it continues that recipe, so every finding carries one (`Finding.replay`; the
+cross-episode `unreachable` family has no single episode and gets none). When the
+report has no demo for a cluster, `qatester.replay.reproduce` plays the recipe of the
+representative (then up to 2 more members) in a recording env, holding the last
+buttons for 2 tics at each save marker, and runs the oracles over the replayed records
+from the tic the original run began at. The .lmp is kept only if the same family and
+kind fire within 128 mu (the scoring radius); the report says the demo is a replay from
+the map start. No detector changed.
+**Result** (5 hand-made maps, 60k steps each, patience 0.1): 9 of 12 reports now have
+a demo (0 before). Each of the 9 .lmp files, replayed on its own by
+`replay.replay_records` through the oracles, shows its bug again. Without one: an
+`unreachable` report (no single episode, by nature), a `confined` softlock (a 6,000-step
+patient run drifts too far over many save/load hops) and one of four trap reports on
+MAP02. Regression test: `test_goexplore_reports_come_with_a_demo_that_shows_the_bug_again`.
+
+### D53. Layer novelty for puzzle levels (optional, off by default)
+STATUS "Known limitations" 3: on generated maps a switch can open a door rooms away. The
+open-door mask is part of the cell (D46), so pressing the switch does make a new cell,
+at the switch. But the frontier term measures x, y only, and the switch's surroundings
+are already reached, so that cell looks like any other and the restart that would carry
+the open door to its room is rarely drawn. `goexplore.layer_novelty` multiplies each
+restart weight by 1 / sqrt(cells sharing its keys and open doors): a new layer starts
+with one cell, so it is drawn about sqrt(n) times more often than a cell of the old
+layer. It uses only the archive. Tested on the 18 unseen generated maps with a
+switch-operated door (bug-free builds, `configs/puzzle_goexplore_{base,layers}.yaml`):
+results in docs/results/ABLATIONS.md and D55.
+
+### D54. Oracle fix: an imp pinning the player in a corner is not a wedge
+STATUS left two false alarms on bug-free generated maps unexplained. **GEN1000024's
+wedge** (scripted tester): rerun alone (scripted, 400k steps, seed 0) it came back 4
+times in 3 episodes, at (877-880, 731-744), the north-east corner of room r11, which
+holds the map's one imp. Replaying the 3 demos and reading the engine's objects: in each
+the imp stood 38-55 mu from the player for the whole window while the player's health
+fell (79 -> 13, 61 -> 22, 82 -> 16). Two walls blocked two directions and the imp's body
+the rest: the stuck family saw pushes in 3+ directions without movement, which is its
+wedge rule, but the cause is a monster, not the level. The original report, at
+(880, 295), is the matching corner of r10, which opens onto r11.
+**Fix.** `StepRecord.monster_mu`, the distance to the nearest monster object (from the
+engine, like position; the env and `replay.replay_records` fill it). A wedge window with
+any record under `stuck.monster_clear_mu = 64` (imp radius 20 + player 16 + margin) is no
+evidence. The frozen block gains this one threshold. ViZDoom's objects carry no health,
+so a corpse counts too; planted bugs involve no monsters, so no planted bug can be hidden
+by it (all engine defect tests pass). **Check.** The same rerun: 4 raw findings before, 0
+after. Regression test `test_a_monster_pinning_the_player_in_a_corner_is_not_a_wedge`.
+**GEN1000003's confined** (random tester, 1 report in 3.9M steps) did not come back in a
+400k-step rerun on that map alone, so it stays unexplained; it has no replay to study.
+
+### D55. Results of the pending experiments, and which settings to use (2026-12-14)
+Tables: docs/results/ABLATIONS.md; summaries in STATUS.md. MAP07, 3 new seeds per
+variant against the 5-seed baselines; Holm-corrected one-sided Mann-Whitney and A12.
+- **E3, reward balance α (PPO + curiosity, 600k).** Explored 33 / 35 / 60 / 70 / 64% and
+  0 / 0 / 0.8 / 1.3 / 0.4 bugs for α = 0 / 0.25 / 0.5 / 0.75 / 1. α ≤ 0.25 never leaves
+  the first room: with too little "play properly" reward the agent never learns the
+  door. α = 0.75 is best on all three counts (coverage, bugs, spread) but not
+  significantly (p = 1.0 after Holm, A12 = 0.60).
+- **E4, Go-Explore restart choice (1M).** Every heuristic ends at 92% with 3 of 4 bugs
+  and 0 false alarms; the default `mixed` reaches 90% first (472k steps against
+  560-613k). No difference is significant.
+- **E5.** No Bug Book: 63% vs 60%, no difference (the Bug Book is there for regression,
+  E7, not exploration). No productivity guard: faster at 200k (68% vs 49%),
+  slower to 90% (533k vs 472k); not significant. Absolute position: not run.
+- **E7.** 19 Bug Book entries: 18 show again on the buggy build, 0 on the fixed build,
+  all 19 removed within 20 rounds.
+- **Calibration.** The detectors are under-confident (98% of reports real, mean
+  confidence 0.91); a temperature of 0.29 cuts held-out ECE from 0.082 to 0.0007.
+- **Puzzle levels (D53).** Layer novelty: 61.5% → 64.5% mean coverage on 18 unseen
+  switch-door maps, better on 8, worse on 7, Wilcoxon p = 0.18.
+**Decision: which settings to use.** Go-Explore + patience (`goexplore.patience: 0.1`),
+restart heuristic `mixed`, productivity guard on: the main tester (92%, 4 of 4 bugs, 0
+false alarms on MAP07). Layer novelty off by default; turn it on for levels gated by
+switches far from their doors. For PPO testers α = 0.75 is the better setting, but the
+configs keep α = 0.5 until more seeds show a significant difference. Keep the Bug Book:
+it costs nothing in coverage and E7 shows it does its regression job. Report calibrated
+confidence with the fitted temperature.
+
+### D57. Oracle fix: a press on a door that is already open is no attempt
+The puzzle benchmark (D53) runs Go-Explore on bug-free builds, so every report there is a
+false alarm. Four came up in three runs (code 2dbebc9, before D54). **Three were
+`unreachable/broken_trigger`** on GEN1000005, GEN1000015 and GEN1000022, each behind a
+switch-operated door. Replaying their demos from the run's start tic: the door sector was
+at its full open height (ceiling 124 over floor 0) from the first record on, and every
+counted failure (5, 11 and 7) was a switch press on that open door. Go-Explore had
+restarted from a save made after the switch opened the door (Door_Open stays open), so
+the press could do nothing; the tracker only excused a door that had moved since the
+episode began, which a load hides. Then the room behind was never entered and the family
+fired. Fix: a press on a door or locked door whose live ceiling is more than
+`attempts.door_open_mu = 8` above its floor is no attempt (the frozen block gains it).
+Lifts are untouched. **The fourth** was a wedge on GEN1000014 with the map's imp 37 mu
+away: the D54 case. Re-judged from their demos with both fixes, none of the four is
+reported. Regression test `test_a_switch_whose_door_is_already_open_is_not_a_failed_attempt`.
+
+### D56. A worker stuck in interpreter teardown no longer loses a run
+`puzzle_goexplore_layers_seed1` on Kaggle (Python 3.13) explored its 900k steps in
+about 35 minutes, then the main process waited in `Pool.__exit__` for a worker that was
+stuck in its atexit finalizers (its SIGTERM handler raised SystemExit inside one) until
+the launcher's 8-hour watchdog killed the job. The findings are written only after the
+rollout returns, so the run left nothing. One run in about 30 since D46. `run_rollout`
+now gives finished workers `EXIT_GRACE_S = 120` s to exit once their results are in, then
+kills any still alive before leaving the pool. The run was redone locally (see D58).
+
+### D58. A save that ViZDoom does not write is skipped, not a crashed worker
+The local rerun of `puzzle_goexplore_layers_seed1` lost its findings too, for a different
+reason: one worker died with `FileNotFoundError` moving `s.sav` into the archive
+(GEN1000014), and the pool's teardown then waited on another worker (the D56 hang; that
+run had started seconds before the D56 fix was saved). Measured: when the player dies in
+the tics a save takes, `is_episode_finished()` is still False when the save starts, and
+ViZDoom writes no file. `save_state` now returns False when no file appears, and the
+archive then leaves the cell unsaved (a new cell is not added; a faster arrival keeps the
+old save). Behaviour is unchanged whenever a save succeeds, so earlier results stand.
+Tests: `test_save_as_the_player_dies_reports_no_file`,
+`test_archive_skips_a_save_that_wrote_nothing`.
 
 ## Open issues found in PLAN.md
 

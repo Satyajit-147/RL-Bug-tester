@@ -1,0 +1,26 @@
+# E5 ablation "no Bug Book" (PLAN: Experiment grid): t3b_map07.yaml with the Bug Book off,
+# so no +1.5 for returning to known bugs. 600k steps, 3 seeds; compare with t3b_map07.
+run_name: e5_nobugbook_map07
+agent: ppo
+total_steps: 600_000
+n_envs: 2
+seed: 0
+device: auto
+ckpt_every: 100_000
+metrics_every: 10_000
+maps:
+  variant: buggy
+  curriculum:
+    - {until: 600_000, maps: [MAP07], weights: [1.0]}
+reward:
+  alpha: 0.5
+  adversarial:
+    novelty_scale: 0.05
+bugbook:
+  enabled: false
+eval:
+  every: 200_000
+  episodes: 5
+  final_episodes: 10
+  maps: [MAP07]
+  variant: buggy

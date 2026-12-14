@@ -79,7 +79,9 @@
       position ({{ "%.0f"|format(f.position[0]) }}, {{ "%.0f"|format(f.position[1]) }}, {{ "%.0f"|format(f.position[2]) }}).</p>
     {% if f.repro.demo %}
     <p>Reproduce: <code>python scripts/replay.py {{ f.repro.demo }} --wad {{ r.wad }} --map {{ r.map_lump }}</code>
-      (episode {{ f.repro.episode }}, tics {{ f.repro.tic_range[0] }}–{{ f.repro.tic_range[1] }}).</p>
+      {% if f.repro.replayed_from_tic is not none %}(a replay from the map start that shows the bug
+      again; the tester's own run began at tic {{ f.repro.replayed_from_tic }} from a saved game).
+      {% else %}(episode {{ f.repro.episode }}, tics {{ f.repro.tic_range[0] }}–{{ f.repro.tic_range[1] }}).{% endif %}</p>
     {% else %}<p class="empty">No demo recorded for this finding.</p>{% endif %}
     <pre>{{ evidence_json[f.id] }}</pre>
   </details>

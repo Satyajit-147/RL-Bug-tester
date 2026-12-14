@@ -301,7 +301,9 @@ class AttemptTracker:
       facing it, within reach) for `throat_push_tics` without making progress.
     - teleport: standing on the pad without arriving within the window.
     Attempts on a portal that already moved this episode (an open door) are ignored, and
-    so are presses while its door or lift is still moving: Doom ignores those (D44).
+    so are presses while its door or lift is still moving: Doom ignores those (D44). So
+    is a press on a door that is open already (ceiling above floor by `door_open_mu`):
+    an episode loaded by Go-Explore can begin with a switch's door open (D57).
     `started[pid]` is when the latest failed attempt on `pid` began (the press, the
     start of the push), which is earlier than the step that reports the failure.
     """
@@ -318,6 +320,7 @@ class AttemptTracker:
         self.stall = cfg.stall_mu_per_tic
         self.cone = cfg.face_cone_deg
         self.radius = cfg.player_radius_mu
+        self.open_mu = cfg.door_open_mu
         self.reset()
 
     def reset(self) -> None:
@@ -376,6 +379,10 @@ class AttemptTracker:
                 sector = lv.portal_sector.get(p.id)
                 if sector is not None and self._already_moved(floors, ceilings, sector):
                     continue
+                if (p.kind in ("door", "locked_door") and sector is not None
+                        and sector < len(floors)
+                        and ceilings[sector] - floors[sector] > self.open_mu):  # fmt: skip
+                    continue  # already open, e.g. opened before a Go-Explore load (D57)
                 if sector is not None and self.prev_heights is not None and self._moved(
                     floors, ceilings, sector, self.prev_heights[0][sector],
                     self.prev_heights[1][sector],

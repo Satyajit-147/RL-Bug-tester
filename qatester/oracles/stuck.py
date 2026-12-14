@@ -11,7 +11,9 @@ than `push_progress_mu`. Counting directions in the world frame catches an agent
 turns while pushing forward; requiring a *sustained* push stops an agent jittering in a
 corner, which faces many directions for a tic or two each, from looking wedged. Only a
 push on the ground counts: Doom gives almost no air control, so a move commanded
-mid-jump goes nowhere without anything being wrong (D47).
+mid-jump goes nowhere without anything being wrong (D47). Nor does a window with a
+monster within `monster_clear_mu` (D54): an imp can pin the player in a corner, which
+looks exactly like a wedge but is the monster's body, not the level.
 
 Vertical trap: the agent stands in a sector whose live floor is more than 24 mu below
 every neighbouring sector's live floor, and the intended level gives that sector no
@@ -104,6 +106,8 @@ class StuckOracle:
             return False
         if diameter([(s.x, s.y) for s in steps]) >= self.cfg.displacement_mu:
             return False
+        if any(s.monster_mu < self.cfg.monster_clear_mu for s in steps):
+            return False  # a monster may be what pins the player (D54)
         return len(self._failed_pushes(steps)) >= self.cfg.min_escape_directions
 
     def _vertical_trap(self, step: StepRecord) -> list[Finding]:

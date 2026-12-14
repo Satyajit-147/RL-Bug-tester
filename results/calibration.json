@@ -1,0 +1,47 @@
+{
+ "temperature": 0.2856,
+ "plan_split": {
+  "temperature": 0.2856,
+  "fit_n": 20,
+  "test_n": 141,
+  "test_true_share": 1.0,
+  "ece_before": 0.0819,
+  "ece_after": 0.0007,
+  "mean_conf_before": 0.9181,
+  "mean_conf_after": 0.9993
+ },
+ "generated_split": {
+  "temperature": 0.0284,
+  "fit_n": 37,
+  "test_n": 271,
+  "test_true_share": 0.9779,
+  "ece_before": 0.0733,
+  "ece_after": 0.0184,
+  "mean_conf_before": 0.9089,
+  "mean_conf_after": 0.989
+ },
+ "reports": 308,
+ "true_share": 0.9805,
+ "true_share_by_family": {
+  "invariant": [
+   43,
+   43
+  ],
+  "out_of_bounds": [
+   42,
+   42
+  ],
+  "softlock": [
+   70,
+   71
+  ],
+  "stuck": [
+   128,
+   130
+  ],
+  "unreachable": [
+   19,
+   22
+  ]
+ }
+}

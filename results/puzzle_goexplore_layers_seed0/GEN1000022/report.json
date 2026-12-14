@@ -1,0 +1,68 @@
+{
+ "run_id": "puzzle_goexplore_layers_seed0",
+ "map": "GEN1000022",
+ "wad_sha256": {
+  "qa_scenarios_fixed.wad": "238325d609d5a3a52b0cc24f3769f95da6c28299340539e6d4705ae2bec66692"
+ },
+ "git_sha": "unknown",
+ "env_steps": 900000,
+ "wall_clock_s": 512.7,
+ "coverage": {
+  "cell": 0.75,
+  "entity": 0.875,
+  "connection": 0.8,
+  "abstract_states": 809
+ },
+ "findings": [
+  {
+   "id": "GEN1000022-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.41,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1056.0,
+    1024.0,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 1,
+   "first_seen_step": 62964,
+   "repro": {
+    "demo": "demos/GEN1000022-unreach-01.lmp",
+    "save": null,
+    "episode": 31,
+    "env_seed": 3,
+    "tic_range": [
+     0,
+     3584
+    ],
+    "steps": 896,
+    "replayed_from_tic": 1494
+   },
+   "evidence": {
+    "episode": 31,
+    "rooms": [
+     "r21"
+    ],
+    "cells_unvisited": 56,
+    "failed_attempts": {
+     "p_r22_r21": 7
+    }
+   },
+   "summary": "Repeated tries to open the way into r21 failed in r21 near (1056, 1024)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP23",
+ "wad": "qa_scenarios_fixed.wad",
+ "raw_findings": 1,
+ "temperature": 1.0
+}

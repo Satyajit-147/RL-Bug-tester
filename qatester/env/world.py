@@ -30,6 +30,13 @@ PICKUP_CLASSES = frozenset({
     "GreenArmor", "BlueArmor", "ArmorBonus",
     "Clip", "ClipBox", "Shell", "ShellBox", "RocketAmmo", "RocketBox", "Cell", "CellPack",
 })  # fmt: skip
+# Monsters' ViZDoom class names: their bodies block the player (D54). The corpus places
+# only imps; the rest are listed so a new map's monsters count too.
+MONSTER_CLASSES = frozenset({
+    "DoomImp", "Zombieman", "ShotgunGuy", "ChaingunGuy", "Demon", "Spectre", "LostSoul",
+    "Cacodemon", "HellKnight", "BaronOfHell", "Arachnotron", "PainElemental", "Revenant",
+    "Fatso", "Archvile", "Cyberdemon", "SpiderMastermind", "WolfensteinSS",
+})  # fmt: skip
 PICKUP_TYPES = frozenset({"key_red", "key_blue", "key_yellow", "health", "armour", "ammo"})
 SWITCH_TYPES = frozenset({"switch", "exit_switch"})
 KEY_BITS = {"key_red": 1, "key_blue": 2, "key_yellow": 4}
@@ -133,6 +140,13 @@ class World:
         r = USE_RANGE_MU
         return [i for i, s in self.switches.items()
                 if segment_distance(x, y, s) <= r and ray_hits_segment(x, y, angle, r, s)]  # fmt: skip
+
+
+def nearest_monster_mu(objects: Iterable[Any], x: float, y: float) -> float:
+    """Distance from (x, y) to the nearest monster object (inf if none). A corpse still
+    counts: ViZDoom's objects carry no health, so a wedge beside a corpse is excused too."""
+    return min((math.hypot(o.position_x - x, o.position_y - y) for o in objects
+                if o.name in MONSTER_CLASSES), default=math.inf)  # fmt: skip
 
 
 def keys_mask(keys: Iterable[str]) -> int:

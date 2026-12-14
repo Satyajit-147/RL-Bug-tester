@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import shutil
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -30,6 +30,7 @@ from qatester.report.severity import critical_rooms, room_of, severity
 
 ABBR = {"crash": "crash", "stuck": "stuck", "out_of_bounds": "oob", "unreachable": "unreach",
         "invariant": "inv", "softlock": "soft"}  # fmt: skip
+REPRODUCE_TRIES = 3  # cluster members a Go-Explore replay is tried on (D52)
 COLOUR = {"crash": "#000000", "stuck": "#e67e22", "out_of_bounds": "#c0392b",
           "unreachable": "#8e44ad", "invariant": "#2980b9", "softlock": "#16a085"}  # fmt: skip
 
@@ -106,8 +107,13 @@ def build_report(
     min_samples: int = 3,
     weights: Mapping[str, float] | None = None,
     temperature: float = 1.0,
+    reproduce: Callable[[RawFinding, Path], bool] | None = None,
 ) -> dict[str, Any]:
-    """Cluster, rank and write report.json / report.html for one map into `out_dir`."""
+    """Cluster, rank and write report.json / report.html for one map into `out_dir`.
+
+    `reproduce(finding, demo_path)` (Go-Explore runs, D52) is tried on a cluster with no
+    demo: on its representative, then on the next members that carry a recipe, until
+    one replay shows the bug again and writes its demo."""
     intent = truth.intent_only() if "defects" in truth.data else truth
     critical = critical_rooms(intent)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -129,6 +135,14 @@ def build_report(
             (out_dir / "demos").mkdir(exist_ok=True)
             shutil.copyfile(rep["demo_path"], out_dir / "demos" / f"{fid}.lmp")
             demo = f"demos/{fid}.lmp"
+        from_tic = None
+        if demo is None and reproduce is not None:
+            tries = [rep] + sorted((m for m in c.members if m is not rep),
+                                   key=lambda m: -m["confidence"])  # fmt: skip
+            for m in [m for m in tries if m.get("replay")][:REPRODUCE_TRIES]:
+                if reproduce(m, out_dir / "demos" / f"{fid}.lmp"):
+                    demo, from_tic = f"demos/{fid}.lmp", m["replay"]["from_tic"]
+                    break
         out_findings.append({
             "id": fid, "oracle": c.oracle, "kind": rep["kind"], "severity": sev,
             "confidence_raw": rep["confidence"],
@@ -138,7 +152,7 @@ def build_report(
             "first_seen_step": c.first_seen_step,
             "repro": {"demo": demo, "save": None, "episode": rep["evidence"].get("episode"),
                       "env_seed": rep["env_seed"], "tic_range": rep["tic_range"],
-                      "steps": rep["tic_range"][1] // 4},
+                      "steps": rep["tic_range"][1] // 4, "replayed_from_tic": from_tic},
             "evidence": rep["evidence"], "summary": summary(c, room),
         })  # fmt: skip
     if wad_path is not None and wad_path.exists():

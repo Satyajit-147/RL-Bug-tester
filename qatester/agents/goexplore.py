@@ -77,6 +77,7 @@ class GoExplore:
     patience: float = 0.0  # share of steps for runs that play to the episode's end
     patience_min_resets: int = 2
     patience_max_steps: int = 6_000
+    layer_novelty: bool = False  # D53: favour restarts in rare (keys, open doors) layers
     steps: int = 0
     iterations: int = 0
     loads: int = 0
@@ -89,7 +90,7 @@ class GoExplore:
     def archive(self, name: str) -> Archive:
         if name not in self.archives:
             self.archives[name] = Archive(self.root / name, self.max_cells, self.heuristic,
-                                          self.guard)  # fmt: skip
+                                          self.guard, self.layer_novelty)  # fmt: skip
         return self.archives[name]
 
     def walk(self, env: Any, rng: np.random.Generator) -> Iterator[tuple[dict[str, Any], bool]]:
@@ -97,6 +98,17 @@ class GoExplore:
         `env` is a CurriculumEnv (it picks the map and takes `options["map"]`) or a plain
         QADoomEnv on one map (the demo)."""
         explorer = StickyRandom(rng, self.repeat)
+        qa = env.unwrapped
+        saved: list[Any] = []  # (path, recipe) of the save the archive just made, if any
+
+        def save(path: Path) -> bool:
+            if not qa.save_state(path):
+                saved.clear()
+                return False
+            ops = getattr(qa, "recipe", None)
+            saved[:] = [path, (qa.recipe_seed, bytes(ops)) if ops is not None else None]
+            return True
+
         while True:
             name = env.pick() if hasattr(env, "pick") else env.map_name
             arch = self.archive(name)
@@ -111,7 +123,8 @@ class GoExplore:
             if start is None and len(arch) and rng.random() < self.p_reset:
                 start = arch.sample(rng)
             if start is not None:
-                obs, info = env.reset(options={"map": name, "load_state": start.save_path})
+                obs, info = env.reset(options={"map": name, "load_state": start.save_path,
+                                               "recipe": start.recipe})  # fmt: skip
                 self.loads += 1
                 game = getattr(env.unwrapped, "game", None)
                 if game is not None and game.is_episode_finished():
@@ -132,7 +145,11 @@ class GoExplore:
                 c = cell_of(x, y, z, info["keys"], info["doors"])
                 if c != here:
                     here = c
-                    new = arch.visit(c, int(info["tic"]), self.steps, env.unwrapped.save_state)
+                    new = arch.visit(c, int(info["tic"]), self.steps, save)
+                    e = arch.entries.get(c)
+                    if e is not None and saved and saved[0] == e.save_path:
+                        e.recipe = saved[1]  # what this save's state was reached by
+                    saved.clear()
                     if start is not None:
                         start.new_cells_after_reset += new
                         start.max_reach = max(start.max_reach, abs(c[0] - start.cell[0]),

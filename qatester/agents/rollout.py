@@ -23,6 +23,8 @@ from qatester.env.curriculum import MapEntry, Stage
 from qatester.env.factory import make_env
 from qatester.env.supervisor import exit_on_sigterm
 
+EXIT_GRACE_S = 120.0  # how long finished workers get to exit (D56)
+
 
 def make_agent(kind: str, rng: np.random.Generator) -> Agent:
     if kind == "random":
@@ -46,13 +48,16 @@ def _worker(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage],
     exit_on_sigterm()
     # No demos for Go-Explore: a demo only replays from the map start, and in a process
     # that has recorded one, ViZDoom freezes the game clock after every load (D46).
-    env = make_env(cfg, entries, st, coverage, queue, rank,
-                   None if cfg.agent == "goexplore" else record_dir)  # fmt: skip
+    # Its env keeps recipes instead, which the report turns into demos (D52).
+    ge_run = cfg.agent == "goexplore"
+    env = make_env(cfg, entries, st, coverage, queue, rank, None if ge_run else record_dir,
+                   track_recipe=ge_run)  # fmt: skip
     if cfg.agent == "goexplore":
         g = cfg.goexplore
         ge = GoExplore(g.p_reset, g.horizon, g.heuristic, g.productivity_guard, g.max_cells,
                        g.repeat, patience=g.patience, patience_min_resets=g.patience_min_resets,
-                       patience_max_steps=g.patience_max_steps)  # fmt: skip
+                       patience_max_steps=g.patience_max_steps,
+                       layer_novelty=g.layer_novelty)  # fmt: skip
         try:
             episodes = [{"rank": rank, **e}
                         for e in ge.run(env, steps, np.random.default_rng([cfg.seed, rank, 1]))]
@@ -94,8 +99,17 @@ def run_rollout(cfg: RunConfig, entries: Mapping[str, MapEntry], st: list[Stage]
                 (cfg, entries, st, coverage, queue, r, share[r], record_dir) for r in range(n)
             ])  # fmt: skip
             # Let the workers exit on their own: leaving the `with` would SIGTERM them
-            # mid-cleanup, which only prints noise.
+            # mid-cleanup, which only prints noise. Their results are in hand, so one
+            # stuck in interpreter teardown is killed after a grace period: on Kaggle one
+            # hung there for 8 h and the run's findings were never written (D56).
             pool.close()
+            deadline = time.monotonic() + EXIT_GRACE_S
+            for p in list(pool._pool):  # type: ignore[attr-defined]  # the workers
+                p.join(max(0.0, deadline - time.monotonic()))
+                if p.is_alive():
+                    print(f"rollout: worker {p.pid} did not exit in {EXIT_GRACE_S:.0f} s; "
+                          "killing it (its results are already in)", flush=True)
+                    p.kill()
             pool.join()
         items = []
         while not queue.empty():

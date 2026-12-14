@@ -1,0 +1,69 @@
+{
+ "run_id": "puzzle_goexplore_layers_seed0",
+ "map": "GEN1000005",
+ "wad_sha256": {
+  "qa_scenarios_fixed.wad": "238325d609d5a3a52b0cc24f3769f95da6c28299340539e6d4705ae2bec66692"
+ },
+ "git_sha": "unknown",
+ "env_steps": 900000,
+ "wall_clock_s": 512.7,
+ "coverage": {
+  "cell": 0.8851851851851852,
+  "entity": 0.5,
+  "connection": 0.8888888888888888,
+  "abstract_states": 1157
+ },
+ "findings": [
+  {
+   "id": "GEN1000005-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.62,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    320.0,
+    192.0,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 1,
+   "first_seen_step": 88964,
+   "repro": {
+    "demo": "demos/GEN1000005-unreach-01.lmp",
+    "save": null,
+    "episode": 44,
+    "env_seed": 3,
+    "tic_range": [
+     0,
+     3378
+    ],
+    "steps": 844,
+    "replayed_from_tic": 1364
+   },
+   "evidence": {
+    "episode": 44,
+    "rooms": [
+     "r00",
+     "r01"
+    ],
+    "cells_unvisited": 60,
+    "failed_attempts": {
+     "p_r10_r00": 11
+    }
+   },
+   "summary": "Repeated tries to open the way into r00, r01 failed in r00 near (320, 192)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 30,
+   "portals_attempted": 4
+  }
+ ],
+ "map_lump": "MAP06",
+ "wad": "qa_scenarios_fixed.wad",
+ "raw_findings": 1,
+ "temperature": 1.0
+}
