@@ -9,7 +9,8 @@
 2. Writes a notebook that unpacks that code, installs it, and runs the waves one after
    another. Each wave runs up to two jobs at once, one per T4, with progress every 5
    minutes in the log and the D38 watchdog. At the end it prints each run's
-   evaluations, coverage and Bug Book size.
+   evaluations, coverage and Bug Book size. `--script` runs a repo script after the
+   waves (or instead of them), e.g. scripts/check_explorer.py on an attached agent.
 3. Pushes it as kernel `<user>/rl-qa-tester-<name>` with GPU T4 x2 and prints the URL.
 
 Watch it with `kaggle kernels status <user>/rl-qa-tester-<name>`. Fetch results with
@@ -135,6 +136,17 @@ if r.returncode != 0:
     raise SystemExit("pre-flight tests failed: not starting the training waves")
 '''
 
+SCRIPTS = '''# Scripts after the waves (--script), e.g. an evaluation of an attached kernel's agent.
+import shlex, subprocess, sys, pathlib
+LOG = pathlib.Path("/kaggle/working/logs"); LOG.mkdir(parents=True, exist_ok=True)
+for i, cmd in enumerate(__SCRIPTS__):
+    log = LOG / f"script{i}.log"
+    print(f"=== script {i}: {cmd} ===", flush=True)
+    r = subprocess.run([sys.executable, *shlex.split(cmd)], stdout=open(log, "w"), stderr=subprocess.STDOUT)
+    print("\\n".join(log.read_text(errors="replace").splitlines()[-80:]), flush=True)
+    print(f"--- script {i} exited {r.returncode}", flush=True)
+'''
+
 SUMMARY = '''# ===== SUMMARY =====
 import json, pathlib
 def rows(p): return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
@@ -180,15 +192,23 @@ def code(src: str) -> dict[str, object]:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--name", required=True)
-    ap.add_argument("--wave", action="append", required=True,
+    ap.add_argument("--wave", action="append", default=[],
                     help="config:seed[,config:seed] - at most two jobs, one per T4")
+    ap.add_argument("--script", action="append", default=[],
+                    help='a repo script and its arguments, run after the waves, e.g. '
+                    '"scripts/check_explorer.py --ckpt runs/t3b_seed0/ckpt --out results/x.json"')
     ap.add_argument("--no-upload", action="store_true", help="reuse the last code upload")
     ap.add_argument("--total-steps", type=int, help="override every job's total steps (a probe)")
     ap.add_argument("--cpu", action="store_true",
                     help="a CPU-only session (no GPU quota): one job per wave, 4 cores")
+    ap.add_argument("--kernel-source", action="append", default=[],
+                    help="attach another kernel's output, e.g. rl-qa-tester-t3b-curriculum "
+                    "(its checkpoints appear under /kaggle/input)")
     ap.add_argument("--gate", help="WAVE:THRESHOLD - stop after that wave unless some run's mean "
                     "validity over its last 10 metrics rows reaches THRESHOLD")
     args = ap.parse_args(argv)
+    if not args.wave and not args.script:
+        raise SystemExit("nothing to run: give --wave or --script")
     waves = []
     for w in args.wave:
         jobs = [(c.rsplit(":", 1)[0], int(c.rsplit(":", 1)[1])) for c in w.split(",")]
@@ -207,8 +227,11 @@ def main(argv: list[str] | None = None) -> None:
         launch = launch_cell(waves, ["--total-steps", str(args.total_steps)]
                              if args.total_steps else [], gate)  # fmt: skip
         dry_run(launch, Path(d) / "dry")
-        nb = {"cells": [code(SETUP.replace("__COMMIT__", sha)), code('!pip install -q -e ".[train]"'),
-                        code(preflight_cell(args.cpu)), code(launch), code(SUMMARY)],
+        cells = [code(SETUP.replace("__COMMIT__", sha)), code('!pip install -q -e ".[train]"'),
+                 code(preflight_cell(args.cpu)), code(launch)]
+        if args.script:
+            cells.append(code(SCRIPTS.replace("__SCRIPTS__", repr(args.script))))
+        nb = {"cells": [*cells, code(SUMMARY)],
               "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python",
                                           "name": "python3"}},
               "nbformat": 4, "nbformat_minor": 5}  # fmt: skip
@@ -223,7 +246,7 @@ def main(argv: list[str] | None = None) -> None:
             "id": kid, "title": f"rl-qa-tester {args.name}", "code_file": "job.ipynb",
             "language": "python", "kernel_type": "notebook", "is_private": True,
             "enable_gpu": not args.cpu, "enable_internet": True,
-            "dataset_sources": [f"{USER}/{DATASET}"], "kernel_sources": [],
+            "dataset_sources": [f"{USER}/{DATASET}"], "kernel_sources": [f"{USER}/{k}" for k in args.kernel_source],
             "competition_sources": []}))  # fmt: skip
         accel = [] if args.cpu else ["--accelerator", "NvidiaTeslaT4"]
         print(kaggle("kernels", "push", "-p", d, *accel).strip())

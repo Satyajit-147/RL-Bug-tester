@@ -1091,6 +1091,75 @@ old save). Behaviour is unchanged whenever a save succeeds, so earlier results s
 Tests: `test_save_as_the_player_dies_reports_no_file`,
 `test_archive_skips_a_save_that_wrote_nothing`.
 
+### D59. Go-Explore + PPO, Option A: the trained agent explores between restarts
+STATUS "What is not done": the plan's T4 explores from each restart with the trained
+agent; ours used a sticky random explorer (D46). Option A, the cheap half of that: a
+*frozen* trained agent replaces the random explorer, and the archive, restarts and
+saves stay as they are (training PPO from archive restarts, Option B, is not built).
+`goexplore.policy` names a RecurrentPPO checkpoint ("{seed}" becomes the run's seed;
+on Kaggle it is found under an attached kernel's output) and `goexplore.policy_share`
+the share of restarts it explores, the rest staying sticky random. The agent samples
+its actions (not its most likely one), so restarts from one cell still spread out, and
+its LSTM memory starts empty at every restart, since a load puts it somewhere that
+memory never saw. It runs on the CPU, one torch thread per worker; torch stays out of
+the light local install, so its end-to-end test runs in the Kaggle pre-flight. Without
+a policy nothing changes, not even the random stream. The agent is the curriculum T3b
+(71 maps, 2M steps): its seed-s checkpoint for seed s. Its checkpoints were checked to
+have this env's observation and action spaces, and the loader refuses any that do not.
+Experiment: the puzzle benchmark (D53) with the agent on every restart
+(`puzzle_goexplore_ppo`) and on half (`puzzle_goexplore_ppo_half`), 2 seeds each, the
+same 18 unseen maps and budget as `puzzle_goexplore_base`.
+Results (docs/results/ABLATIONS.md, the puzzle table):
+
+| Explorer | Mean coverage | Better / worse / same maps | Wilcoxon p (two-sided) |
+|---|---|---|---|
+| sticky random (base) | 61.5% | baseline | |
+| + layer novelty (D53) | 64.5% | 8 / 7 / 3 | 0.36 |
+| PPO on every restart | **46.0%** | 1 / 16 / 1 | **0.001** |
+| PPO on half the restarts | 64.1% | 8 / 6 / 4 | 0.43 |
+
+The agent as the only explorer is significantly *worse* than random play. Its restarts
+find a new cell 38% of the time against 69% for sticky random, and its archives hold 169
+cells per map and worker against 312. The loss is mostly in the keys and doors part of a
+cell, not in floor area: 1.5 cells per (x, y) place against 2.1, so it changes the
+level's state (opens doors, picks up keys) far less often. That fits what was known about
+this agent: on its own training maps it rarely reaches a level's goal (STATUS, the
+curriculum agent), and Go-Explore can only keep progress an explorer makes. Mixed half
+and half with random play the mean is 64.1%, but the seeds disagree (+7.5 points on seed
+0, -2.4 on seed 1), so it is no better than random play alone. No false alarms in any of
+the 72 map runs.
+
+Check (`scripts/check_explorer.py`, `results/check_explorer_seed{0,1}.json`, one Kaggle
+CPU session): was the agent weakened by how it is loaded and run here, or is it this
+weak? Three parts, both seeds.
+- It plays as in training. Alone on the 16 generated training maps it played most in
+  the second half of training, with its saved visit counts (D39), 4 episodes each: keys
+  in 14.8% of 128 episodes against 20.2% of its 109 training episodes on the same maps
+  (Fisher p = 0.31), doors 1.6% against 1.8% (p = 1.0). Goals 0 against 5 (p = 0.02
+  alone, 0.06 after Holm over the three rates): rare either way, and not what the
+  puzzle maps test.
+- Its inputs are not the cause. Fresh visit counts instead of its training ones change
+  nothing consistently (keys 15.6% against 14.8%). Inside Go-Explore its novelty inputs
+  average 0.17-0.19, near the 0.11-0.12 of its training maps, and the time input never
+  passes 0.9, so a load deep in a level does not show it "almost out of time".
+- What it does differently, measured on the 18 puzzle maps: 6 runs of 500 steps from the
+  start per map and explorer, visit counts kept across a map's runs. The agent travels
+  further per run than sticky random (62 cells against 40) but takes the same route each
+  time: new cells per run are equal (14.7 against 15.0), and after its first run it adds
+  almost nothing. It opens a door in 6% of runs against 51%, and presses USE with
+  something usable ahead 3% of the time against 41% (sticky random's built-in USE rule,
+  D46). Go-Explore needs restarts that spread out and doors that open; it gets neither.
+  Sampling its actions instead of taking the most likely one does not spread it out: the
+  policy is confident.
+Found on the way: the checkpoints' pickled training schedules segfault on another
+Python version (saved on 3.13); `load_policy` now replaces them, as playing needs none.
+The Kaggle runs above loaded on 3.13 and were not affected.
+Decision: the option stays off by default (`policy: null`). Option A does not fix the
+puzzle limitation (STATUS, limitation 3). A frozen agent helps Go-Explore only if it
+already knows how to make progress in new levels, which this one does not; that needs an
+agent trained for it, such as Option B (PPO trained from archive restarts, so it learns
+from the deep states Go-Explore reaches).
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.

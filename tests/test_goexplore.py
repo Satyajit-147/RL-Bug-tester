@@ -269,3 +269,77 @@ def test_goexplore_reports_come_with_a_demo_that_shows_the_bug_again(tmp_path: P
                    and np.hypot(g.position[0] - f["position"][0],
                                 g.position[1] - f["position"][1]) <= 128
                    for g in again), f["id"]  # fmt: skip
+
+
+class _FakePolicy:
+    """Stands in for a RecurrentPPO agent: records the memory it is given per step."""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[bool, object]] = []
+
+    def predict(self, obs, state, episode_start, deterministic):  # type: ignore[no-untyped-def]
+        assert not deterministic, "the explorer samples its actions"
+        self.calls.append((bool(episode_start[0]), state))
+        return np.array(len(self.calls) % 2), ("h", len(self.calls))
+
+
+def test_a_policy_explorer_starts_with_empty_memory_at_every_restart(tmp_path: Path) -> None:
+    """D59: a load drops the agent somewhere its LSTM memory never saw, so every restart
+    begins a new memory; within a run the memory is carried from step to step."""
+    from qatester.agents.goexplore import GoExplore
+
+    pol = _FakePolicy()
+    ge = GoExplore(horizon=10, root=tmp_path, policy=pol)
+    _walk(ge, _Corridor(limit=1_000), 2_000)
+    starts = [s for s, _ in pol.calls]
+    assert ge.loads > 0 and ge.policy_runs == ge.iterations == sum(starts)
+    assert all(state is None for s, state in pol.calls if s)
+    assert all(state is not None for s, state in pol.calls if not s)
+    assert ge.summary()["policy_runs"] == ge.policy_runs
+
+
+def test_policy_share_splits_restarts_between_the_policy_and_random_play(tmp_path: Path) -> None:
+    from qatester.agents.goexplore import GoExplore
+
+    pol = _FakePolicy()
+    ge = GoExplore(horizon=10, root=tmp_path, policy=pol, policy_share=0.5)
+    _walk(ge, _Corridor(limit=1_000), 5_000)
+    assert 0.35 < ge.policy_runs / ge.iterations < 0.65
+    assert len(pol.calls) < ge.steps  # the other runs were sticky random
+
+
+def test_goexplore_with_a_trained_policy_runs_end_to_end(tmp_path: Path) -> None:
+    """D59 through the runner on MAP01, with an (untrained) RecurrentPPO checkpoint of the
+    tester's own network: it loads in the worker and explores every restart. Needs the
+    [train] extra, so it runs in the Kaggle pre-flight, not on the light local install."""
+    import pytest
+
+    pytest.importorskip("sb3_contrib")
+    import gymnasium as gym
+    from sb3_contrib import RecurrentPPO
+
+    from qatester.agents.policy import policy_kwargs
+    from qatester.env.actions import N_ACTIONS
+    from qatester.env.observation import observation_space as obs_space
+
+    class Spaces(gym.Env):  # type: ignore[type-arg]
+        # (a class body cannot see the function's names it rebinds, hence the alias)
+        observation_space = obs_space()
+        action_space = gym.spaces.Discrete(N_ACTIONS)
+
+    RecurrentPPO("MultiInputLstmPolicy", Spaces(), policy_kwargs=policy_kwargs(),
+                 device="cpu").save(tmp_path / "agent_seed0.zip")  # fmt: skip
+    cfg = load_config(REPO / "configs" / "t4_goexplore_map07.yaml", {
+        "runs_dir": tmp_path / "runs", "results_dir": tmp_path / "results",
+        "total_steps": 3_000, "n_envs": 1,
+        "maps": {"variant": "fixed",
+                 "curriculum": [{"until": 3_000, "maps": ["MAP01"], "weights": [1.0]}]},
+        "goexplore": {"horizon": 200, "policy": str(tmp_path / "agent_seed{seed}.zip")},
+    })  # fmt: skip
+    reports = run(cfg)
+    rep = json.loads(reports["MAP01"].with_name("report.json").read_text())
+    assert rep["findings"] == []
+    run_dir = tmp_path / "runs" / "t4_goexplore_map07_seed0"
+    summary = json.loads((run_dir / "goexplore.jsonl").read_text().splitlines()[0])["summary"]
+    assert summary["steps"] == 3_000 and summary["loads"] >= 2
+    assert summary["policy_runs"] == summary["iterations"]

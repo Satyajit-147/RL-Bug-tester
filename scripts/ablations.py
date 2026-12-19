@@ -53,7 +53,10 @@ EXPERIMENTS: dict[str, tuple[str, list[tuple[str, str]]]] = {
         ("e5_noguard_map07", "mixed, no productivity guard (E5)"),
     ]),
 }  # fmt: skip
-PUZZLE = ("puzzle_goexplore_base", "puzzle_goexplore_layers")
+PUZZLE = [("puzzle_goexplore_base", "Go-Explore"),
+          ("puzzle_goexplore_layers", "+ layer novelty"),
+          ("puzzle_goexplore_ppo", "+ PPO explorer"),
+          ("puzzle_goexplore_ppo_half", "+ PPO on half the restarts")]
 REACH = 0.90  # Go-Explore variants all end at 92% on MAP07: compare how fast they get there
 
 
@@ -164,32 +167,44 @@ def experiment(results: Path, title: str, base: str, rows: list[tuple[str, str]]
 
 
 def puzzle(results: Path) -> list[str]:
+    """Every puzzle explorer against plain Go-Explore, per map (mean over seeds), with a
+    paired Wilcoxon test over the maps both have."""
     per: dict[str, dict[str, list[float]]] = {}
-    for n in PUZZLE:
+    for n, _ in PUZZLE:
         maps: dict[str, list[float]] = defaultdict(list)
         for d in seed_runs(results, n):
             for rep in d.glob("*/report.json"):
                 maps[rep.parent.name].append(json.loads(rep.read_text())["coverage"]["cell"])
         per[n] = maps
-    base, lay = per[PUZZLE[0]], per[PUZZLE[1]]
-    common = sorted(set(base) & set(lay))
+    title = "## Puzzle levels: layer novelty (D53) and Go-Explore + PPO (D59)"
+    base = PUZZLE[0][0]
+    done = [(n, label) for n, label in PUZZLE if per[n]]
+    common = sorted(set.intersection(*(set(per[n]) for n, _ in done))) if len(done) > 1 else []
     if not common:
-        return ["## Puzzle levels: layer novelty (D53)", "", "_No results yet._", ""]
-    b = [statistics.mean(base[m]) for m in common]
-    la = [statistics.mean(lay[m]) for m in common]
-    diff = [y - x for x, y in zip(b, la, strict=True)]
-    p = float(wilcoxon(la, b, alternative="greater").pvalue) if any(diff) else 1.0
-    out = ["## Puzzle levels: layer novelty (D53)", "",
+        return [title, "", "_No results yet._", ""]
+    mean = {n: [statistics.mean(per[n][m]) for m in common] for n, _ in done}
+    out = [title, "",
            (f"{len(common)} unseen generated maps with a switch-operated door, bug-free "
-            f"builds, 50k steps per map; seeds: {len(seed_runs(results, PUZZLE[0]))} and "
-            f"{len(seed_runs(results, PUZZLE[1]))}."), "",
-           "| Map | Go-Explore | + layer novelty | Change |", "|---|---|---|---|"]  # fmt: skip
-    for m, x, y in zip(common, b, la, strict=True):
-        out.append(f"| {m} | {100 * x:.0f}% | {100 * y:.0f}% | {100 * (y - x):+.0f} |")
-    out += ["", (f"Mean {100 * statistics.mean(b):.1f}% → {100 * statistics.mean(la):.1f}%; "
-                 f"better on {sum(d > 0 for d in diff)}, worse on {sum(d < 0 for d in diff)}, "
-                 f"same on {sum(d == 0 for d in diff)}; one-sided Wilcoxon p = {p:.3f}."), ""]  # fmt: skip
-    return out
+            "builds, 50k steps per map. Coverage per map is the mean over seeds; p values "
+            "are paired Wilcoxon tests over the maps against plain Go-Explore."), "",
+           "| Explorer | Seeds | Mean coverage | Better / worse / same | p (one-sided, better) | p (two-sided) |",
+           "|---|---|---|---|---|---|"]  # fmt: skip
+    for n, label in done:
+        cov = f"{100 * statistics.mean(mean[n]):.1f}%"
+        if n == base:
+            out.append(f"| {label} | {len(seed_runs(results, n))} | {cov} | baseline | | |")
+            continue
+        diff = [y - x for x, y in zip(mean[base], mean[n], strict=True)]
+        p1 = float(wilcoxon(mean[n], mean[base], alternative="greater").pvalue) if any(diff) else 1.0
+        p2 = float(wilcoxon(mean[n], mean[base]).pvalue) if any(diff) else 1.0
+        out.append(f"| {label} | {len(seed_runs(results, n))} | {cov} | "
+                   f"{sum(d > 0 for d in diff)} / {sum(d < 0 for d in diff)} / "
+                   f"{sum(d == 0 for d in diff)} | {p1:.3f} | {p2:.3f} |")  # fmt: skip
+    out += ["", "| Map | " + " | ".join(label for _, label in done) + " |",
+            "|---" * (len(done) + 1) + "|"]
+    for i, m in enumerate(common):
+        out.append(f"| {m} | " + " | ".join(f"{100 * mean[n][i]:.0f}%" for n, _ in done) + " |")
+    return out + [""]
 
 
 def main(argv: list[str] | None = None) -> None:
