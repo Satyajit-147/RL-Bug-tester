@@ -128,9 +128,13 @@ for w, wave in enumerate(WAVES):
 
 PREFLIGHT = '''# Pre-flight: stop here, before any long run, if the training code is broken.
 import subprocess, sys
+from importlib.metadata import version
+# ViZDoom is not pinned, and a version change can alter what the testers see (D60).
+versions = {p: version(p) for p in ("vizdoom", "numpy", "torch", "stable-baselines3")}
+print("versions:", versions, flush=True)
 r = subprocess.run([sys.executable, "-m", "pytest", *__TESTS__, "-q", "-x", "-p", "no:cacheprovider", "-W", "ignore"],
                    capture_output=True, text=True)
-open("/kaggle/working/preflight.log", "w").write(r.stdout + "\\n" + r.stderr)
+open("/kaggle/working/preflight.log", "w").write(f"versions: {versions}\\n" + r.stdout + "\\n" + r.stderr)
 print(r.stdout[-6000:]); print(r.stderr[-3000:])
 if r.returncode != 0:
     raise SystemExit("pre-flight tests failed: not starting the training waves")
