@@ -1,0 +1,17 @@
+# Bug finding on puzzle levels (D60): the 18 unseen generated maps with a switch-operated
+# door (the puzzle benchmark, D53) on their *bugged* builds, so testers are scored on
+# planted bugs found, not coverage alone. 100k steps per map, as in E6. Compare
+# puzzle_bugs_{random,scripted,goexplore,goexplore_layers} at the same seeds.
+run_name: puzzle_bugs_scripted
+agent: scripted
+total_steps: 1_800_000
+n_envs: 4            # a Kaggle CPU session has 4 cores
+seed: 0
+maps:
+  variant: buggy
+  generated: {split: test, count: 32, start: 0}
+  curriculum:
+    - {until: 1_800_000, maps: [GEN1000002, GEN1000004, GEN1000005, GEN1000006, GEN1000007, GEN1000011, GEN1000012, GEN1000013, GEN1000014, GEN1000015, GEN1000017, GEN1000019, GEN1000020, GEN1000022, GEN1000023, GEN1000029, GEN1000030, GEN1000031],
+       weights: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+reward:
+  alpha: 0.5

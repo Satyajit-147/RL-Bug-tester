@@ -24,6 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+import yaml
 from scipy.stats import mannwhitneyu, wilcoxon
 
 REPO = Path(__file__).resolve().parents[1]
@@ -57,6 +58,13 @@ PUZZLE = [("puzzle_goexplore_base", "Go-Explore"),
           ("puzzle_goexplore_layers", "+ layer novelty"),
           ("puzzle_goexplore_ppo", "+ PPO explorer"),
           ("puzzle_goexplore_ppo_half", "+ PPO on half the restarts")]
+PUZZLE_BUGS = [("puzzle_bugs_random", "T1 Random"),  # the baseline
+               ("puzzle_bugs_scripted", "T2 Scripted"),
+               ("puzzle_bugs_goexplore", "T4 Go-Explore + patience"),
+               ("puzzle_bugs_goexplore_layers", "T4 + patience + layer novelty")]
+KINDS = {"geometry_trap": "trap pit", "one_way_lift": "one-way lift", "bad_pickup": "bad pickup",
+         "missing_blocking": "leaky wall", "teleport_loop": "teleport loop",
+         "wrong_special": "broken lock", "wrong_tag": "dead switch"}  # fmt: skip
 REACH = 0.90  # Go-Explore variants all end at 92% on MAP07: compare how fast they get there
 
 
@@ -207,6 +215,73 @@ def puzzle(results: Path) -> list[str]:
     return out + [""]
 
 
+def puzzle_bugs(results: Path) -> list[str]:
+    """Bug finding on the bugged puzzle maps (D60): every tester's planted bugs found, false
+    alarms and coverage, by bug type, and a paired Wilcoxon test over the maps of bugs
+    found per map (mean over seeds) against random play."""
+    runs: dict[str, list[dict[str, Any]]] = {}
+    for n, _ in PUZZLE_BUGS:
+        seeds = []
+        for d in seed_runs(results, n):
+            maps = {}
+            for rep_path in sorted(d.glob("*/report.json")):
+                rep = json.loads(rep_path.read_text())
+                defects = json.loads((rep_path.parent / "groundtruth.json").read_text())["defects"]
+                s = score(rep["findings"], defects)
+                maps[rep_path.parent.name] = {
+                    "planted": {g["id"]: g["kind"] for g in defects},
+                    "found": {i for i, v in s["found"].items() if v},
+                    "reports": len(rep["findings"]), "false": len(s["false_alarms"]),
+                    "cell": float(rep["coverage"]["cell"])}  # fmt: skip
+            seeds.append(maps)
+        runs[n] = seeds
+    title = "## Bug finding on puzzle levels (D60)"
+    done = [(n, label) for n, label in PUZZLE_BUGS if runs[n]]
+    if not done:
+        return [title, "", "_No results yet._", ""]
+    # Only the puzzle maps: E6's unseen-set runs hold more maps and can stand in for seeds.
+    puzzle_maps = set(yaml.safe_load((REPO / "configs/puzzle_bugs_random.yaml").read_text())
+                      ["maps"]["curriculum"][0]["maps"])  # fmt: skip
+    common = sorted(puzzle_maps.intersection(*(set(m) for n, _ in done for m in runs[n])))
+    per_map = {n: [statistics.mean(len(s[m]["found"]) for s in runs[n]) for m in common]
+               for n, _ in done}  # fmt: skip
+    planted = sum(len(runs[done[0][0]][0][m]["planted"]) for m in common)
+    out = [title, "",
+           (f"{len(common)} unseen generated maps with a switch-operated door, bugged builds "
+            f"({planted} planted bugs), 100k steps per map. Found, reports and coverage are "
+            "means over seeds; p values are paired Wilcoxon tests over the maps of bugs found "
+            "per map, against random play."), "",
+           "| Tester | Seeds | Bugs found | Recall | Reports | False alarms | Coverage | p (two-sided) |",
+           "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    base = done[0][0]
+    for n, label in done:
+        seeds = [{m: s[m] for m in common} for s in runs[n]]
+        found = statistics.mean(sum(len(v["found"]) for v in s.values()) for s in seeds)
+        reports = statistics.mean(sum(v["reports"] for v in s.values()) for s in seeds)
+        false = sum(v["false"] for s in seeds for v in s.values())
+        cell = statistics.mean(v["cell"] for s in seeds for v in s.values())
+        p = ""
+        if n != base and any(a != b for a, b in zip(per_map[n], per_map[base], strict=True)):
+            p = f"{float(wilcoxon(per_map[n], per_map[base]).pvalue):.3f}"
+        out.append(f"| {label} | {len(seeds)} | {found:.1f} / {planted} | {found / planted:.0%} "
+                   f"| {reports:.1f} | {false} | {100 * cell:.1f}% | {p} |")  # fmt: skip
+    out += ["", "Bugs found by type, all seeds together (found / planted):", "",
+            "| Bug type | " + " | ".join(label for _, label in done) + " |",
+            "|---" * (len(done) + 1) + "|"]
+    for kind, name in KINDS.items():
+        cells = []
+        for n, _ in done:
+            hit = tot = 0
+            for s in runs[n]:
+                for m in common:
+                    ids = [i for i, k in s[m]["planted"].items() if k == kind]
+                    tot += len(ids)
+                    hit += sum(i in s[m]["found"] for i in ids)
+            cells.append(f"{hit} / {tot}" if tot else "-")
+        out.append(f"| {name} | " + " | ".join(cells) + " |")
+    return out + [""]
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--results", type=Path, default=REPO / "results")
@@ -220,6 +295,7 @@ def main(argv: list[str] | None = None) -> None:
     for title, (base, rows) in EXPERIMENTS.items():
         lines += experiment(args.results, title, base, rows)
     lines += puzzle(args.results)
+    lines += puzzle_bugs(args.results)
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

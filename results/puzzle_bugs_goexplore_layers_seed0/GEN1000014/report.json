@@ -1,0 +1,105 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed0",
+ "map": "GEN1000014",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 926.0,
+ "coverage": {
+  "cell": 0.7789115646258503,
+  "entity": 1.0,
+  "connection": 0.8333333333333334,
+  "abstract_states": 501
+ },
+ "findings": [
+  {
+   "id": "GEN1000014-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1014.2510223388672,
+    1456.8175659179688,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 28,
+   "first_seen_step": 170040,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-01.lmp",
+    "save": null,
+    "episode": 264,
+    "env_seed": 1,
+    "tic_range": [
+     166,
+     166
+    ],
+    "steps": 41,
+    "replayed_from_tic": 86
+   },
+   "evidence": {
+    "episode": 264,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1014, 1457): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000014-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1221.7215728759766,
+    1493.6751098632812,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 2,
+   "first_seen_step": 1334680,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 637,
+    "env_seed": 0,
+    "tic_range": [
+     882,
+     882
+    ],
+    "steps": 220,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 637,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1222, 1494): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r03",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP15",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 30,
+ "temperature": 1.0
+}

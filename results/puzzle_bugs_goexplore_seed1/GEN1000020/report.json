@@ -1,0 +1,111 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed1",
+ "map": "GEN1000020",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 991.0,
+ "coverage": {
+  "cell": 0.8939393939393939,
+  "entity": 0.8,
+  "connection": 0.8571428571428571,
+  "abstract_states": 672
+ },
+ "findings": [
+  {
+   "id": "GEN1000020-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.58,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1179.7195316058055,
+    997.0911448425959,
+    -61.14054244452272
+   ],
+   "room": "r22",
+   "cluster_size": 2,
+   "first_seen_step": 112368,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 52,
+    "env_seed": 1001,
+    "tic_range": [
+     2580,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 52,
+    "sector": 4,
+    "rooms": [
+     "r22"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r22: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000020-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.45,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1120.0,
+    1184.0,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 3,
+   "first_seen_step": 482224,
+   "repro": {
+    "demo": "demos/GEN1000020-unreach-01.lmp",
+    "save": null,
+    "episode": 596,
+    "env_seed": 1002,
+    "tic_range": [
+     0,
+     2136
+    ],
+    "steps": 534,
+    "replayed_from_tic": 134
+   },
+   "evidence": {
+    "episode": 596,
+    "rooms": [
+     "r01",
+     "r02",
+     "r03",
+     "r13",
+     "r23",
+     "r32",
+     "r33"
+    ],
+    "cells_unvisited": 354,
+    "failed_attempts": {
+     "p_r23_r22": 9
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r02, r03, r13, r23, r32, r33 failed in r22 near (1120, 1184)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 42,
+   "portals_attempted": 16
+  }
+ ],
+ "map_lump": "MAP21",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 5,
+ "temperature": 1.0
+}

@@ -1160,6 +1160,39 @@ already knows how to make progress in new levels, which this one does not; that 
 agent trained for it, such as Option B (PPO trained from archive restarts, so it learns
 from the deep states Go-Explore reaches).
 
+### D60. Bug finding on puzzle levels: more coverage, not more bugs
+The puzzle benchmark (D53) measured coverage on bug-free builds. Does reaching more of a
+level find more bugs? The same 18 maps on their *bugged* builds (36 planted bugs), four
+testers, 2 seeds each, 100k steps per map as in E6 (`configs/puzzle_bugs_*.yaml`;
+docs/results/ABLATIONS.md, "Bug finding on puzzle levels"):
+
+| Tester | Bugs found (of 36) | Coverage | p vs random (Wilcoxon over maps) |
+|---|---|---|---|
+| T1 Random | 26.5 (74%) | 60.5% | |
+| T2 Scripted | 17.0 (47%) | 40.4% | 0.010 |
+| T4 Go-Explore + patience | 27.5 (76%) | 73.5% | 0.53 |
+| T4 + patience + layer novelty | 27.0 (75%) | 74.0% | 0.66 |
+
+- Go-Explore reaches 13 points more of each level than random play but finds the same
+  bugs. Random play already reaches most planted bugs in 100k steps per map; the extra
+  ground holds few more. Coverage and bugs found must be reported apart: one does not
+  stand in for the other. Layer novelty adds nothing here either.
+- Dead switches, the bug these levels hide behind switches: random 8 / 14, Go-Explore 6
+  / 14, scripted 0 / 14. Go-Explore is no better at the puzzle levels' typical bug.
+- No tester made a single report away from a planted bug. Strict scoring counts 9 of
+  Go-Explore's reports as false alarms, but all name a real bug under another family:
+  the one-way lifts of GEN1000020 and GEN1000022 (in all 4 Go-Explore runs) reported by
+  `unreachable` ("the way into these rooms fails") where the key expects `softlock`,
+  and once a trap pit (GEN1000005). The same lifts were also found by the expected
+  family, so recall is the same scored by place alone. Same pattern as E6's MAP06 case.
+- Unexplained: scripted is well below its E6 result on the same maps (17 against 25 of
+  36, coverage 40% against 57%), with both new seeds agreeing; random matches E6 (26.5
+  against 24). Ruled out: the maps (same WAD hash), its code (unchanged since E6), and
+  switching maps inside one engine, which E6 did less often (measured: the same play
+  fresh or after a switch). Not ruled out: ViZDoom is not pinned (`>=1.3.0`), and the
+  scripted tester is the only one steering by the depth image, so a newer version on
+  Kaggle rendering depth differently would hit it alone. Not checked.
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.

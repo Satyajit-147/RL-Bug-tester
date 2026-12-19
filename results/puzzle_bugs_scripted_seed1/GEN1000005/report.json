@@ -1,0 +1,114 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed1",
+ "map": "GEN1000005",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1109.4,
+ "coverage": {
+  "cell": 0.32222222222222224,
+  "entity": 0.16666666666666666,
+  "connection": 0.6666666666666666,
+  "abstract_states": 138
+ },
+ "findings": [
+  {
+   "id": "GEN1000005-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.81,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1264.0,
+    496.0,
+    0.0
+   ],
+   "room": "r31",
+   "cluster_size": 3,
+   "first_seen_step": 1533604,
+   "repro": {
+    "demo": "demos/GEN1000005-soft-01.lmp",
+    "save": null,
+    "episode": 124,
+    "env_seed": 1001,
+    "tic_range": [
+     9770,
+     9850
+    ],
+    "steps": 2462,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 124,
+    "hops": 4,
+    "sectors": [
+     6,
+     2
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r31 near (1264, 496)."
+  },
+  {
+   "id": "GEN1000005-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1134.43408203125,
+    603.4915008544922,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 16,
+   "first_seen_step": 32640,
+   "repro": {
+    "demo": "demos/GEN1000005-stuck-01.lmp",
+    "save": null,
+    "episode": 125,
+    "env_seed": 1003,
+    "tic_range": [
+     3966,
+     3966
+    ],
+    "steps": 991,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 125,
+    "sector": 4,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r21"
+    ]
+   },
+   "summary": "The player fell into a pit in r21 near (1134, 603): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r00",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r01",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r32",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP06",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 19,
+ "temperature": 1.0
+}

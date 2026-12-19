@@ -1,0 +1,124 @@
+{
+ "run_id": "puzzle_bugs_random_seed0",
+ "map": "GEN1000007",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1010.8,
+ "coverage": {
+  "cell": 0.4490566037735849,
+  "entity": 0.2,
+  "connection": 0.375,
+  "abstract_states": 248
+ },
+ "findings": [
+  {
+   "id": "GEN1000007-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.74,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    468.1595916748047,
+    -19.199539184570312,
+    8.0
+   ],
+   "room": "r10",
+   "cluster_size": 2,
+   "first_seen_step": 974144,
+   "repro": {
+    "demo": "demos/GEN1000007-oob-01.lmp",
+    "save": null,
+    "episode": 120,
+    "env_seed": 3,
+    "tic_range": [
+     8498,
+     10438
+    ],
+    "steps": 2609,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 120,
+    "exit_point": [
+     468.1595916748047,
+     -19.199539184570312
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in r10 near (468, -19) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000007-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    300.1828918457031,
+    129.09461975097656,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 12,
+   "first_seen_step": 53936,
+   "repro": {
+    "demo": "demos/GEN1000007-stuck-01.lmp",
+    "save": null,
+    "episode": 5,
+    "env_seed": 1,
+    "tic_range": [
+     2574,
+     2574
+    ],
+    "steps": 643,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 5,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (300, 129): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r03",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r11",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 35,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP08",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 14,
+ "temperature": 1.0
+}
