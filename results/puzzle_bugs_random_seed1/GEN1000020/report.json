@@ -1,0 +1,106 @@
+{
+ "run_id": "puzzle_bugs_random_seed1",
+ "map": "GEN1000020",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 994.7,
+ "coverage": {
+  "cell": 0.7323232323232324,
+  "entity": 0.5,
+  "connection": 0.8571428571428571,
+  "abstract_states": 515
+ },
+ "findings": [
+  {
+   "id": "GEN1000020-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.73,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    879.4669342041016,
+    1503.9813232421875,
+    0.0
+   ],
+   "room": "r13",
+   "cluster_size": 4,
+   "first_seen_step": 891544,
+   "repro": {
+    "demo": "demos/GEN1000020-inv-01.lmp",
+    "save": null,
+    "episode": 131,
+    "env_seed": 1001,
+    "tic_range": [
+     1962,
+     1962
+    ],
+    "steps": 490,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 131,
+    "health": 100.0,
+    "ammo": 55.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r23_r13"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r13 near (879, 1504)."
+  },
+  {
+   "id": "GEN1000020-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1068.849616543443,
+    948.0954686686657,
+    -54.51722190852626
+   ],
+   "room": "r22",
+   "cluster_size": 1,
+   "first_seen_step": 833532,
+   "repro": {
+    "demo": "demos/GEN1000020-soft-01.lmp",
+    "save": null,
+    "episode": 71,
+    "env_seed": 1001,
+    "tic_range": [
+     6934,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 71,
+    "sector": 4,
+    "rooms": [
+     "r22"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r22: every way out was tried and failed."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 42,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP21",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 5,
+ "temperature": 1.0
+}

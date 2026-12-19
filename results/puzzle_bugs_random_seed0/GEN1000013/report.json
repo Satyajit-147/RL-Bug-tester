@@ -1,0 +1,114 @@
+{
+ "run_id": "puzzle_bugs_random_seed0",
+ "map": "GEN1000013",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1010.8,
+ "coverage": {
+  "cell": 0.532871972318339,
+  "entity": 0.8571428571428571,
+  "connection": 0.7142857142857143,
+  "abstract_states": 354
+ },
+ "findings": [
+  {
+   "id": "GEN1000013-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.85,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    682.1026763916016,
+    1168.640365600586,
+    0.0
+   ],
+   "room": "r13",
+   "cluster_size": 13,
+   "first_seen_step": 21176,
+   "repro": {
+    "demo": "demos/GEN1000013-inv-01.lmp",
+    "save": null,
+    "episode": 63,
+    "env_seed": 1,
+    "tic_range": [
+     1370,
+     1370
+    ],
+    "steps": 342,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 63,
+    "health": 100.0,
+    "ammo": 31.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r12_r13"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r13 near (682, 1169)."
+  },
+  {
+   "id": "GEN1000013-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.57,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    512.0,
+    544.0,
+    0.0
+   ],
+   "room": "r01",
+   "cluster_size": 9,
+   "first_seen_step": 473796,
+   "repro": {
+    "demo": "demos/GEN1000013-unreach-01.lmp",
+    "save": null,
+    "episode": 93,
+    "env_seed": 1,
+    "tic_range": [
+     0,
+     4453
+    ],
+    "steps": 1113,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 93,
+    "rooms": [
+     "r01",
+     "r02"
+    ],
+    "cells_unvisited": 104,
+    "failed_attempts": {
+     "p_r11_r01": 5
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r02 failed in r01 near (512, 544)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 56,
+   "portals_attempted": 56
+  },
+  {
+   "room": "r02",
+   "cells_unvisited": 48,
+   "portals_attempted": 56
+  }
+ ],
+ "map_lump": "MAP14",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 22,
+ "temperature": 1.0
+}

@@ -1,0 +1,325 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed1",
+ "map": "GEN1000015",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 991.0,
+ "coverage": {
+  "cell": 0.9951690821256038,
+  "entity": 0.8571428571428571,
+  "connection": 1.0,
+  "abstract_states": 1161
+ },
+ "findings": [
+  {
+   "id": "GEN1000015-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.85,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    400.0,
+    1008.0,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 5,
+   "first_seen_step": 223636,
+   "repro": {
+    "demo": "demos/GEN1000015-soft-01.lmp",
+    "save": null,
+    "episode": 477,
+    "env_seed": 1002,
+    "tic_range": [
+     1132,
+     1200
+    ],
+    "steps": 300,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 477,
+    "hops": 4,
+    "sectors": [
+     2,
+     3
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r02 near (400, 1008)."
+  },
+  {
+   "id": "GEN1000015-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.67,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1243.1796264648438,
+    1049.6349487304688,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 1,
+   "first_seen_step": 1708396,
+   "repro": {
+    "demo": "demos/GEN1000015-inv-01.lmp",
+    "save": null,
+    "episode": 806,
+    "env_seed": 1002,
+    "tic_range": [
+     10694,
+     10694
+    ],
+    "steps": 2673,
+    "replayed_from_tic": 10002
+   },
+   "evidence": {
+    "episode": 806,
+    "health": 200.0,
+    "ammo": 0.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r22 near (1243, 1050)."
+  },
+  {
+   "id": "GEN1000015-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.56,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    112.0,
+    1808.0,
+    30.0
+   ],
+   "room": "r03",
+   "cluster_size": 1,
+   "first_seen_step": 82360,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 37,
+    "env_seed": 1000,
+    "tic_range": [
+     12232,
+     12312
+    ],
+    "steps": 3078,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 37,
+    "hops": 4,
+    "sectors": [
+     3,
+     2
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r03 near (112, 1808)."
+  },
+  {
+   "id": "GEN1000015-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    224.01734924316406,
+    370.8132781982422,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 18,
+   "first_seen_step": 48916,
+   "repro": {
+    "demo": "demos/GEN1000015-stuck-01.lmp",
+    "save": null,
+    "episode": 632,
+    "env_seed": 1000,
+    "tic_range": [
+     214,
+     214
+    ],
+    "steps": 53,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 632,
+    "sector": 0,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (224, 371): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000015-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    16.000091552734375,
+    16.089691162109375,
+    -64.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 404136,
+   "repro": {
+    "demo": "demos/GEN1000015-stuck-02.lmp",
+    "save": null,
+    "episode": 564,
+    "env_seed": 1002,
+    "tic_range": [
+     886,
+     886
+    ],
+    "steps": 221,
+    "replayed_from_tic": 870
+   },
+   "evidence": {
+    "episode": 564,
+    "sector": 0,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (16, 16): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000015-stuck-03",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    153.17251586914062,
+    59.24205017089844,
+    -64.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 1557360,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 742,
+    "env_seed": 1001,
+    "tic_range": [
+     2856,
+     2856
+    ],
+    "steps": 714,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 742,
+    "sector": 0,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (153, 59): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000015-stuck-04",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    290.1836395263672,
+    111.70695495605469,
+    -64.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 302968,
+   "repro": {
+    "demo": "demos/GEN1000015-stuck-04.lmp",
+    "save": null,
+    "episode": 325,
+    "env_seed": 1001,
+    "tic_range": [
+     1890,
+     1890
+    ],
+    "steps": 472,
+    "replayed_from_tic": 12540
+   },
+   "evidence": {
+    "episode": 325,
+    "sector": 0,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (290, 112): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000015-stuck-05",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    34.665740966796875,
+    271.19813537597656,
+    -64.0
+   ],
+   "room": "r00",
+   "cluster_size": 1,
+   "first_seen_step": 973140,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 453,
+    "env_seed": 1003,
+    "tic_range": [
+     2088,
+     2088
+    ],
+    "steps": 522,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 453,
+    "sector": 0,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (35, 271): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP16",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 32,
+ "temperature": 1.0
+}

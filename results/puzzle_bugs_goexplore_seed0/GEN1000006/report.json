@@ -1,0 +1,69 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed0",
+ "map": "GEN1000006",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 946.5,
+ "coverage": {
+  "cell": 0.745049504950495,
+  "entity": 0.75,
+  "connection": 0.875,
+  "abstract_states": 1182
+ },
+ "findings": [
+  {
+   "id": "GEN1000006-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.58,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    640.1416015625,
+    990.9968872070312,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 7,
+   "first_seen_step": 457720,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 210,
+    "env_seed": 0,
+    "tic_range": [
+     2422,
+     2422
+    ],
+    "steps": 605,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 210,
+    "health": 100.0,
+    "ammo": 40.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r11_r12"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r12 near (640, 991)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 7,
+ "temperature": 1.0
+}
