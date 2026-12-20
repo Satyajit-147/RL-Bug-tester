@@ -1,0 +1,28 @@
+{
+ "run_id": "puzzle_goexplore_base_seed8",
+ "map": "GEN1000015",
+ "wad_sha256": {
+  "qa_scenarios_fixed.wad": "238325d609d5a3a52b0cc24f3769f95da6c28299340539e6d4705ae2bec66692"
+ },
+ "git_sha": "unknown",
+ "env_steps": 900000,
+ "wall_clock_s": 570.5,
+ "coverage": {
+  "cell": 0.7584541062801933,
+  "entity": 0.5714285714285714,
+  "connection": 0.8888888888888888,
+  "abstract_states": 1000
+ },
+ "findings": [],
+ "coverage_gaps": [
+  {
+   "room": "r22",
+   "cells_unvisited": 64,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP16",
+ "wad": "qa_scenarios_fixed.wad",
+ "raw_findings": 0,
+ "temperature": 1.0
+}

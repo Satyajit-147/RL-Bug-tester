@@ -1,0 +1,295 @@
+{
+ "run_id": "e4_frontier_map07_seed4",
+ "map": "MAP07",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1000000,
+ "wall_clock_s": 510.3,
+ "coverage": {
+  "cell": 0.9166666666666666,
+  "entity": 0.8571428571428571,
+  "connection": 0.9090909090909091,
+  "abstract_states": 1438
+ },
+ "findings": [
+  {
+   "id": "MAP07-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    698.4165649414062,
+    1384.9059295654297,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 33,
+   "first_seen_step": 212000,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 491,
+    "env_seed": 4000,
+    "tic_range": [
+     3840,
+     4040
+    ],
+    "steps": 1010,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 491,
+    "exit_point": [
+     698.4165649414062,
+     1384.9059295654297
+    ],
+    "depth_beyond_mu": 111.9
+   },
+   "summary": "The player left the level in r21 near (698, 1385) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "MAP07-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1445.464859008789,
+    1079.9396057128906,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 18,
+   "first_seen_step": 373068,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 417,
+    "env_seed": 4000,
+    "tic_range": [
+     4764,
+     4764
+    ],
+    "steps": 1191,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 417,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1445, 1080): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "MAP07-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.43,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1344.0,
+    672.0,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 2,
+   "first_seen_step": 1000000,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 504,
+    "env_seed": 4003,
+    "tic_range": [
+     0,
+     102
+    ],
+    "steps": 25,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 504,
+    "rooms": [
+     "r13"
+    ],
+    "cells_unvisited": 49,
+    "failed_attempts": {
+     "p12_13": 11
+    }
+   },
+   "summary": "Repeated tries to open the way into r13 failed in r12 near (1344, 672)."
+  },
+  {
+   "id": "MAP07-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.42,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1627.1593322753906,
+    1081.4913787841797,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 4,
+   "first_seen_step": 562796,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 339,
+    "env_seed": 4000,
+    "tic_range": [
+     5144,
+     5144
+    ],
+    "steps": 1286,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 339,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1627, 1081): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "MAP07-stuck-03",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.4,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1380.8526306152344,
+    1327.9999084472656,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 3,
+   "first_seen_step": 520796,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 354,
+    "env_seed": 4003,
+    "tic_range": [
+     7014,
+     7014
+    ],
+    "steps": 1753,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 354,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1381, 1328): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "MAP07-stuck-04",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1663.0974578857422,
+    1183.3913269042969,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 883372,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 446,
+    "env_seed": 4000,
+    "tic_range": [
+     5566,
+     5566
+    ],
+    "steps": 1391,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 446,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1663, 1183): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "MAP07-stuck-05",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1775.99951171875,
+    966.2926025390625,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 802328,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 404,
+    "env_seed": 4003,
+    "tic_range": [
+     6652,
+     6652
+    ],
+    "steps": 1663,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 404,
+    "sector": 11,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1776, 966): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r13",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 62,
+ "temperature": 1.0
+}

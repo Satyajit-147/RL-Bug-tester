@@ -1,0 +1,137 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed4",
+ "map": "GEN1000006",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 984.4,
+ "coverage": {
+  "cell": 0.8861386138613861,
+  "entity": 0.875,
+  "connection": 1.0,
+  "abstract_states": 1176
+ },
+ "findings": [
+  {
+   "id": "GEN1000006-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.74,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1487.9793853759766,
+    1501.7505340576172,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 2,
+   "first_seen_step": 1101408,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 524,
+    "env_seed": 4001,
+    "tic_range": [
+     12348,
+     12482
+    ],
+    "steps": 3120,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 524,
+    "exit_point": [
+     1487.9793853759766,
+     1501.7505340576172
+    ],
+    "depth_beyond_mu": 111.9
+   },
+   "summary": "The player left the level in r32 near (1488, 1502) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000006-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.58,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    633.0720977783203,
+    973.3684539794922,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 7,
+   "first_seen_step": 613320,
+   "repro": {
+    "demo": "demos/GEN1000006-inv-01.lmp",
+    "save": null,
+    "episode": 309,
+    "env_seed": 4002,
+    "tic_range": [
+     1924,
+     1924
+    ],
+    "steps": 481,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 309,
+    "health": 100.0,
+    "ammo": 44.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r11_r12"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r12 near (633, 973)."
+  },
+  {
+   "id": "GEN1000006-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    620.8483288574218,
+    224.39805601177792,
+    -60.68060606060606
+   ],
+   "room": "r10",
+   "cluster_size": 1,
+   "first_seen_step": 1009884,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 473,
+    "env_seed": 4003,
+    "tic_range": [
+     9096,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 473,
+    "sector": 2,
+    "rooms": [
+     "r10"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r10: every way out was tried and failed."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 10,
+ "temperature": 1.0
+}

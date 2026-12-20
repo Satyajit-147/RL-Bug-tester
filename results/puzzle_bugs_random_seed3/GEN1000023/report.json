@@ -1,0 +1,124 @@
+{
+ "run_id": "puzzle_bugs_random_seed3",
+ "map": "GEN1000023",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1014.9,
+ "coverage": {
+  "cell": 0.396011396011396,
+  "entity": 0.3333333333333333,
+  "connection": 0.2857142857142857,
+  "abstract_states": 250
+ },
+ "findings": [
+  {
+   "id": "GEN1000023-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    379.1448985906118,
+    1239.109184306067,
+    -86.95386266094421
+   ],
+   "room": "r03",
+   "cluster_size": 1,
+   "first_seen_step": 1029192,
+   "repro": {
+    "demo": "demos/GEN1000023-soft-01.lmp",
+    "save": null,
+    "episode": 84,
+    "env_seed": 3001,
+    "tic_range": [
+     6562,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 84,
+    "sector": 2,
+    "rooms": [
+     "r03"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r03: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000023-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    275.73583984375,
+    1106.7232971191406,
+    0.0
+   ],
+   "room": "r03",
+   "cluster_size": 27,
+   "first_seen_step": 13280,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-01.lmp",
+    "save": null,
+    "episode": 45,
+    "env_seed": 3002,
+    "tic_range": [
+     362,
+     362
+    ],
+    "steps": 90,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 45,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (276, 1107): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r11",
+   "cells_unvisited": 36,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 42,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r22",
+   "cells_unvisited": 35,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP24",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 28,
+ "temperature": 1.0
+}

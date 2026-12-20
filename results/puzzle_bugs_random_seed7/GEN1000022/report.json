@@ -1,0 +1,110 @@
+{
+ "run_id": "puzzle_bugs_random_seed7",
+ "map": "GEN1000022",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1039.3,
+ "coverage": {
+  "cell": 0.4766666666666667,
+  "entity": 0.625,
+  "connection": 0.6,
+  "abstract_states": 239
+ },
+ "findings": [
+  {
+   "id": "GEN1000022-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
+   "position": [
+    1488.4527399217761,
+    1257.8730821169806,
+    -54.18759936406995
+   ],
+   "room": "r32",
+   "cluster_size": 20,
+   "first_seen_step": 10500,
+   "repro": {
+    "demo": "demos/GEN1000022-soft-01.lmp",
+    "save": null,
+    "episode": 129,
+    "env_seed": 7001,
+    "tic_range": [
+     454,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 129,
+    "sector": 5,
+    "rooms": [
+     "r32"
+    ],
+    "episodes_confined_here": 2
+   },
+   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000022-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.41,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1056.0,
+    1024.0,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 1,
+   "first_seen_step": 208260,
+   "repro": {
+    "demo": "demos/GEN1000022-unreach-01.lmp",
+    "save": null,
+    "episode": 15,
+    "env_seed": 7002,
+    "tic_range": [
+     0,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 15,
+    "rooms": [
+     "r21"
+    ],
+    "cells_unvisited": 56,
+    "failed_attempts": {
+     "p_r22_r21": 6
+    }
+   },
+   "summary": "Repeated tries to open the way into r21 failed in r21 near (1056, 1024)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 56,
+   "portals_attempted": 6
+  }
+ ],
+ "map_lump": "MAP23",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 21,
+ "temperature": 1.0
+}

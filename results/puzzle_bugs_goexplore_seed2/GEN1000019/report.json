@@ -1,0 +1,117 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed2",
+ "map": "GEN1000019",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 931.9,
+ "coverage": {
+  "cell": 0.5909090909090909,
+  "entity": 0.5454545454545454,
+  "connection": 0.625,
+  "abstract_states": 810
+ },
+ "findings": [
+  {
+   "id": "GEN1000019-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    121.50028991699219,
+    1900.2732543945312,
+    0.0
+   ],
+   "room": "r03",
+   "cluster_size": 17,
+   "first_seen_step": 277080,
+   "repro": {
+    "demo": "demos/GEN1000019-oob-01.lmp",
+    "save": null,
+    "episode": 126,
+    "env_seed": 2003,
+    "tic_range": [
+     4126,
+     4168
+    ],
+    "steps": 1042,
+    "replayed_from_tic": 2176
+   },
+   "evidence": {
+    "episode": 126,
+    "exit_point": [
+     121.50028991699219,
+     1900.2732543945312
+    ],
+    "depth_beyond_mu": 88.5
+   },
+   "summary": "The player left the level in r03 near (122, 1900) and travelled 88 mu into undefined space."
+  },
+  {
+   "id": "GEN1000019-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.46,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    234.4022216796875,
+    202.55709838867188,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 1,
+   "first_seen_step": 866032,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 413,
+    "env_seed": 2000,
+    "tic_range": [
+     3116,
+     3116
+    ],
+    "steps": 779,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 413,
+    "health": 200.0,
+    "ammo": 14.0,
+    "keys": [
+     "key_blue",
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r00 near (234, 203)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 2
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP20",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 18,
+ "temperature": 1.0
+}

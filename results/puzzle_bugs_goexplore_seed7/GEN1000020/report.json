@@ -1,0 +1,151 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed7",
+ "map": "GEN1000020",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 959.4,
+ "coverage": {
+  "cell": 0.8939393939393939,
+  "entity": 0.7,
+  "connection": 0.8571428571428571,
+  "abstract_states": 860
+ },
+ "findings": [
+  {
+   "id": "GEN1000020-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.81,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    861.5955963134766,
+    1485.7455596923828,
+    0.0
+   ],
+   "room": "r13",
+   "cluster_size": 8,
+   "first_seen_step": 380140,
+   "repro": {
+    "demo": "demos/GEN1000020-inv-01.lmp",
+    "save": null,
+    "episode": 634,
+    "env_seed": 7003,
+    "tic_range": [
+     458,
+     458
+    ],
+    "steps": 114,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 634,
+    "health": 100.0,
+    "ammo": 48.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r23_r13"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r13 near (862, 1486)."
+  },
+  {
+   "id": "GEN1000020-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.58,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1129.3409197188146,
+    1013.7278094918522,
+    -59.917723476647076
+   ],
+   "room": "r22",
+   "cluster_size": 2,
+   "first_seen_step": 976800,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 459,
+    "env_seed": 7002,
+    "tic_range": [
+     1048,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 459,
+    "sector": 4,
+    "rooms": [
+     "r22"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r22: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000020-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.47,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1120.0,
+    1184.0,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 4,
+   "first_seen_step": 758536,
+   "repro": {
+    "demo": "demos/GEN1000020-unreach-01.lmp",
+    "save": null,
+    "episode": 762,
+    "env_seed": 7002,
+    "tic_range": [
+     0,
+     2280
+    ],
+    "steps": 570,
+    "replayed_from_tic": 268
+   },
+   "evidence": {
+    "episode": 762,
+    "rooms": [
+     "r01",
+     "r02",
+     "r03",
+     "r13",
+     "r23",
+     "r32",
+     "r33"
+    ],
+    "cells_unvisited": 354,
+    "failed_attempts": {
+     "p_r23_r22": 7
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r02, r03, r13, r23, r32, r33 failed in r22 near (1120, 1184)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 42,
+   "portals_attempted": 16
+  }
+ ],
+ "map_lump": "MAP21",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 14,
+ "temperature": 1.0
+}

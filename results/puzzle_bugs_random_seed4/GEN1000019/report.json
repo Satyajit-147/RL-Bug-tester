@@ -1,0 +1,120 @@
+{
+ "run_id": "puzzle_bugs_random_seed4",
+ "map": "GEN1000019",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1008.1,
+ "coverage": {
+  "cell": 0.48484848484848486,
+  "entity": 0.45454545454545453,
+  "connection": 0.5,
+  "abstract_states": 631
+ },
+ "findings": [
+  {
+   "id": "GEN1000019-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    198.5192108154297,
+    1882.9095306396484,
+    30.0
+   ],
+   "room": "r03",
+   "cluster_size": 18,
+   "first_seen_step": 2860,
+   "repro": {
+    "demo": "demos/GEN1000019-oob-01.lmp",
+    "save": null,
+    "episode": 0,
+    "env_seed": 4002,
+    "tic_range": [
+     2366,
+     2874
+    ],
+    "steps": 718,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 0,
+    "exit_point": [
+     198.5192108154297,
+     1882.9095306396484
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in r03 near (199, 1883) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000019-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.62,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    320.0,
+    1088.0,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 1,
+   "first_seen_step": 1148044,
+   "repro": {
+    "demo": "demos/GEN1000019-unreach-01.lmp",
+    "save": null,
+    "episode": 90,
+    "env_seed": 4001,
+    "tic_range": [
+     0,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 90,
+    "rooms": [
+     "r12"
+    ],
+    "cells_unvisited": 40,
+    "failed_attempts": {
+     "p_r02_r12": 6
+    }
+   },
+   "summary": "Repeated tries to open the way into r12 failed in r02 near (320, 1088)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r10",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP20",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 19,
+ "temperature": 1.0
+}

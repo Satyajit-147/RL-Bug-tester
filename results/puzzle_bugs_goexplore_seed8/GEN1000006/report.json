@@ -1,0 +1,120 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed8",
+ "map": "GEN1000006",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 994.2,
+ "coverage": {
+  "cell": 0.6707920792079208,
+  "entity": 0.75,
+  "connection": 0.75,
+  "abstract_states": 879
+ },
+ "findings": [
+  {
+   "id": "GEN1000006-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.52,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    615.4247741699219,
+    988.549560546875,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 4,
+   "first_seen_step": 834564,
+   "repro": {
+    "demo": "demos/GEN1000006-inv-01.lmp",
+    "save": null,
+    "episode": 392,
+    "env_seed": 8002,
+    "tic_range": [
+     1256,
+     1256
+    ],
+    "steps": 314,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 392,
+    "health": 100.0,
+    "ammo": 48.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r11_r12"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r12 near (615, 989)."
+  },
+  {
+   "id": "GEN1000006-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.41,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    480.0,
+    224.0,
+    0.0
+   ],
+   "room": "r10",
+   "cluster_size": 1,
+   "first_seen_step": 1697468,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 801,
+    "env_seed": 8003,
+    "tic_range": [
+     0,
+     5974
+    ],
+    "steps": 1493,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 801,
+    "rooms": [
+     "r00",
+     "r01",
+     "r11",
+     "r12",
+     "r13",
+     "r21",
+     "r31",
+     "r32"
+    ],
+    "cells_unvisited": 369,
+    "failed_attempts": {
+     "p_r00_r10": 6
+    }
+   },
+   "summary": "Repeated tries to open the way into r00, r01, r11, r12, r13, r21, r31, r32 failed in r10 near (480, 224)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r13",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r32",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 5,
+ "temperature": 1.0
+}
