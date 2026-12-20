@@ -1193,6 +1193,43 @@ docs/results/ABLATIONS.md, "Bug finding on puzzle levels"):
   scripted tester is the only one steering by the depth image, so a newer version on
   Kaggle rendering depth differently would hit it alone. Not checked.
 
+### D61. More seeds: what holds up (2026-12-20)
+D53, D55 and D60 drew on 2-3 seeds per variant. The main comparisons were rerun with
+more: the puzzle coverage benchmark and the puzzle bug-finding runs for random play and
+Go-Explore at 10 seeds (8 new each), E3, E4 and E5 at 5 seeds (2 new each). Same configs
+and code; docs/results/ABLATIONS.md is regenerated from all seeds.
+
+| Claim (before) | 2-3 seeds | Now | Holds up? |
+|---|---|---|---|
+| Layer novelty helps on puzzle maps (D53) | 61.5% → 64.5%, 8 / 7 maps, p = 0.18 | 63.6% → 65.4%, 11 / 7 maps, one-sided p = 0.049 (two-sided 0.099) | a small gain, now borderline significant |
+| Go-Explore finds no more bugs than random (D60) | 27.5 vs 26.5 of 36, p = 0.53 | 27.7 vs 25.9, p = 0.18; coverage 74.6% vs 61.3% | yes: a lead of under 2 bugs, not significant |
+| α = 0.75 is the best PPO balance (D55) | 70% ± 7 explored, 1.3 bugs | 62% ± 12, 1.0 bugs (α = 0.5: 60%, α = 1: 64%) | **no**: α from 0.5 to 1 are level |
+| α ≤ 0.25 never leaves the first room (D55) | 33%, 35% | 33%, 38%, 0 bugs | yes (α = 0: Holm p = 0.10, A12 0.10) |
+| `mixed` restarts reach 90% first (D55) | 472k vs 560-613k | 472k vs 512-600k | the same direction, not significant (Holm p = 0.82) |
+| No productivity guard: faster early, slower to 90% (D55) | 68% at 200k, 533k to 90% | 54% at 200k, 568k to 90% | the same direction, smaller and not significant |
+| No Bug Book makes no difference (D55) | 63% vs 60% | 57% vs 60%, p = 0.92 | yes |
+
+- **Bugs Go-Explore does find more of: bad pickups,** 37 / 50 against random's 21 / 50
+  over 10 seeds. It finds each of the 5 bad-pickup bugs at least as often as random play
+  (9 vs 6, 9 vs 2, 2 vs 0, 7 vs 3 and 10 vs 10 seeds), which fits: a bad pickup is an
+  item in a corner, found by going everywhere. Five bugs are too few for a test over
+  bugs; Fisher's test over runs gives p = 0.002 but counts each seed as independent.
+  Dead switches go the other way (random 34 / 70, Go-Explore 28 / 70, p = 0.40).
+- **The extra Go-Explore false alarms are the same case as D60.** 22 over 10 seeds, all
+  `unreachable` reports at a real one-way lift (GEN1000020, GEN1000022, GEN1000006) or
+  trap pit (GEN1000023). None is away from a planted bug; random play has none.
+- **ViZDoom on Kaggle is 1.3.3** (pre-flight log, D60's open question); the local machine
+  has 1.3.2. Which version E6 ran on is not recorded, so D60's scripted drop is still not
+  settled; pinning ViZDoom and rerunning scripted stays pending.
+- The Option A rows (D59) still have 2 seeds; against the 10-seed baseline PPO alone is
+  worse on 17 of 18 maps and half and half is level (7 better, 11 worse, p = 1.0).
+
+**Decision.** The PPO configs keep α = 0.5: the case for 0.75 was noise. Layer novelty
+stays off by default (+1.8 points, borderline); turn it on for switch-gated levels as
+before. The headline for the puzzle levels is unchanged: Go-Explore explores 13 points
+more of each level than random play, finds about the same number of bugs, and does better
+only on bugs hidden in corners (bad pickups).
+
 ## Open issues found in PLAN.md
 
 Each must be decided before the milestone named.

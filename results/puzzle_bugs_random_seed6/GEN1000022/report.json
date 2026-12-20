@@ -1,0 +1,113 @@
+{
+ "run_id": "puzzle_bugs_random_seed6",
+ "map": "GEN1000022",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1031.2,
+ "coverage": {
+  "cell": 0.43666666666666665,
+  "entity": 0.625,
+  "connection": 0.4,
+  "abstract_states": 207
+ },
+ "findings": [
+  {
+   "id": "GEN1000022-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1419.1877415778554,
+    1357.0410777559612,
+    -54.9050193050193
+   ],
+   "room": "r32",
+   "cluster_size": 17,
+   "first_seen_step": 175816,
+   "repro": {
+    "demo": "demos/GEN1000022-soft-01.lmp",
+    "save": null,
+    "episode": 14,
+    "env_seed": 6003,
+    "tic_range": [
+     158,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 14,
+    "sector": 5,
+    "rooms": [
+     "r32"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000022-soft-02",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1353.1560680121759,
+    1131.1639561531813,
+    -54.54433307632999
+   ],
+   "room": "r32",
+   "cluster_size": 1,
+   "first_seen_step": 1040156,
+   "repro": {
+    "demo": "demos/GEN1000022-soft-02.lmp",
+    "save": null,
+    "episode": 84,
+    "env_seed": 6000,
+    "tic_range": [
+     142,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 84,
+    "sector": 5,
+    "rooms": [
+     "r32"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r11",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 56,
+   "portals_attempted": 1
+  }
+ ],
+ "map_lump": "MAP23",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 18,
+ "temperature": 1.0
+}

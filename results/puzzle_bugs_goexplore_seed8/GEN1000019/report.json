@@ -1,0 +1,116 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed8",
+ "map": "GEN1000019",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 994.2,
+ "coverage": {
+  "cell": 0.6363636363636364,
+  "entity": 0.6363636363636364,
+  "connection": 0.625,
+  "abstract_states": 833
+ },
+ "findings": [
+  {
+   "id": "GEN1000019-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.82,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    137.65480041503906,
+    1881.7051086425781,
+    30.0
+   ],
+   "room": "r03",
+   "cluster_size": 6,
+   "first_seen_step": 918384,
+   "repro": {
+    "demo": "demos/GEN1000019-oob-01.lmp",
+    "save": null,
+    "episode": 814,
+    "env_seed": 8003,
+    "tic_range": [
+     1740,
+     1776
+    ],
+    "steps": 444,
+    "replayed_from_tic": 1728
+   },
+   "evidence": {
+    "episode": 814,
+    "exit_point": [
+     137.65480041503906,
+     1881.7051086425781
+    ],
+    "depth_beyond_mu": 60.8
+   },
+   "summary": "The player left the level in r03 near (138, 1882) and travelled 61 mu into undefined space."
+  },
+  {
+   "id": "GEN1000019-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.48,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    236.4180145263672,
+    172.6859893798828,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 908208,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 429,
+    "env_seed": 8002,
+    "tic_range": [
+     5808,
+     5808
+    ],
+    "steps": 1452,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 429,
+    "health": 200.0,
+    "ammo": 18.0,
+    "keys": [
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r00 near (236, 173)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 3
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP20",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 8,
+ "temperature": 1.0
+}

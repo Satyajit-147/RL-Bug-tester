@@ -1,0 +1,277 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed2",
+ "map": "GEN1000023",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 931.9,
+ "coverage": {
+  "cell": 0.43304843304843305,
+  "entity": 0.5,
+  "connection": 0.2857142857142857,
+  "abstract_states": 434
+ },
+ "findings": [
+  {
+   "id": "GEN1000023-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    100.31535339355469,
+    1209.0170593261719,
+    -96.0
+   ],
+   "room": "r03",
+   "cluster_size": 10,
+   "first_seen_step": 241484,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 132,
+    "env_seed": 2001,
+    "tic_range": [
+     544,
+     544
+    ],
+    "steps": 136,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 132,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (100, 1209): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000023-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    179.29042053222656,
+    1583.9811401367188,
+    -96.0
+   ],
+   "room": "r03",
+   "cluster_size": 22,
+   "first_seen_step": 269932,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-02.lmp",
+    "save": null,
+    "episode": 154,
+    "env_seed": 2001,
+    "tic_range": [
+     774,
+     774
+    ],
+    "steps": 193,
+    "replayed_from_tic": 3284
+   },
+   "evidence": {
+    "episode": 154,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (179, 1584): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000023-stuck-03",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    256.0,
+    1109.9784698486328,
+    0.0
+   ],
+   "room": "r03",
+   "cluster_size": 100,
+   "first_seen_step": 40484,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-03.lmp",
+    "save": null,
+    "episode": 128,
+    "env_seed": 2000,
+    "tic_range": [
+     46,
+     46
+    ],
+    "steps": 11,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 128,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (256, 1110): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000023-stuck-04",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.46,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    16.16998291015625,
+    1462.855697631836,
+    -96.0
+   ],
+   "room": "r03",
+   "cluster_size": 6,
+   "first_seen_step": 393340,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-04.lmp",
+    "save": null,
+    "episode": 188,
+    "env_seed": 2000,
+    "tic_range": [
+     260,
+     260
+    ],
+    "steps": 65,
+    "replayed_from_tic": 254
+   },
+   "evidence": {
+    "episode": 188,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (16, 1463): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000023-stuck-05",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    445.9069519042969,
+    1484.7996520996094,
+    -96.0
+   ],
+   "room": "r03",
+   "cluster_size": 2,
+   "first_seen_step": 724868,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-05.lmp",
+    "save": null,
+    "episode": 337,
+    "env_seed": 2003,
+    "tic_range": [
+     430,
+     430
+    ],
+    "steps": 107,
+    "replayed_from_tic": 5192
+   },
+   "evidence": {
+    "episode": 337,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (446, 1485): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000023-stuck-06",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    495.9954528808594,
+    1115.714599609375,
+    -96.0
+   ],
+   "room": "r03",
+   "cluster_size": 2,
+   "first_seen_step": 696996,
+   "repro": {
+    "demo": "demos/GEN1000023-stuck-06.lmp",
+    "save": null,
+    "episode": 528,
+    "env_seed": 2001,
+    "tic_range": [
+     808,
+     808
+    ],
+    "steps": 202,
+    "replayed_from_tic": 800
+   },
+   "evidence": {
+    "episode": 528,
+    "sector": 2,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r03"
+    ]
+   },
+   "summary": "The player fell into a pit in r03 near (496, 1116): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r11",
+   "cells_unvisited": 36,
+   "portals_attempted": 2
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 30,
+   "portals_attempted": 2
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 42,
+   "portals_attempted": 2
+  },
+  {
+   "room": "r22",
+   "cells_unvisited": 35,
+   "portals_attempted": 2
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 56,
+   "portals_attempted": 2
+  }
+ ],
+ "map_lump": "MAP24",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 142,
+ "temperature": 1.0
+}

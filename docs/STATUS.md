@@ -81,21 +81,23 @@ unexplained.
 
 ### Bug finding on puzzle levels (D60)
 
-The 18 switch-door maps of the puzzle benchmark, bugged builds (36 planted bugs), 2 seeds,
-100k steps per map:
+The 18 switch-door maps of the puzzle benchmark, bugged builds (36 planted bugs), 100k
+steps per map; random and Go-Explore 10 seeds (D61), the others 2:
 
-| Tester | Bugs found | Coverage | vs random |
-|---|---|---|---|
-| T1 Random | 26.5 / 36 (74%) | 60.5% | |
-| T2 Scripted | 17.0 / 36 (47%) | 40.4% | worse, p = 0.010 |
-| T4 Go-Explore + patience | 27.5 / 36 (76%) | 73.5% | same, p = 0.53 |
-| T4 + layer novelty | 27.0 / 36 (75%) | 74.0% | same, p = 0.66 |
+| Tester | Seeds | Bugs found | Coverage | vs random |
+|---|---|---|---|---|
+| T1 Random | 10 | 25.9 / 36 (72%) | 61.3% | |
+| T2 Scripted | 2 | 17.0 / 36 (47%) | 40.4% | worse, p = 0.009 |
+| T4 Go-Explore + patience | 10 | 27.7 / 36 (77%) | 74.6% | same, p = 0.18 |
+| T4 + layer novelty | 2 | 27.0 / 36 (75%) | 74.0% | same, p = 0.56 |
 
-Go-Explore reaches 13 points more of each level but finds the same bugs: random play
-already reaches most of them at this budget. Dead switches: random 8/14, Go-Explore 6/14,
-scripted 0/14. **No report from any tester was away from a planted bug**; strict scoring
-counts 9 Go-Explore reports as false alarms because they name a real one-way lift or
-trap pit under another detector family (same as E6's MAP06 case). Scripted came out well
+Go-Explore reaches 13 points more of each level but finds about the same bugs: random play
+already reaches most of them at this budget. The one type it finds more of is bad pickups
+(37 vs 21 of 50, each of the 5 bugs at least as often), items in corners. Dead switches:
+random 34/70, Go-Explore 28/70, scripted 0/14. **No report from any tester was away from a
+planted bug**; strict scoring counts 22 Go-Explore reports as false alarms because they
+name a real one-way lift or trap pit under another detector family (same as E6's MAP06
+case). Scripted came out well
 below its E6 result on the same maps (17 vs 25 bugs); the cause is not found (D60).
 
 ### Bug detectors (precision)
@@ -153,20 +155,19 @@ not have; Option B (training PPO from archive restarts) is what would.
 
 ### Reward balance, restart choice and ablations (E3, E4, E5)
 
-All on MAP07, 3 new seeds per variant against the 5-seed baselines above. Full tables:
+All on MAP07, 5 seeds per variant (D61; 3 until then). Full tables:
 [results/ABLATIONS.md](results/ABLATIONS.md) (`python scripts/ablations.py`).
 
 | Experiment | Variants | Best | Significant? |
 |---|---|---|---|
-| E3 reward balance α (PPO + curiosity, 600k) | α = 0 / 0.25 / 0.5 / 0.75 / 1: explored 33% / 35% / 60% / **70%** / 64%, bugs 0 / 0 / 0.8 / **1.3** / 0.4 | **α = 0.75**: highest coverage, most bugs, smallest spread (± 7). α ≤ 0.25 never leaves the first room | no (Holm p = 1.0, A12 0.60) |
-| E4 Go-Explore restart choice (1M) | mixed / frontier / count / uniform: all 92%, 3 of 4 bugs, 0 false alarms; 90% reached at 472k / 587k / 560k / 613k steps | **mixed** (the default): fastest to 90% | no (A12 0.23-0.27) |
-| E5 no Bug Book (PPO, 600k) | 63% vs 60% with it | no difference | no |
-| E5 no productivity guard (Go-Explore, 1M) | 92%, 90% at 533k vs 472k | faster early (68% at 200k vs 49%), slower to 90% | no |
+| E3 reward balance α (PPO + curiosity, 600k) | α = 0 / 0.25 / 0.5 / 0.75 / 1: explored 33% / 38% / 60% / 62% / 64%, bugs 0 / 0 / 0.8 / 1.0 / 0.4 | α from 0.5 to 1 are level (with 3 seeds 0.75 looked best, 70%: noise). α ≤ 0.25 never leaves the first room | no (α = 0: Holm p = 0.10, A12 0.10) |
+| E4 Go-Explore restart choice (1M) | mixed / frontier / count / uniform: all 92%, 3 of 4 bugs, 0 false alarms; 90% reached at 472k / 576k / 512k / 600k steps | **mixed** (the default): fastest to 90% | no (Holm p = 0.82, A12 0.24-0.36) |
+| E5 no Bug Book (PPO, 600k) | 57% vs 60% with it | no difference | no |
+| E5 no productivity guard (Go-Explore, 1M) | 92%, 90% at 568k vs 472k | a little faster early (54% at 200k vs 49%), slower to 90% | no |
 | E5 absolute position | not run (needs an observation change and GPU training) | | |
 
-With 3 seeds per variant no difference reaches p < 0.05 after Holm correction; the
-directions are what to go by, and they all agree with the defaults except α (0.75 over
-0.5 for PPO).
+With 5 seeds per variant no difference reaches p < 0.05 after Holm correction. The
+directions agree with the defaults (`mixed`, guard on, Bug Book on, α = 0.5).
 
 ### Confidence calibration
 
@@ -270,10 +271,11 @@ exit works, but whether that report was real was not checked.
 | **T4 with a PPO agent trained in the loop (Option B).** The plan's T4 explores from each restart with the trained agent. Option A, a frozen agent as the explorer, is built and tested (D59, above): worse than sticky random alone, level with it half and half, so the default stays sticky random (D46) | GPU training with save/load resets inside PPO rollouts (treat each reset as an episode boundary for GAE): days of work |
 | **E5 absolute-position ablation** (E3, E4, the other E5 ablations, E7 and calibration are done, above) | an observation change plus PPO retraining on GPU, 3 seeds: ~6 GPU hours |
 | **E6** on unseen maps | ✅ done for T1, T2 and T4 + patience (above); the trained PPO agent was not evaluated there |
-| More seeds for E3-E5 | 3 seeds per variant show directions but no significant differences; 10 would need ~3× the runs |
+| More seeds for E3-E5 | 5 seeds per variant now (D61), still no significant differences; 10 would need ~2.5× the runs |
+| More seeds for scripted, layer novelty on the bugged maps, and Option A (D59) | still 2 seeds each; random and Go-Explore have 10 (D61) |
 | **PPO in the demo app** | CPU PyTorch locally + a checkpoint from the Kaggle outputs |
 | Higher recall from PPO | research: the agent must reach more of each level |
-| **Pin ViZDoom** and rerun scripted on the puzzle maps (D60: scripted fell from 25 to 17 of 36 bugs since E6, cause not found) | record Kaggle's installed version in the run logs, pin it, rerun E6 scripted: one CPU session |
+| **Pin ViZDoom** and rerun scripted on the puzzle maps (D60: scripted fell from 25 to 17 of 36 bugs since E6, cause not found) | Kaggle's version is now logged (1.3.3, D61; local 1.3.2) but E6's is not known: pin it, rerun E6 scripted: one CPU session |
 | **Learned Fixer** (F2-F6 in [FIXER_PLAN.md](FIXER_PLAN.md)) | the loop runs with a non-learned Fixer; an LLM Fixer (Qwen + GRPO, rewarded by QA's re-test) and the Planter that makes the loop co-evolve are designed, not built |
 | **LLM co-evolution, full run** (repo `Sanjayazhagan/game-qa-coevolution`) | Phase 2 trained twice: the GRPO planner barely beats untrained Qwen (scale run: 69% vs 63% of the oracle on training levels, 63% vs 76% on unseen ones). Phase 3 co-evolution ran once as a 1-round check (Mistake Book 3, QA findings 0); the 8-round run crashed on a checkpoint bug, since fixed, and was not rerun (~3.5 GPU hours) |
 
@@ -295,13 +297,12 @@ Kaggle GPU quota: 30 hours a week per account, reset every Saturday 00:00 UTC.
 3. **Puzzle levels limit exploration.** On generated maps a switch can open a door in
    another room. Random-style exploration rarely presses the right switch. Layer novelty
    (D53, `goexplore.layer_novelty: true`) restarts more often from the first cells after
-   a door opened: on 18 unseen switch-door maps, 2 seeds each, mean coverage 61.5% →
-   64.5%, with big gains where a door hides much of the map (+27, +20, +14 points) and
-   small losses on maps already well covered; not significant (Wilcoxon p = 0.18). It
-   stays off by default. The trained agent as the explorer (D59) does not help either:
+   a door opened: on 18 unseen switch-door maps, 10 seeds each (D61), mean coverage
+   63.6% → 65.4%, better on 11 maps and worse on 7; borderline (one-sided Wilcoxon
+   p = 0.049, two-sided 0.099). It stays off by default. The trained agent as the explorer (D59) does not help either:
    46.0% alone, 64.1% half and half. Still the main open limitation for coverage, though
-   on the bugged builds (D60) Go-Explore's extra coverage finds no more bugs than random
-   play, dead switches included.
+   on the bugged builds (D60, D61) Go-Explore's extra coverage finds about as many bugs as
+   random play (more bad pickups, fewer dead switches).
 4. **Results are on Doom-like levels generated by our own generator**, with 7 bug types we
    defined. Real game bugs are messier.
 

@@ -1,0 +1,86 @@
+{
+ "run_id": "e3_alpha075_map07_seed4",
+ "map": "MAP07",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 600064,
+ "wall_clock_s": 2777.9,
+ "coverage": {
+  "cell": 0.5289115646258503,
+  "entity": 0.42857142857142855,
+  "connection": 0.5454545454545454,
+  "abstract_states": 783
+ },
+ "findings": [
+  {
+   "id": "MAP07-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    156.5484411900415,
+    1129.4970900669762,
+    -52.59909228441755
+   ],
+   "room": "r20",
+   "cluster_size": 1,
+   "first_seen_step": 600064,
+   "repro": {
+    "demo": "demos/MAP07-soft-01.lmp",
+    "save": null,
+    "episode": 42,
+    "env_seed": 4000,
+    "tic_range": [
+     10442,
+     21014
+    ],
+    "steps": 5253,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 42,
+    "sector": 8,
+    "rooms": [
+     "r20"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r20: every way out was tried and failed."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r12",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r22",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 49,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP07",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 1,
+ "temperature": 1.0
+}

@@ -1,0 +1,153 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed7",
+ "map": "GEN1000022",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 959.4,
+ "coverage": {
+  "cell": 0.6533333333333333,
+  "entity": 0.875,
+  "connection": 0.6,
+  "abstract_states": 536
+ },
+ "findings": [
+  {
+   "id": "GEN1000022-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.66,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1510.4902280673723,
+    1169.8355168450228,
+    -61.516024152345565
+   ],
+   "room": "r32",
+   "cluster_size": 6,
+   "first_seen_step": 133892,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 60,
+    "env_seed": 7003,
+    "tic_range": [
+     1904,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 60,
+    "sector": 5,
+    "rooms": [
+     "r32"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000022-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.45,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1312.0,
+    1248.0,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 3,
+   "first_seen_step": 553592,
+   "repro": {
+    "demo": "demos/GEN1000022-unreach-01.lmp",
+    "save": null,
+    "episode": 629,
+    "env_seed": 7002,
+    "tic_range": [
+     0,
+     2226
+    ],
+    "steps": 556,
+    "replayed_from_tic": 220
+   },
+   "evidence": {
+    "episode": 629,
+    "rooms": [
+     "r01",
+     "r11",
+     "r12",
+     "r21",
+     "r22"
+    ],
+    "cells_unvisited": 258,
+    "failed_attempts": {
+     "p_r22_r32": 7
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r11, r12, r21, r22 failed in r32 near (1312, 1248)."
+  },
+  {
+   "id": "GEN1000022-unreach-02",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.43,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1056.0,
+    1024.0,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 2,
+   "first_seen_step": 505728,
+   "repro": {
+    "demo": "demos/GEN1000022-unreach-02.lmp",
+    "save": null,
+    "episode": 544,
+    "env_seed": 7000,
+    "tic_range": [
+     0,
+     2038
+    ],
+    "steps": 509,
+    "replayed_from_tic": 890
+   },
+   "evidence": {
+    "episode": 544,
+    "rooms": [
+     "r21"
+    ],
+    "cells_unvisited": 56,
+    "failed_attempts": {
+     "p_r22_r21": 5
+    }
+   },
+   "summary": "Repeated tries to open the way into r21 failed in r21 near (1056, 1024)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 48,
+   "portals_attempted": 16
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 56,
+   "portals_attempted": 62
+  }
+ ],
+ "map_lump": "MAP23",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 11,
+ "temperature": 1.0
+}

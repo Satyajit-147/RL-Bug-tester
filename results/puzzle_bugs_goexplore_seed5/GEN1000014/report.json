@@ -1,0 +1,105 @@
+{
+ "run_id": "puzzle_bugs_goexplore_seed5",
+ "map": "GEN1000014",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 974.5,
+ "coverage": {
+  "cell": 0.8299319727891157,
+  "entity": 1.0,
+  "connection": 0.8333333333333334,
+  "abstract_states": 479
+ },
+ "findings": [
+  {
+   "id": "GEN1000014-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    969.5386199951172,
+    1444.701889038086,
+    0.0
+   ],
+   "room": "r23",
+   "cluster_size": 29,
+   "first_seen_step": 22804,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-01.lmp",
+    "save": null,
+    "episode": 799,
+    "env_seed": 5002,
+    "tic_range": [
+     112,
+     112
+    ],
+    "steps": 28,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 799,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (970, 1445): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000014-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1178.7360382080078,
+    1519.5425567626953,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 13,
+   "first_seen_step": 24000,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 152,
+    "env_seed": 5002,
+    "tic_range": [
+     524,
+     524
+    ],
+    "steps": 131,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 152,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1179, 1520): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r03",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP15",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 42,
+ "temperature": 1.0
+}

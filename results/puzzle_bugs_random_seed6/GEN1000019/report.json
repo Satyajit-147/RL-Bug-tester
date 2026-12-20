@@ -1,0 +1,151 @@
+{
+ "run_id": "puzzle_bugs_random_seed6",
+ "map": "GEN1000019",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1031.2,
+ "coverage": {
+  "cell": 0.6181818181818182,
+  "entity": 0.6363636363636364,
+  "connection": 0.75,
+  "abstract_states": 809
+ },
+ "findings": [
+  {
+   "id": "GEN1000019-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.82,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    207.98394775390625,
+    1877.4148406982422,
+    0.0
+   ],
+   "room": "r03",
+   "cluster_size": 6,
+   "first_seen_step": 271624,
+   "repro": {
+    "demo": "demos/GEN1000019-oob-01.lmp",
+    "save": null,
+    "episode": 31,
+    "env_seed": 6001,
+    "tic_range": [
+     11178,
+     11462
+    ],
+    "steps": 2865,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 31,
+    "exit_point": [
+     207.98394775390625,
+     1877.4148406982422
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in r03 near (208, 1877) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000019-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.66,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    320.0,
+    1088.0,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 3,
+   "first_seen_step": 386332,
+   "repro": {
+    "demo": "demos/GEN1000019-unreach-01.lmp",
+    "save": null,
+    "episode": 31,
+    "env_seed": 6001,
+    "tic_range": [
+     0,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 31,
+    "rooms": [
+     "r12"
+    ],
+    "cells_unvisited": 40,
+    "failed_attempts": {
+     "p_r02_r12": 7
+    }
+   },
+   "summary": "Repeated tries to open the way into r12 failed in r02 near (320, 1088)."
+  },
+  {
+   "id": "GEN1000019-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.48,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    186.64462280273438,
+    166.71543884277344,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 375048,
+   "repro": {
+    "demo": "demos/GEN1000019-inv-01.lmp",
+    "save": null,
+    "episode": 31,
+    "env_seed": 6002,
+    "tic_range": [
+     9038,
+     9038
+    ],
+    "steps": 2259,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 31,
+    "health": 200.0,
+    "ammo": 10.0,
+    "keys": [
+     "key_blue",
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r00 near (187, 167)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 6
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP20",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 11,
+ "temperature": 1.0
+}

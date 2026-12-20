@@ -1,0 +1,103 @@
+{
+ "run_id": "puzzle_bugs_random_seed4",
+ "map": "GEN1000012",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1008.1,
+ "coverage": {
+  "cell": 0.8178438661710037,
+  "entity": 0.6666666666666666,
+  "connection": 0.875,
+  "abstract_states": 622
+ },
+ "findings": [
+  {
+   "id": "GEN1000012-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.95,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    656.0,
+    752.0,
+    26.0
+   ],
+   "room": "r12",
+   "cluster_size": 13,
+   "first_seen_step": 158592,
+   "repro": {
+    "demo": "demos/GEN1000012-soft-01.lmp",
+    "save": null,
+    "episode": 57,
+    "env_seed": 4000,
+    "tic_range": [
+     2378,
+     2446
+    ],
+    "steps": 611,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 57,
+    "hops": 4,
+    "sectors": [
+     1,
+     6
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r12 near (656, 752)."
+  },
+  {
+   "id": "GEN1000012-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.6,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1328.0,
+    1136.0,
+    0.0
+   ],
+   "room": "r33",
+   "cluster_size": 3,
+   "first_seen_step": 176520,
+   "repro": {
+    "demo": "demos/GEN1000012-soft-02.lmp",
+    "save": null,
+    "episode": 79,
+    "env_seed": 4003,
+    "tic_range": [
+     4406,
+     4498
+    ],
+    "steps": 1124,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 79,
+    "hops": 4,
+    "sectors": [
+     6,
+     1
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r33 near (1328, 1136)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r02",
+   "cells_unvisited": 36,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP13",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 16,
+ "temperature": 1.0
+}
