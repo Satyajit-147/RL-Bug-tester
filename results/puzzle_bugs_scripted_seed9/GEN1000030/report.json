@@ -1,0 +1,67 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed9",
+ "map": "GEN1000030",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1042.6,
+ "coverage": {
+  "cell": 0.8342245989304813,
+  "entity": 0.7142857142857143,
+  "connection": 0.8,
+  "abstract_states": 240
+ },
+ "findings": [
+  {
+   "id": "GEN1000030-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.85,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1144.9395446777344,
+    457.88377380371094,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 18,
+   "first_seen_step": 157248,
+   "repro": {
+    "demo": "demos/GEN1000030-inv-01.lmp",
+    "save": null,
+    "episode": 14,
+    "env_seed": 9003,
+    "tic_range": [
+     102,
+     102
+    ],
+    "steps": 25,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 14,
+    "health": 200.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r21 near (1145, 458)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r31",
+   "cells_unvisited": 30,
+   "portals_attempted": 21
+  }
+ ],
+ "map_lump": "MAP31",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 18,
+ "temperature": 1.0
+}

@@ -1,0 +1,100 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed8",
+ "map": "GEN1000029",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1020.4,
+ "coverage": {
+  "cell": 0.6366782006920415,
+  "entity": 0.25,
+  "connection": 0.875,
+  "abstract_states": 484
+ },
+ "findings": [
+  {
+   "id": "GEN1000029-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.64,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1408.0035705566406,
+    1421.4659881591797,
+    0.0
+   ],
+   "room": "r33",
+   "cluster_size": 25,
+   "first_seen_step": 46576,
+   "repro": {
+    "demo": "demos/GEN1000029-inv-01.lmp",
+    "save": null,
+    "episode": 60,
+    "env_seed": 8003,
+    "tic_range": [
+     790,
+     790
+    ],
+    "steps": 197,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 60,
+    "health": 100.0,
+    "ammo": 49.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r32_r33"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r33 near (1408, 1421)."
+  },
+  {
+   "id": "GEN1000029-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.56,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    336.0,
+    624.0,
+    0.0
+   ],
+   "room": "r01",
+   "cluster_size": 1,
+   "first_seen_step": 391940,
+   "repro": {
+    "demo": "demos/GEN1000029-soft-01.lmp",
+    "save": null,
+    "episode": 33,
+    "env_seed": 8003,
+    "tic_range": [
+     8722,
+     8790
+    ],
+    "steps": 2197,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 33,
+    "hops": 4,
+    "sectors": [
+     0,
+     1
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r01 near (336, 624)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP30",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 26,
+ "temperature": 1.0
+}
