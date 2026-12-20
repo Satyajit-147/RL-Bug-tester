@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1109.4,
+ "wall_clock_s": 2385.5,
  "coverage": {
-  "cell": 0.33217993079584773,
-  "entity": 0.5714285714285714,
-  "connection": 0.42857142857142855,
-  "abstract_states": 172
+  "cell": 0.629757785467128,
+  "entity": 1.0,
+  "connection": 0.7142857142857143,
+  "abstract_states": 745
  },
  "findings": [
   {
@@ -22,29 +22,29 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    676.6230621337891,
-    1166.9490966796875,
+    697.9327087402344,
+    1171.5797729492188,
     0.0
    ],
    "room": "r13",
-   "cluster_size": 26,
-   "first_seen_step": 15572,
+   "cluster_size": 21,
+   "first_seen_step": 15656,
    "repro": {
     "demo": "demos/GEN1000013-inv-01.lmp",
     "save": null,
-    "episode": 7,
+    "episode": 73,
     "env_seed": 1000,
     "tic_range": [
-     810,
-     810
+     462,
+     462
     ],
-    "steps": 202,
+    "steps": 115,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 7,
+    "episode": 73,
     "health": 100.0,
-    "ammo": 57.0,
+    "ammo": 60.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [
@@ -52,33 +52,23 @@
     ],
     "previous_health": 100.0
    },
-   "summary": "Invariant `locked_needs_key` broke in r13 near (677, 1167)."
+   "summary": "Invariant `locked_needs_key` broke in r13 near (698, 1172)."
   }
  ],
  "coverage_gaps": [
   {
    "room": "r01",
    "cells_unvisited": 56,
-   "portals_attempted": 13
+   "portals_attempted": 17
   },
   {
    "room": "r02",
    "cells_unvisited": 48,
-   "portals_attempted": 13
-  },
-  {
-   "room": "r20",
-   "cells_unvisited": 35,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r23",
-   "cells_unvisited": 35,
-   "portals_attempted": 0
+   "portals_attempted": 17
   }
  ],
  "map_lump": "MAP14",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 26,
+ "raw_findings": 21,
  "temperature": 1.0
 }

@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.3741496598639456,
+  "cell": 0.40476190476190477,
   "entity": 0.0,
   "connection": 0.3333333333333333,
-  "abstract_states": 182
+  "abstract_states": 218
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    982.7808685302734,
-    1470.462158203125,
+    970.8672332763672,
+    1470.1449584960938,
     0.0
    ],
    "room": "r23",
-   "cluster_size": 18,
-   "first_seen_step": 189884,
+   "cluster_size": 32,
+   "first_seen_step": 88308,
    "repro": {
     "demo": "demos/GEN1000014-stuck-01.lmp",
     "save": null,
-    "episode": 228,
-    "env_seed": 3,
+    "episode": 68,
+    "env_seed": 0,
     "tic_range": [
-     182,
-     182
+     250,
+     250
     ],
-    "steps": 45
+    "steps": 62,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 228,
+    "episode": 68,
     "sector": 5,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,7 +50,7 @@
      "r23"
     ]
    },
-   "summary": "The player fell into a pit in r23 near (983, 1470): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r23 near (971, 1470): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -76,6 +77,6 @@
  ],
  "map_lump": "MAP15",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 18,
+ "raw_findings": 32,
  "temperature": 1.0
 }

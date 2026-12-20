@@ -4,25 +4,20 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1109.4,
+ "wall_clock_s": 2385.5,
  "coverage": {
-  "cell": 0.20943952802359883,
-  "entity": 0.14285714285714285,
-  "connection": 0.2,
-  "abstract_states": 70
+  "cell": 0.5427728613569321,
+  "entity": 0.42857142857142855,
+  "connection": 0.4,
+  "abstract_states": 418
  },
  "findings": [],
  "coverage_gaps": [
   {
    "room": "r11",
    "cells_unvisited": 35,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r20",
-   "cells_unvisited": 64,
    "portals_attempted": 0
   },
   {

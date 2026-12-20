@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.9057971014492754,
-  "entity": 0.875,
+  "cell": 0.9528985507246377,
+  "entity": 0.75,
   "connection": 1.0,
-  "abstract_states": 351
+  "abstract_states": 402
  },
  "findings": [
   {
@@ -22,75 +22,39 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1424.70654296875,
-    1496.767318725586,
+    1447.2863159179688,
+    1503.4234924316406,
     0.0
    ],
    "room": "r33",
-   "cluster_size": 60,
-   "first_seen_step": 172744,
+   "cluster_size": 392,
+   "first_seen_step": 46700,
    "repro": {
     "demo": "demos/GEN1000011-oob-01.lmp",
     "save": null,
-    "episode": 312,
-    "env_seed": 3,
+    "episode": 269,
+    "env_seed": 2,
     "tic_range": [
-     714,
-     874
+     618,
+     710
     ],
-    "steps": 218
+    "steps": 177,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 312,
+    "episode": 269,
     "exit_point": [
-     1424.70654296875,
-     1496.767318725586
+     1447.2863159179688,
+     1503.4234924316406
     ],
     "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in r33 near (1425, 1497) and travelled 112 mu into undefined space."
-  },
-  {
-   "id": "GEN1000011-inv-01",
-   "oracle": "invariant",
-   "kind": "health_cap",
-   "severity": 0.48,
-   "confidence_raw": 1.0,
-   "confidence_calibrated": 1.0,
-   "position": [
-    770.8953247070312,
-    519.586181640625,
-    0.0
-   ],
-   "room": "r11",
-   "cluster_size": 2,
-   "first_seen_step": 2106900,
-   "repro": {
-    "demo": "demos/GEN1000011-inv-01.lmp",
-    "save": null,
-    "episode": 184,
-    "env_seed": 1,
-    "tic_range": [
-     1554,
-     1554
-    ],
-    "steps": 388
-   },
-   "evidence": {
-    "episode": 184,
-    "health": 200.0,
-    "ammo": 49.0,
-    "keys": [],
-    "killcount": 0,
-    "portals_traversed": [],
-    "previous_health": 100.0
-   },
-   "summary": "Invariant `health_cap` broke in r11 near (771, 520)."
+   "summary": "The player left the level in r33 near (1447, 1503) and travelled 112 mu into undefined space."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP12",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 62,
+ "raw_findings": 392,
  "temperature": 1.0
 }

@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.24786324786324787,
+  "cell": 0.245014245014245,
   "entity": 0.0,
   "connection": 0.14285714285714285,
-  "abstract_states": 87
+  "abstract_states": 86
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 0.8,
    "confidence_calibrated": 0.8,
    "position": [
-    266.0112365252599,
-    1369.976872439633,
-    -95.42772511848341
+    282.5644187499408,
+    1324.1812544143645,
+    -95.43649590785087
    ],
    "room": "r03",
    "cluster_size": 2,
-   "first_seen_step": 1210136,
+   "first_seen_step": 687056,
    "repro": {
     "demo": "demos/GEN1000023-soft-01.lmp",
     "save": null,
-    "episode": 107,
+    "episode": 62,
     "env_seed": 1,
     "tic_range": [
-     514,
+     822,
      14014
     ],
-    "steps": 3503
+    "steps": 3503,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 107,
+    "episode": 62,
     "sector": 2,
     "rooms": [
      "r03"
@@ -58,26 +59,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    285.7460021972656,
-    1101.8626403808594,
+    290.6320343017578,
+    1113.1924743652344,
     0.0
    ],
    "room": "r03",
-   "cluster_size": 16,
-   "first_seen_step": 334344,
+   "cluster_size": 11,
+   "first_seen_step": 386120,
    "repro": {
     "demo": "demos/GEN1000023-stuck-01.lmp",
     "save": null,
-    "episode": 234,
+    "episode": 34,
     "env_seed": 2,
     "tic_range": [
      454,
      454
     ],
-    "steps": 113
+    "steps": 113,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 234,
+    "episode": 34,
     "sector": 2,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -85,36 +87,37 @@
      "r03"
     ]
    },
-   "summary": "The player fell into a pit in r03 near (286, 1102): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r03 near (291, 1113): its floor is 96 mu below every way out and nothing lifts them back."
   },
   {
    "id": "GEN1000023-stuck-02",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.42,
+   "severity": 0.4,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    297.4176025390625,
-    1246.7911224365234,
+    331.4679870605469,
+    1215.0917510986328,
     -96.0
    ],
    "room": "r03",
-   "cluster_size": 4,
-   "first_seen_step": 133912,
+   "cluster_size": 3,
+   "first_seen_step": 26384,
    "repro": {
     "demo": "demos/GEN1000023-stuck-02.lmp",
     "save": null,
-    "episode": 110,
+    "episode": 6,
     "env_seed": 0,
     "tic_range": [
-     3270,
-     3270
+     482,
+     482
     ],
-    "steps": 817
+    "steps": 120,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 110,
+    "episode": 6,
     "sector": 2,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -122,7 +125,7 @@
      "r03"
     ]
    },
-   "summary": "The player fell into a pit in r03 near (297, 1247): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r03 near (331, 1215): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -159,6 +162,6 @@
  ],
  "map_lump": "MAP24",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 22,
+ "raw_findings": 16,
  "temperature": 1.0
 }

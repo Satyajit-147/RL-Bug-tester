@@ -4,52 +4,52 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1118.9,
+ "wall_clock_s": 2388.7,
  "coverage": {
-  "cell": 0.43023255813953487,
+  "cell": 0.4418604651162791,
   "entity": 0.5,
   "connection": 0.4,
-  "abstract_states": 224
+  "abstract_states": 249
  },
  "findings": [
   {
    "id": "GEN1000004-oob-01",
    "oracle": "out_of_bounds",
    "kind": "outside_level",
-   "severity": 0.63,
+   "severity": 0.69,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    555.3142852783203,
-    -19.550979614257812,
+    570.673095703125,
+    -16.443435668945312,
     0.0
    ],
    "room": "r10",
-   "cluster_size": 7,
+   "cluster_size": 146,
    "first_seen_step": 252,
    "repro": {
     "demo": "demos/GEN1000004-oob-01.lmp",
     "save": null,
-    "episode": 0,
+    "episode": 94,
     "env_seed": 2,
     "tic_range": [
-     150,
-     266
+     158,
+     218
     ],
-    "steps": 66,
+    "steps": 54,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 0,
+    "episode": 94,
     "exit_point": [
-     555.3142852783203,
-     -19.550979614257812
+     570.673095703125,
+     -16.443435668945312
     ],
-    "depth_beyond_mu": 112.0
+    "depth_beyond_mu": 36.2
    },
-   "summary": "The player left the level in r10 near (555, -20) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in r10 near (571, -16) and travelled 36 mu into undefined space."
   }
  ],
  "coverage_gaps": [
@@ -71,6 +71,6 @@
  ],
  "map_lump": "MAP05",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 7,
+ "raw_findings": 146,
  "temperature": 1.0
 }

@@ -4,44 +4,45 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.4033333333333333,
+  "cell": 0.39666666666666667,
   "entity": 0.625,
   "connection": 0.4,
-  "abstract_states": 214
+  "abstract_states": 205
  },
  "findings": [
   {
    "id": "GEN1000022-soft-01",
    "oracle": "softlock",
    "kind": "confined",
-   "severity": 0.7,
+   "severity": 0.74,
    "confidence_raw": 0.8,
    "confidence_calibrated": 0.8,
    "position": [
-    1494.393687204949,
-    1241.696371403845,
-    -63.347417840375584
+    1484.3387895269186,
+    1273.6812462732428,
+    -63.48598130841121
    ],
    "room": "r32",
-   "cluster_size": 8,
-   "first_seen_step": 521968,
+   "cluster_size": 25,
+   "first_seen_step": 178216,
    "repro": {
     "demo": "demos/GEN1000022-soft-01.lmp",
     "save": null,
-    "episode": 47,
+    "episode": 16,
     "env_seed": 1,
     "tic_range": [
-     294,
+     246,
      10514
     ],
-    "steps": 2628
+    "steps": 2628,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 47,
+    "episode": 16,
     "sector": 5,
     "rooms": [
      "r32"
@@ -70,6 +71,6 @@
  ],
  "map_lump": "MAP23",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 8,
+ "raw_findings": 25,
  "temperature": 1.0
 }

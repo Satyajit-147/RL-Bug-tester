@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.7420634920634921,
-  "entity": 0.5,
-  "connection": 0.8571428571428571,
-  "abstract_states": 267
+  "cell": 0.5476190476190477,
+  "entity": 0.3333333333333333,
+  "connection": 0.5714285714285714,
+  "abstract_states": 138
  },
  "findings": [
   {
@@ -28,20 +28,21 @@
    ],
    "room": "r12",
    "cluster_size": 8,
-   "first_seen_step": 468532,
+   "first_seen_step": 451892,
    "repro": {
     "demo": "demos/GEN1000008-soft-01.lmp",
     "save": null,
-    "episode": 338,
-    "env_seed": 0,
+    "episode": 200,
+    "env_seed": 3,
     "tic_range": [
-     2098,
-     2174
+     1262,
+     1334
     ],
-    "steps": 543
+    "steps": 333,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 338,
+    "episode": 200,
     "hops": 4,
     "sectors": [
      3,
@@ -54,7 +55,7 @@
    "id": "GEN1000008-soft-02",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.66,
+   "severity": 0.74,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
@@ -63,21 +64,22 @@
     0.0
    ],
    "room": "r13",
-   "cluster_size": 6,
-   "first_seen_step": 491788,
+   "cluster_size": 16,
+   "first_seen_step": 127604,
    "repro": {
     "demo": "demos/GEN1000008-soft-02.lmp",
     "save": null,
-    "episode": 127,
-    "env_seed": 0,
+    "episode": 45,
+    "env_seed": 3,
     "tic_range": [
-     678,
-     750
+     742,
+     814
     ],
-    "steps": 187
+    "steps": 203,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 127,
+    "episode": 45,
     "hops": 4,
     "sectors": [
      4,
@@ -90,30 +92,31 @@
    "id": "GEN1000008-stuck-01",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.5,
+   "severity": 0.54,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    688.00634765625,
-    681.9358825683594,
+    702.8482666015625,
+    678.8138275146484,
     0.0
    ],
    "room": "r11",
-   "cluster_size": 8,
-   "first_seen_step": 496416,
+   "cluster_size": 14,
+   "first_seen_step": 128588,
    "repro": {
     "demo": "demos/GEN1000008-stuck-01.lmp",
     "save": null,
-    "episode": 276,
+    "episode": 13,
     "env_seed": 3,
     "tic_range": [
-     3226,
-     3226
+     1806,
+     1806
     ],
-    "steps": 806
+    "steps": 451,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 276,
+    "episode": 13,
     "sector": 2,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -121,12 +124,23 @@
      "r11"
     ]
    },
-   "summary": "The player fell into a pit in r11 near (688, 682): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r11 near (703, 679): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
- "coverage_gaps": [],
+ "coverage_gaps": [
+  {
+   "room": "r02",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r03",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  }
+ ],
  "map_lump": "MAP09",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 22,
+ "raw_findings": 38,
  "temperature": 1.0
 }

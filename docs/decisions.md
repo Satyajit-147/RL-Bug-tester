@@ -1191,7 +1191,8 @@ docs/results/ABLATIONS.md, "Bug finding on puzzle levels"):
   switching maps inside one engine, which E6 did less often (measured: the same play
   fresh or after a switch). Not ruled out: ViZDoom is not pinned (`>=1.3.0`), and the
   scripted tester is the only one steering by the depth image, so a newer version on
-  Kaggle rendering depth differently would hit it alone. Not checked.
+  Kaggle rendering depth differently would hit it alone. Not checked. **Explained in
+  D62:** scripted played with a wrong depth image after every map switch; fixed.
 
 ### D61. More seeds: what holds up (2026-12-20)
 D53, D55 and D60 drew on 2-3 seeds per variant. The main comparisons were rerun with
@@ -1229,6 +1230,37 @@ stays off by default (+1.8 points, borderline); turn it on for switch-gated leve
 before. The headline for the puzzle levels is unchanged: Go-Explore explores 13 points
 more of each level than random play, finds about the same number of bugs, and does better
 only on bugs hidden in corners (bad pickups).
+
+### D62. A recorded episode after a map switch sees a wrong depth image (2026-12-20)
+D60's open question: scripted found 17 of 36 bugs on the puzzle maps, against 25 in E6.
+Pinning ViZDoom was the plan, but the version is not the cause.
+
+- **Measured.** Scripted alone on GEN1000002 explores 83% in 100k steps; with one other
+  map in the run, 33%. A step-by-step comparison shows the same positions on every step
+  but a different depth image from the first one. It happens only when demos are
+  recorded (`record_dir`, on for random, scripted and PPO runs) and the env switches maps
+  inside one WAD with `set_doom_map`; a plain `new_episode` after the switch does not
+  clear it, an engine restart does. Same on ViZDoom 1.3.0, 1.3.1, 1.3.2 and 1.3.3. The
+  old code run locally gives Kaggle's result exactly (17 / 36, 40.9% coverage).
+- **Fix.** `QADoomEnv.set_map` restarts the engine on every switch while recording (0.4 s,
+  about 3% of a 3,500-step episode). Test: `test_recorded_map_switch_sees_the_new_map`,
+  which fails without the fix.
+- **Who was hit.** Only agents that read the depth image while recording: scripted (T2)
+  and PPO. Random play ignores the observation; Go-Explore never records; MAP07-only runs
+  never switch. All 18 puzzle maps share one WAD, so D60's scripted runs were blind after
+  each worker's first episode. E6 mixed the corpus WAD with a generated one, and a switch
+  between WADs restarts the engine, so about one generated-map episode in five there saw
+  the right image: enough for most of the coverage.
+- **Reruns with the fix (local, same configs).** Puzzle bugs (D60): scripted 25 and 24 of
+  36 (17 before), coverage 59.7% and 62.7% (40.4%), no longer worse than random play
+  (p = 0.53, was 0.009). E6 (seed 0): the same 48 of 66 bugs, coverage 68.2% (59.9%), 0
+  false alarms (1). RESULTS.md and ABLATIONS.md are regenerated.
+- **Not rerun: the curriculum PPO agent (T3b, D59).** Its episode log puts 27% of its
+  training steps (33% after 1.2M) in blind episodes, mostly on hand-made maps, where
+  switches stay inside the corpus WAD. Its blind episodes did not reach goals less often
+  (5.2% vs 1.3% after 1.2M, but on easier maps), so the effect on the agent is unknown.
+  D59's negative result for it as Go-Explore's explorer stands for this agent, not for a
+  retrained one. Retraining is pending.
 
 ## Open issues found in PLAN.md
 

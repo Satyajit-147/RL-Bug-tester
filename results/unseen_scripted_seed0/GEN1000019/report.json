@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.6303030303030303,
-  "entity": 0.5454545454545454,
+  "cell": 0.6363636363636364,
+  "entity": 0.6363636363636364,
   "connection": 0.625,
-  "abstract_states": 636
+  "abstract_states": 865
  },
  "findings": [
   {
@@ -22,64 +22,66 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    168.0429229736328,
-    1889.3503875732422,
+    137.40159606933594,
+    1895.5716247558594,
     0.0
    ],
    "room": "r03",
-   "cluster_size": 369,
-   "first_seen_step": 752868,
+   "cluster_size": 163,
+   "first_seen_step": 509192,
    "repro": {
     "demo": "demos/GEN1000019-oob-01.lmp",
     "save": null,
-    "episode": 62,
-    "env_seed": 2,
+    "episode": 194,
+    "env_seed": 3,
     "tic_range": [
-     1086,
-     1154
+     946,
+     1006
     ],
-    "steps": 288
+    "steps": 251,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 62,
+    "episode": 194,
     "exit_point": [
-     168.0429229736328,
-     1889.3503875732422
+     137.40159606933594,
+     1895.5716247558594
     ],
-    "depth_beyond_mu": 111.9
+    "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in r03 near (168, 1889) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in r03 near (137, 1896) and travelled 112 mu into undefined space."
   },
   {
    "id": "GEN1000019-inv-01",
    "oracle": "invariant",
    "kind": "health_cap",
-   "severity": 0.5,
+   "severity": 0.64,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    253.531982421875,
-    155.766845703125,
+    182.55850219726562,
+    200.63140869140625,
     0.0
    ],
    "room": "r00",
-   "cluster_size": 3,
-   "first_seen_step": 1879536,
+   "cluster_size": 15,
+   "first_seen_step": 636824,
    "repro": {
     "demo": "demos/GEN1000019-inv-01.lmp",
     "save": null,
-    "episode": 169,
-    "env_seed": 0,
+    "episode": 55,
+    "env_seed": 2,
     "tic_range": [
-     13174,
-     13174
+     2366,
+     2366
     ],
-    "steps": 3293
+    "steps": 591,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 169,
+    "episode": 55,
     "health": 200.0,
-    "ammo": 51.0,
+    "ammo": 48.0,
     "keys": [
      "key_blue",
      "key_red"
@@ -88,14 +90,14 @@
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in r00 near (254, 156)."
+   "summary": "Invariant `health_cap` broke in r00 near (183, 201)."
   }
  ],
  "coverage_gaps": [
   {
    "room": "r12",
    "cells_unvisited": 40,
-   "portals_attempted": 0
+   "portals_attempted": 4
   },
   {
    "room": "r13",
@@ -110,6 +112,6 @@
  ],
  "map_lump": "MAP20",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 372,
+ "raw_findings": 178,
  "temperature": 1.0
 }

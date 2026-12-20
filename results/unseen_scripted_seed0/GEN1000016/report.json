@@ -4,9 +4,9 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
   "cell": 0.17117117117117117,
   "entity": 0.0,
@@ -18,35 +18,36 @@
    "id": "GEN1000016-soft-01",
    "oracle": "softlock",
    "kind": "confined",
-   "severity": 0.64,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
    "position": [
-    1296.1918527792886,
-    1168.8241142702352,
-    -63.67015706806283
+    1329.3314555203103,
+    1087.0918257199032,
+    -63.37041884816754
    ],
    "room": "r32",
-   "cluster_size": 5,
-   "first_seen_step": 221012,
+   "cluster_size": 32,
+   "first_seen_step": 211452,
    "repro": {
     "demo": "demos/GEN1000016-soft-01.lmp",
     "save": null,
-    "episode": 19,
+    "episode": 293,
     "env_seed": 0,
     "tic_range": [
      46,
      12264
     ],
-    "steps": 3066
+    "steps": 3066,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 19,
+    "episode": 293,
     "sector": 6,
     "rooms": [
      "r32"
     ],
-    "episodes_confined_here": 1
+    "episodes_confined_here": 2
    },
    "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
   }
@@ -80,6 +81,6 @@
  ],
  "map_lump": "MAP17",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 5,
+ "raw_findings": 32,
  "temperature": 1.0
 }

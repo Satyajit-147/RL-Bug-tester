@@ -31,7 +31,7 @@ The PPO tiers trained for 600k steps. The random, scripted and Go-Explore tester
 | Tester | Maps | Bug reports | False alarms | Precision | Planted bugs found | Recall | Cells explored, mean |
 |---|---|---|---|---|---|---|---|
 | Random (T1) | 39 | 65 | 1 | 98% | 51 / 66 | 77% | 69% |
-| Scripted (T2) | 39 | 59 | 1 | 98% | 48 / 66 | 73% | 60% |
+| Scripted (T2) | 39 | 62 | 0 | 100% | 48 / 66 | 73% | 68% |
 
 Planted bugs found, by type:
 
@@ -39,11 +39,11 @@ Planted bugs found, by type:
 |---|---|---|
 | leaky wall | 6 / 10 | 7 / 10 |
 | trap pit | 11 / 12 | 11 / 12 |
-| dead switch | 2 / 8 | 0 / 8 |
-| broken lock | 11 / 11 | 10 / 11 |
+| dead switch | 2 / 8 | 1 / 8 |
+| broken lock | 11 / 11 | 11 / 11 |
 | one-way lift | 6 / 7 | 5 / 7 |
-| teleport loop | 9 / 10 | 9 / 10 |
-| bad pickup | 6 / 8 | 6 / 8 |
+| teleport loop | 9 / 10 | 8 / 10 |
+| bad pickup | 6 / 8 | 5 / 8 |
 
 ![Bugs found by type](unseen_by_kind.png)
 

@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1109.4,
+ "wall_clock_s": 2385.5,
  "coverage": {
-  "cell": 0.6203208556149733,
-  "entity": 0.5714285714285714,
+  "cell": 0.8181818181818182,
+  "entity": 0.7142857142857143,
   "connection": 0.8,
-  "abstract_states": 146
+  "abstract_states": 249
  },
  "findings": [
   {
@@ -22,18 +22,18 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1142.2446899414062,
-    450.39349365234375,
+    1144.9395446777344,
+    457.88377380371094,
     0.0
    ],
    "room": "r21",
-   "cluster_size": 18,
-   "first_seen_step": 354060,
+   "cluster_size": 20,
+   "first_seen_step": 369780,
    "repro": {
     "demo": "demos/GEN1000030-inv-01.lmp",
     "save": null,
-    "episode": 35,
-    "env_seed": 1000,
+    "episode": 29,
+    "env_seed": 1001,
     "tic_range": [
      102,
      102
@@ -42,26 +42,65 @@
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 35,
+    "episode": 29,
     "health": 200.0,
-    "ammo": 49.0,
+    "ammo": 50.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in r21 near (1142, 450)."
+   "summary": "Invariant `health_cap` broke in r21 near (1145, 458)."
+  },
+  {
+   "id": "GEN1000030-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.62,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1280.0,
+    512.0,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 1,
+   "first_seen_step": 1167280,
+   "repro": {
+    "demo": "demos/GEN1000030-unreach-01.lmp",
+    "save": null,
+    "episode": 93,
+    "env_seed": 1002,
+    "tic_range": [
+     0,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 93,
+    "rooms": [
+     "r31"
+    ],
+    "cells_unvisited": 30,
+    "failed_attempts": {
+     "p_r21_r31": 12
+    }
+   },
+   "summary": "Repeated tries to open the way into r31 failed in r21 near (1280, 512)."
   }
  ],
  "coverage_gaps": [
   {
    "room": "r31",
    "cells_unvisited": 30,
-   "portals_attempted": 0
+   "portals_attempted": 16
   }
  ],
  "map_lump": "MAP31",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 18,
+ "raw_findings": 21,
  "temperature": 1.0
 }

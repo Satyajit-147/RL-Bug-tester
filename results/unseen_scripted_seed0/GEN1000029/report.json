@@ -4,46 +4,47 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.46366782006920415,
+  "cell": 0.4602076124567474,
   "entity": 0.25,
   "connection": 0.375,
-  "abstract_states": 348
+  "abstract_states": 407
  },
  "findings": [
   {
    "id": "GEN1000029-inv-01",
    "oracle": "invariant",
    "kind": "locked_needs_key",
-   "severity": 0.6,
+   "severity": 0.64,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1444.6349487304688,
-    1422.949234008789,
+    1437.8078308105469,
+    1424.2287139892578,
     0.0
    ],
    "room": "r33",
-   "cluster_size": 8,
-   "first_seen_step": 138168,
+   "cluster_size": 30,
+   "first_seen_step": 135848,
    "repro": {
     "demo": "demos/GEN1000029-inv-01.lmp",
     "save": null,
-    "episode": 13,
+    "episode": 237,
     "env_seed": 1,
     "tic_range": [
-     1642,
-     1642
+     846,
+     846
     ],
-    "steps": 410
+    "steps": 211,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 13,
+    "episode": 237,
     "health": 100.0,
-    "ammo": 50.0,
+    "ammo": 48.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [
@@ -51,7 +52,7 @@
     ],
     "previous_health": 100.0
    },
-   "summary": "Invariant `locked_needs_key` broke in r33 near (1445, 1423)."
+   "summary": "Invariant `locked_needs_key` broke in r33 near (1438, 1424)."
   }
  ],
  "coverage_gaps": [
@@ -73,6 +74,6 @@
  ],
  "map_lump": "MAP30",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 8,
+ "raw_findings": 30,
  "temperature": 1.0
 }

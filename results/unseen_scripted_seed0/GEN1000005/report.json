@@ -4,80 +4,45 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.26666666666666666,
+  "cell": 0.21481481481481482,
   "entity": 0.16666666666666666,
-  "connection": 0.3333333333333333,
-  "abstract_states": 123
+  "connection": 0.1111111111111111,
+  "abstract_states": 108
  },
  "findings": [
   {
    "id": "GEN1000005-soft-01",
    "oracle": "softlock",
-   "kind": "teleport_loop",
-   "severity": 0.77,
-   "confidence_raw": 0.9,
-   "confidence_calibrated": 0.9,
-   "position": [
-    1264.0,
-    496.0,
-    0.0
-   ],
-   "room": "r31",
-   "cluster_size": 1,
-   "first_seen_step": 904692,
-   "repro": {
-    "demo": "demos/GEN1000005-soft-01.lmp",
-    "save": null,
-    "episode": 80,
-    "env_seed": 1,
-    "tic_range": [
-     12818,
-     12894
-    ],
-    "steps": 3223
-   },
-   "evidence": {
-    "episode": 80,
-    "hops": 4,
-    "sectors": [
-     6,
-     2
-    ]
-   },
-   "summary": "The player bounced between teleports 4 times in r31 near (1264, 496)."
-  },
-  {
-   "id": "GEN1000005-soft-02",
-   "oracle": "softlock",
    "kind": "confined",
-   "severity": 0.56,
+   "severity": 0.74,
    "confidence_raw": 0.8,
    "confidence_calibrated": 0.8,
    "position": [
-    1009.723985820991,
-    577.3438071135474,
-    -95.44573643410853
+    999.3759493558347,
+    573.3192613681806,
+    -95.39317014203687
    ],
    "room": "r21",
-   "cluster_size": 1,
-   "first_seen_step": 1310940,
+   "cluster_size": 10,
+   "first_seen_step": 321448,
    "repro": {
-    "demo": "demos/GEN1000005-soft-02.lmp",
+    "demo": "demos/GEN1000005-soft-01.lmp",
     "save": null,
-    "episode": 116,
-    "env_seed": 1,
+    "episode": 32,
+    "env_seed": 0,
     "tic_range": [
-     602,
+     782,
      14014
     ],
-    "steps": 3503
+    "steps": 3503,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 116,
+    "episode": 32,
     "sector": 4,
     "rooms": [
      "r21"
@@ -94,26 +59,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1130.4509582519531,
-    608.8360595703125,
+    1132.1436767578125,
+    601.9097442626953,
     0.0
    ],
    "room": "r21",
-   "cluster_size": 14,
-   "first_seen_step": 134896,
+   "cluster_size": 23,
+   "first_seen_step": 45324,
    "repro": {
     "demo": "demos/GEN1000005-stuck-01.lmp",
     "save": null,
-    "episode": 116,
+    "episode": 333,
     "env_seed": 1,
     "tic_range": [
-     606,
-     606
+     378,
+     378
     ],
-    "steps": 151
+    "steps": 94,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 116,
+    "episode": 333,
     "sector": 4,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -121,7 +87,45 @@
      "r21"
     ]
    },
-   "summary": "The player fell into a pit in r21 near (1130, 609): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r21 near (1132, 602): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000005-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.44,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    987.0211486816406,
+    617.9914703369141,
+    -96.0
+   ],
+   "room": "r21",
+   "cluster_size": 5,
+   "first_seen_step": 308232,
+   "repro": {
+    "demo": "demos/GEN1000005-stuck-02.lmp",
+    "save": null,
+    "episode": 154,
+    "env_seed": 2,
+    "tic_range": [
+     510,
+     510
+    ],
+    "steps": 127,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 154,
+    "sector": 4,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r21"
+    ]
+   },
+   "summary": "The player fell into a pit in r21 near (987, 618): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -133,6 +137,11 @@
   {
    "room": "r01",
    "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r10",
+   "cells_unvisited": 48,
    "portals_attempted": 0
   },
   {
@@ -153,6 +162,6 @@
  ],
  "map_lump": "MAP06",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 16,
+ "raw_findings": 38,
  "temperature": 1.0
 }
