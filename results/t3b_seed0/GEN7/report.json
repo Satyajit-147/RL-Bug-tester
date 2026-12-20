@@ -6,39 +6,40 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.4094488188976378,
+  "cell": 0.3674540682414698,
   "entity": 0.0,
   "connection": 0.375,
-  "abstract_states": 156
+  "abstract_states": 140
  },
  "findings": [
   {
    "id": "GEN7-stuck-01",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.36,
+   "severity": 0.4,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    730.8795318603516,
-    817.9732360839844,
+    774.8405456542969,
+    816.1805572509766,
     0.0
    ],
    "room": "r11",
-   "cluster_size": 1,
-   "first_seen_step": 554186,
+   "cluster_size": 3,
+   "first_seen_step": 551622,
    "repro": {
     "demo": "demos/GEN7-stuck-01.lmp",
     "save": null,
     "episode": 100,
     "env_seed": 0,
     "tic_range": [
-     614,
-     614
+     3730,
+     3730
     ],
-    "steps": 153
+    "steps": 932,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 100,
@@ -49,7 +50,7 @@
      "r11"
     ]
    },
-   "summary": "The player fell into a pit in r11 near (731, 818): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r11 near (775, 816): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -81,6 +82,6 @@
  ],
  "map_lump": "MAP08",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 3,
  "temperature": 1.0
 }

@@ -6,47 +6,85 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.9772727272727273,
+  "cell": 0.8863636363636364,
   "entity": 0.3333333333333333,
   "connection": 1.0,
-  "abstract_states": 375
+  "abstract_states": 323
  },
  "findings": [
   {
    "id": "MAP06-soft-01",
    "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.62,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
+   "kind": "teleport_loop",
+   "severity": 0.77,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
    "position": [
-    231.71756901120366,
-    704.7078790659688,
-    -62.992158912702564
+    1120.0,
+    256.0,
+    0.0
    ],
-   "room": "pit",
-   "cluster_size": 4,
-   "first_seen_step": 964950,
+   "room": "tele_a",
+   "cluster_size": 1,
+   "first_seen_step": 1864122,
    "repro": {
     "demo": "demos/MAP06-soft-01.lmp",
     "save": null,
-    "episode": 171,
-    "env_seed": 0,
+    "episode": 314,
+    "env_seed": 1,
     "tic_range": [
-     2866,
-     10514
+     6942,
+     7094
     ],
-    "steps": 2628
+    "steps": 1773,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 171,
+    "episode": 314,
+    "hops": 4,
+    "sectors": [
+     3,
+     4
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in tele_a near (1120, 256)."
+  },
+  {
+   "id": "MAP06-soft-02",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
+   "position": [
+    270.920158128395,
+    693.7072588553389,
+    -62.89639889196676
+   ],
+   "room": "pit",
+   "cluster_size": 24,
+   "first_seen_step": 210000,
+   "repro": {
+    "demo": "demos/MAP06-soft-02.lmp",
+    "save": null,
+    "episode": 177,
+    "env_seed": 0,
+    "tic_range": [
+     3298,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 177,
     "sector": 1,
     "rooms": [
      "pit"
     ],
-    "episodes_confined_here": 1
+    "episodes_confined_here": 2
    },
    "summary": "The player ended episodes stranded in pit: every way out was tried and failed."
   }
@@ -54,6 +92,6 @@
  "coverage_gaps": [],
  "map_lump": "MAP06",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 4,
+ "raw_findings": 25,
  "temperature": 1.0
 }

@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.6986754966887417,
+  "cell": 0.6854304635761589,
   "entity": 0.5714285714285714,
   "connection": 0.6666666666666666,
-  "abstract_states": 211
+  "abstract_states": 210
  },
  "findings": [
   {
@@ -22,23 +22,24 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    370.02565002441406,
-    1495.9122924804688,
+    375.85108947753906,
+    1545.209716796875,
     0.0
    ],
    "room": "r03",
    "cluster_size": 3,
-   "first_seen_step": 222248,
+   "first_seen_step": 508340,
    "repro": {
     "demo": "demos/GEN1-stuck-01.lmp",
     "save": null,
     "episode": 150,
     "env_seed": 0,
     "tic_range": [
-     466,
-     466
+     494,
+     494
     ],
-    "steps": 116
+    "steps": 123,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 150,
@@ -49,7 +50,7 @@
      "r03"
     ]
    },
-   "summary": "The player fell into a pit in r03 near (370, 1496): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r03 near (376, 1545): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [

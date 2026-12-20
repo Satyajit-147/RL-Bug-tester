@@ -6,14 +6,53 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.4729241877256318,
-  "entity": 0.6,
-  "connection": 0.5,
-  "abstract_states": 559
+  "cell": 0.5848375451263538,
+  "entity": 0.8,
+  "connection": 0.6,
+  "abstract_states": 683
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN39-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1248.0288848876953,
+    684.4390716552734,
+    0.0
+   ],
+   "room": "r31",
+   "cluster_size": 2,
+   "first_seen_step": 506820,
+   "repro": {
+    "demo": "demos/GEN39-stuck-01.lmp",
+    "save": null,
+    "episode": 94,
+    "env_seed": 1000,
+    "tic_range": [
+     7838,
+     7838
+    ],
+    "steps": 1959,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 94,
+    "sector": 6,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r31"
+    ]
+   },
+   "summary": "The player fell into a pit in r31 near (1248, 684): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
  "coverage_gaps": [
   {
    "room": "r02",
@@ -34,15 +73,10 @@
    "room": "r21",
    "cells_unvisited": 25,
    "portals_attempted": 0
-  },
-  {
-   "room": "r31",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
   }
  ],
  "map_lump": "MAP08",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 2,
  "temperature": 1.0
 }

@@ -6,44 +6,60 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.08645533141210375,
-  "entity": 0.1111111111111111,
-  "connection": 0.0,
-  "abstract_states": 30
+  "cell": 0.5273775216138329,
+  "entity": 0.5555555555555556,
+  "connection": 0.5555555555555556,
+  "abstract_states": 254
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN3-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.69,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    572.0948944091797,
+    953.1073455810547,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 2,
+   "first_seen_step": 247838,
+   "repro": {
+    "demo": "demos/GEN3-inv-01.lmp",
+    "save": null,
+    "episode": 173,
+    "env_seed": 0,
+    "tic_range": [
+     4950,
+     4950
+    ],
+    "steps": 1237,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 173,
+    "health": 200.0,
+    "ammo": 44.0,
+    "keys": [
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r12 near (572, 953)."
+  }
+ ],
  "coverage_gaps": [
-  {
-   "room": "r01",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r02",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r03",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
-  },
   {
    "room": "r10",
    "cells_unvisited": 35,
-   "portals_attempted": 2
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 49,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r13",
-   "cells_unvisited": 35,
-   "portals_attempted": 0
+   "portals_attempted": 1
   },
   {
    "room": "r21",
@@ -58,6 +74,6 @@
  ],
  "map_lump": "MAP04",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 2,
  "temperature": 1.0
 }

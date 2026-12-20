@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.5444444444444444,
+  "cell": 0.5,
   "entity": 0.0,
-  "connection": 0.6666666666666666,
-  "abstract_states": 63
+  "connection": 0.3333333333333333,
+  "abstract_states": 59
  },
  "findings": [
   {
@@ -22,36 +22,42 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    255.1632537841797,
-    -76.18135070800781,
+    256.8647766113281,
+    -78.50657653808594,
     0.0
    ],
    "room": "hall",
-   "cluster_size": 199,
-   "first_seen_step": 362032,
+   "cluster_size": 189,
+   "first_seen_step": 358310,
    "repro": {
     "demo": "demos/MAP03-oob-01.lmp",
     "save": null,
-    "episode": 245,
+    "episode": 184,
     "env_seed": 0,
     "tic_range": [
-     190,
-     294
+     226,
+     258
     ],
-    "steps": 73
+    "steps": 64,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 245,
+    "episode": 184,
     "exit_point": [
-     255.1632537841797,
-     -76.18135070800781
+     256.8647766113281,
+     -78.50657653808594
     ],
-    "depth_beyond_mu": 97.5
+    "depth_beyond_mu": 35.0
    },
-   "summary": "The player left the level in hall near (255, -76) and travelled 98 mu into undefined space."
+   "summary": "The player left the level in hall near (257, -79) and travelled 35 mu into undefined space."
   }
  ],
  "coverage_gaps": [
+  {
+   "room": "balcony",
+   "cells_unvisited": 20,
+   "portals_attempted": 0
+  },
   {
    "room": "vault",
    "cells_unvisited": 25,
@@ -60,6 +66,6 @@
  ],
  "map_lump": "MAP03",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 199,
+ "raw_findings": 189,
  "temperature": 1.0
 }

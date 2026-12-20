@@ -6,50 +6,14 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.922509225092251,
-  "entity": 0.75,
+  "cell": 0.915129151291513,
+  "entity": 0.5,
   "connection": 1.0,
-  "abstract_states": 322
+  "abstract_states": 330
  },
  "findings": [
-  {
-   "id": "MAP02-soft-01",
-   "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.58,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
-   "position": [
-    724.8233729107509,
-    -110.75996811247008,
-    -60.32159847764034
-   ],
-   "room": "alcove",
-   "cluster_size": 2,
-   "first_seen_step": 606356,
-   "repro": {
-    "demo": "demos/MAP02-soft-01.lmp",
-    "save": null,
-    "episode": 107,
-    "env_seed": 1,
-    "tic_range": [
-     6314,
-     10514
-    ],
-    "steps": 2628
-   },
-   "evidence": {
-    "episode": 107,
-    "sector": 2,
-    "rooms": [
-     "alcove"
-    ],
-    "episodes_confined_here": 1
-   },
-   "summary": "The player ended episodes stranded in alcove: every way out was tried and failed."
-  },
   {
    "id": "MAP02-stuck-01",
    "oracle": "stuck",
@@ -58,26 +22,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1327.4241790771484,
-    471.9814453125,
+    1340.4622344970703,
+    456.59405517578125,
     0.0
    ],
    "room": "pit",
-   "cluster_size": 31,
-   "first_seen_step": 252800,
+   "cluster_size": 15,
+   "first_seen_step": 258710,
    "repro": {
     "demo": "demos/MAP02-stuck-01.lmp",
     "save": null,
-    "episode": 131,
-    "env_seed": 0,
+    "episode": 143,
+    "env_seed": 1,
     "tic_range": [
-     258,
-     258
+     382,
+     382
     ],
-    "steps": 64
+    "steps": 95,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 131,
+    "episode": 143,
     "sector": 4,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -85,36 +50,37 @@
      "pit"
     ]
    },
-   "summary": "The player fell into a pit in pit near (1327, 472): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in pit near (1340, 457): its floor is 96 mu below every way out and nothing lifts them back."
   },
   {
    "id": "MAP02-stuck-02",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.5,
+   "severity": 0.44,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    724.1211395263672,
-    -10.57073974609375,
+    721.6467132568359,
+    -8.441696166992188,
     0.0
    ],
    "room": "alcove",
-   "cluster_size": 8,
-   "first_seen_step": 349210,
+   "cluster_size": 5,
+   "first_seen_step": 389444,
    "repro": {
     "demo": "demos/MAP02-stuck-02.lmp",
     "save": null,
-    "episode": 315,
+    "episode": 74,
     "env_seed": 1,
     "tic_range": [
-     1462,
-     1462
+     2478,
+     2478
     ],
-    "steps": 365
+    "steps": 619,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 315,
+    "episode": 74,
     "sector": 2,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -122,12 +88,12 @@
      "alcove"
     ]
    },
-   "summary": "The player fell into a pit in alcove near (724, -11): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in alcove near (722, -8): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP02",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 41,
+ "raw_findings": 20,
  "temperature": 1.0
 }

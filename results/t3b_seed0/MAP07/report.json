@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.33163265306122447,
+  "cell": 0.31462585034013607,
   "entity": 0.14285714285714285,
   "connection": 0.2727272727272727,
-  "abstract_states": 370
+  "abstract_states": 323
  },
  "findings": [],
  "coverage_gaps": [

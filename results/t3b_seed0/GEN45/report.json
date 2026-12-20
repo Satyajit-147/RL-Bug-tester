@@ -6,57 +6,54 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.6887871853546911,
+  "cell": 0.7116704805491991,
   "entity": 0.4,
-  "connection": 0.7,
-  "abstract_states": 382
+  "connection": 0.8,
+  "abstract_states": 453
  },
  "findings": [
   {
-   "id": "GEN45-soft-01",
-   "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.56,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
+   "id": "GEN45-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
    "position": [
-    719.2142380764452,
-    1445.7646920929315,
-    -63.36844166014095
+    947.5711669921875,
+    620.2535095214844,
+    0.0
    ],
-   "room": "r13",
-   "cluster_size": 1,
-   "first_seen_step": 972826,
+   "room": "r11",
+   "cluster_size": 2,
+   "first_seen_step": 1112840,
    "repro": {
-    "demo": "demos/GEN45-soft-01.lmp",
+    "demo": "demos/GEN45-stuck-01.lmp",
     "save": null,
-    "episode": 172,
+    "episode": 200,
     "env_seed": 0,
     "tic_range": [
-     5554,
-     15764
+     2238,
+     2238
     ],
-    "steps": 3941
+    "steps": 559,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 172,
-    "sector": 2,
+    "episode": 200,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
     "rooms": [
-     "r13"
-    ],
-    "episodes_confined_here": 1
+     "r11"
+    ]
    },
-   "summary": "The player ended episodes stranded in r13: every way out was tried and failed."
+   "summary": "The player fell into a pit in r11 near (948, 620): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
-  {
-   "room": "r11",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
   {
    "room": "r12",
    "cells_unvisited": 42,
@@ -65,6 +62,6 @@
  ],
  "map_lump": "MAP14",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 2,
  "temperature": 1.0
 }
