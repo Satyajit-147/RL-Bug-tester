@@ -1,0 +1,181 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed9",
+ "map": "GEN1000014",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1063.9,
+ "coverage": {
+  "cell": 0.8231292517006803,
+  "entity": 0.75,
+  "connection": 0.8333333333333334,
+  "abstract_states": 442
+ },
+ "findings": [
+  {
+   "id": "GEN1000014-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1041.8426666259766,
+    1422.2874450683594,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 32,
+   "first_seen_step": 102800,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-01.lmp",
+    "save": null,
+    "episode": 285,
+    "env_seed": 9003,
+    "tic_range": [
+     198,
+     198
+    ],
+    "steps": 49,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 285,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1042, 1422): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000014-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.44,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1263.94482421875,
+    1590.9447174072266,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 5,
+   "first_seen_step": 476832,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-02.lmp",
+    "save": null,
+    "episode": 377,
+    "env_seed": 9003,
+    "tic_range": [
+     712,
+     712
+    ],
+    "steps": 178,
+    "replayed_from_tic": 700
+   },
+   "evidence": {
+    "episode": 377,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1264, 1591): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000014-stuck-03",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.38,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1233.6808319091797,
+    1471.4932098388672,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 2,
+   "first_seen_step": 609964,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-03.lmp",
+    "save": null,
+    "episode": 287,
+    "env_seed": 9003,
+    "tic_range": [
+     688,
+     688
+    ],
+    "steps": 172,
+    "replayed_from_tic": 680
+   },
+   "evidence": {
+    "episode": 287,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1234, 1471): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000014-stuck-04",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1263.9998931884766,
+    1336.5173797607422,
+    -64.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 1256352,
+   "repro": {
+    "demo": "demos/GEN1000014-stuck-04.lmp",
+    "save": null,
+    "episode": 596,
+    "env_seed": 9000,
+    "tic_range": [
+     784,
+     784
+    ],
+    "steps": 196,
+    "replayed_from_tic": 780
+   },
+   "evidence": {
+    "episode": 596,
+    "sector": 5,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r23"
+    ]
+   },
+   "summary": "The player fell into a pit in r23 near (1264, 1337): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r03",
+   "cells_unvisited": 48,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP15",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 40,
+ "temperature": 1.0
+}

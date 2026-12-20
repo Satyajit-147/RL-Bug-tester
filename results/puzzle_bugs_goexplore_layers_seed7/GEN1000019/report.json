@@ -1,0 +1,81 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed7",
+ "map": "GEN1000019",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1066.8,
+ "coverage": {
+  "cell": 0.4575757575757576,
+  "entity": 0.45454545454545453,
+  "connection": 0.5,
+  "abstract_states": 811
+ },
+ "findings": [
+  {
+   "id": "GEN1000019-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.78,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    146.5768585205078,
+    1891.6900787353516,
+    0.0
+   ],
+   "room": "r03",
+   "cluster_size": 4,
+   "first_seen_step": 615648,
+   "repro": {
+    "demo": "demos/GEN1000019-oob-01.lmp",
+    "save": null,
+    "episode": 288,
+    "env_seed": 7002,
+    "tic_range": [
+     2082,
+     3020
+    ],
+    "steps": 755,
+    "replayed_from_tic": 1746
+   },
+   "evidence": {
+    "episode": 288,
+    "exit_point": [
+     146.5768585205078,
+     1891.6900787353516
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in r03 near (147, 1892) and travelled 112 mu into undefined space."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r10",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r23",
+   "cells_unvisited": 40,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP20",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 4,
+ "temperature": 1.0
+}

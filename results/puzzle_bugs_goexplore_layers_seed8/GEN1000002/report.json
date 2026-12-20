@@ -1,0 +1,100 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed8",
+ "map": "GEN1000002",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1079.0,
+ "coverage": {
+  "cell": 0.9953917050691244,
+  "entity": 0.8,
+  "connection": 1.0,
+  "abstract_states": 1175
+ },
+ "findings": [
+  {
+   "id": "GEN1000002-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.85,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1035.2591857910156,
+    223.8291778564453,
+    0.0
+   ],
+   "room": "r20",
+   "cluster_size": 18,
+   "first_seen_step": 41012,
+   "repro": {
+    "demo": "demos/GEN1000002-inv-01.lmp",
+    "save": null,
+    "episode": 476,
+    "env_seed": 8001,
+    "tic_range": [
+     116,
+     116
+    ],
+    "steps": 29,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 476,
+    "health": 100.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r10_r20"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r20 near (1035, 224)."
+  },
+  {
+   "id": "GEN1000002-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.59,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    561.4407653808594,
+    709.6874847412109,
+    0.0
+   ],
+   "room": "r01",
+   "cluster_size": 5,
+   "first_seen_step": 606860,
+   "repro": {
+    "demo": "demos/GEN1000002-oob-01.lmp",
+    "save": null,
+    "episode": 733,
+    "env_seed": 8001,
+    "tic_range": [
+     5280,
+     5354
+    ],
+    "steps": 1338,
+    "replayed_from_tic": 38
+   },
+   "evidence": {
+    "episode": 733,
+    "exit_point": [
+     561.4407653808594,
+     709.6874847412109
+    ],
+    "depth_beyond_mu": 111.9
+   },
+   "summary": "The player left the level in r01 near (561, 710) and travelled 112 mu into undefined space."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP03",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 23,
+ "temperature": 1.0
+}

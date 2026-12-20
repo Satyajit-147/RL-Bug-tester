@@ -1,0 +1,77 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed4",
+ "map": "GEN1000022",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1064.4,
+ "coverage": {
+  "cell": 0.5866666666666667,
+  "entity": 0.875,
+  "connection": 0.6,
+  "abstract_states": 429
+ },
+ "findings": [
+  {
+   "id": "GEN1000022-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.47,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1312.0,
+    1248.0,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 4,
+   "first_seen_step": 185532,
+   "repro": {
+    "demo": "demos/GEN1000022-unreach-01.lmp",
+    "save": null,
+    "episode": 82,
+    "env_seed": 4001,
+    "tic_range": [
+     0,
+     2410
+    ],
+    "steps": 602,
+    "replayed_from_tic": 410
+   },
+   "evidence": {
+    "episode": 82,
+    "rooms": [
+     "r01",
+     "r11",
+     "r12",
+     "r21",
+     "r22"
+    ],
+    "cells_unvisited": 258,
+    "failed_attempts": {
+     "p_r22_r32": 6
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r11, r12, r21, r22 failed in r32 near (1312, 1248)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 48,
+   "portals_attempted": 8
+  },
+  {
+   "room": "r21",
+   "cells_unvisited": 56,
+   "portals_attempted": 61
+  }
+ ],
+ "map_lump": "MAP23",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 4,
+ "temperature": 1.0
+}
