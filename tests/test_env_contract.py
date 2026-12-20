@@ -185,6 +185,31 @@ def test_demo_replays_the_episode(built: dict[str, BuildResult],
     assert pos == pytest.approx(end[:2], abs=1.0), "the demo does not reproduce the run"
 
 
+def test_recorded_map_switch_sees_the_new_map(built: dict[str, BuildResult],
+                                              truth: dict[tuple[str, str], GroundTruth],
+                                              tmp_path: Path) -> None:  # fmt: skip
+    # D62: after set_doom_map, a recorded episode's depth buffer is wrong on every step.
+    actions = np.random.default_rng(3).choice([1, 1, 1, 5, 6], 40)
+
+    def depths(env: QADoomEnv) -> list[np.ndarray]:
+        env.reset(seed=11)
+        return [env.step(int(a))[0]["depth"][-1].copy() for a in actions]
+
+    fresh = make_env(built, truth, "MAP01", seed=11)
+    try:
+        want = depths(fresh)
+    finally:
+        fresh.close()
+    env = make_env(built, truth, "MAP02", record_dir=tmp_path, seed=11)
+    try:
+        depths(env)
+        env.set_map(built["fixed"].cfg_paths["MAP01"], truth["MAP01", "fixed"])
+        got = depths(env)
+    finally:
+        env.close()
+    assert all(np.array_equal(w, g) for w, g in zip(want, got))
+
+
 def test_same_seed_same_trajectory(built: dict[str, BuildResult],
                                    truth: dict[tuple[str, str], GroundTruth]) -> None:  # fmt: skip
     actions = np.random.default_rng(2).integers(0, N_ACTIONS, 120)
