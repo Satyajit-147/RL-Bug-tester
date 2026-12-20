@@ -1,0 +1,28 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "MAP01",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 700000,
+ "wall_clock_s": 379.2,
+ "coverage": {
+  "cell": 0.7105263157894737,
+  "entity": 0.3333333333333333,
+  "connection": 0.6666666666666666,
+  "abstract_states": 347
+ },
+ "findings": [],
+ "coverage_gaps": [
+  {
+   "room": "vault",
+   "cells_unvisited": 77,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP01",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 0,
+ "temperature": 1.0
+}

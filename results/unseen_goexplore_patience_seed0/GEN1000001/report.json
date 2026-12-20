@@ -1,0 +1,63 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000001",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 1.0,
+  "entity": 1.0,
+  "connection": 1.0,
+  "abstract_states": 1181
+ },
+ "findings": [
+  {
+   "id": "GEN1000001-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.64,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    437.2988739013672,
+    960.0186767578125,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 11,
+   "first_seen_step": 187592,
+   "repro": {
+    "demo": "demos/GEN1000001-inv-01.lmp",
+    "save": null,
+    "episode": 801,
+    "env_seed": 3,
+    "tic_range": [
+     410,
+     410
+    ],
+    "steps": 102,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 801,
+    "health": 100.0,
+    "ammo": 49.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r12_r02"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r02 near (437, 960)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP02",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 11,
+ "temperature": 1.0
+}

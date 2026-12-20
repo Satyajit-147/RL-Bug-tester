@@ -1,0 +1,66 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000018",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 1.0,
+  "entity": 0.75,
+  "connection": 1.0,
+  "abstract_states": 442
+ },
+ "findings": [
+  {
+   "id": "GEN1000018-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.45,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1504.0,
+    1440.0,
+    0.0
+   ],
+   "room": "r33",
+   "cluster_size": 3,
+   "first_seen_step": 93120,
+   "repro": {
+    "demo": "demos/GEN1000018-unreach-01.lmp",
+    "save": null,
+    "episode": 1090,
+    "env_seed": 2,
+    "tic_range": [
+     0,
+     2226
+    ],
+    "steps": 556,
+    "replayed_from_tic": 208
+   },
+   "evidence": {
+    "episode": 1090,
+    "rooms": [
+     "r02",
+     "r03",
+     "r12",
+     "r13",
+     "r23"
+    ],
+    "cells_unvisited": 273,
+    "failed_attempts": {
+     "p_r23_r33": 11
+    }
+   },
+   "summary": "Repeated tries to open the way into r02, r03, r12, r13, r23 failed in r33 near (1504, 1440)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP19",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 3,
+ "temperature": 1.0
+}

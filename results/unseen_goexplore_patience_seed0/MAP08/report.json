@@ -1,0 +1,138 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "MAP08",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 700000,
+ "wall_clock_s": 379.2,
+ "coverage": {
+  "cell": 0.9926739926739927,
+  "entity": 1.0,
+  "connection": 1.0,
+  "abstract_states": 490
+ },
+ "findings": [
+  {
+   "id": "MAP08-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.73,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1162.3706970214844,
+    607.9974060058594,
+    0.0
+   ],
+   "room": "end",
+   "cluster_size": 4,
+   "first_seen_step": 206016,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 171,
+    "env_seed": 0,
+    "tic_range": [
+     2466,
+     2466
+    ],
+    "steps": 616,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 171,
+    "health": 100.0,
+    "ammo": 36.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_corr_end"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in end near (1162, 608)."
+  },
+  {
+   "id": "MAP08-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.69,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1663.1679382324219,
+    1216.0,
+    0.0
+   ],
+   "room": "annex",
+   "cluster_size": 12,
+   "first_seen_step": 135332,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 61,
+    "env_seed": 1,
+    "tic_range": [
+     2446,
+     2546
+    ],
+    "steps": 636,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 61,
+    "exit_point": [
+     1663.1679382324219,
+     1216.0
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in annex near (1663, 1216) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "MAP08-inv-02",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.64,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    199.02203369140625,
+    586.9507598876953,
+    48.0
+   ],
+   "room": "upper",
+   "cluster_size": 46,
+   "first_seen_step": 18156,
+   "repro": {
+    "demo": "demos/MAP08-inv-02.lmp",
+    "save": null,
+    "episode": 255,
+    "env_seed": 1,
+    "tic_range": [
+     236,
+     236
+    ],
+    "steps": 59,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 255,
+    "health": 200.0,
+    "ammo": 49.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in upper near (199, 587)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP08",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 62,
+ "temperature": 1.0
+}

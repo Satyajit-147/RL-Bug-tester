@@ -1,0 +1,104 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000016",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 0.9954954954954955,
+  "entity": 0.8333333333333334,
+  "connection": 1.0,
+  "abstract_states": 492
+ },
+ "findings": [
+  {
+   "id": "GEN1000016-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.6,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    1304.629230741642,
+    1009.7843508070077,
+    -60.76568191015783
+   ],
+   "room": "r32",
+   "cluster_size": 3,
+   "first_seen_step": 346136,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 169,
+    "env_seed": 0,
+    "tic_range": [
+     2350,
+     12264
+    ],
+    "steps": 3066,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 169,
+    "sector": 6,
+    "rooms": [
+     "r32"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000016-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.53,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1184.0,
+    1056.0,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 7,
+   "first_seen_step": 133384,
+   "repro": {
+    "demo": "demos/GEN1000016-unreach-01.lmp",
+    "save": null,
+    "episode": 1475,
+    "env_seed": 1,
+    "tic_range": [
+     0,
+     2466
+    ],
+    "steps": 616,
+    "replayed_from_tic": 464
+   },
+   "evidence": {
+    "episode": 1475,
+    "rooms": [
+     "r01",
+     "r11",
+     "r21",
+     "r22",
+     "r23",
+     "r31"
+    ],
+    "cells_unvisited": 186,
+    "failed_attempts": {
+     "p_r22_r32": 14
+    }
+   },
+   "summary": "Repeated tries to open the way into r01, r11, r21, r22, r23, r31 failed in r32 near (1184, 1056)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP17",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 10,
+ "temperature": 1.0
+}

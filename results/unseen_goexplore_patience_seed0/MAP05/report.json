@@ -1,0 +1,101 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "MAP05",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "e64595940686746df50797df0b5266e8f366eb8077ccc9dc27040a329a22f681"
+ },
+ "git_sha": "unknown",
+ "env_steps": 700000,
+ "wall_clock_s": 379.2,
+ "coverage": {
+  "cell": 1.0,
+  "entity": 1.0,
+  "connection": 1.0,
+  "abstract_states": 707
+ },
+ "findings": [
+  {
+   "id": "MAP05-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.85,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    708.9218597412109,
+    256.0,
+    0.0
+   ],
+   "room": "armory",
+   "cluster_size": 107,
+   "first_seen_step": 18148,
+   "repro": {
+    "demo": "demos/MAP05-inv-01.lmp",
+    "save": null,
+    "episode": 134,
+    "env_seed": 3,
+    "tic_range": [
+     78,
+     78
+    ],
+    "steps": 19,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 134,
+    "health": 200.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in armory near (709, 256)."
+  },
+  {
+   "id": "MAP05-inv-02",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.81,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    753.2991027832031,
+    549.1098175048828,
+    0.0
+   ],
+   "room": "vault",
+   "cluster_size": 8,
+   "first_seen_step": 59220,
+   "repro": {
+    "demo": "demos/MAP05-inv-02.lmp",
+    "save": null,
+    "episode": 34,
+    "env_seed": 2,
+    "tic_range": [
+     538,
+     538
+    ],
+    "steps": 134,
+    "replayed_from_tic": 440
+   },
+   "evidence": {
+    "episode": 34,
+    "health": 200.0,
+    "ammo": 46.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_armory_vault"
+    ],
+    "previous_health": 200.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in vault near (753, 549)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP05",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 115,
+ "temperature": 1.0
+}

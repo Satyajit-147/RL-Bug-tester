@@ -1,0 +1,174 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000027",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 0.9257142857142857,
+  "entity": 0.8,
+  "connection": 1.0,
+  "abstract_states": 660
+ },
+ "findings": [
+  {
+   "id": "GEN1000027-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.95,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    784.0,
+    976.0,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 23,
+   "first_seen_step": 264304,
+   "repro": {
+    "demo": "demos/GEN1000027-soft-01.lmp",
+    "save": null,
+    "episode": 753,
+    "env_seed": 0,
+    "tic_range": [
+     878,
+     938
+    ],
+    "steps": 234,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 753,
+    "hops": 4,
+    "sectors": [
+     4,
+     2
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r12 near (784, 976)."
+  },
+  {
+   "id": "GEN1000027-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.74,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    112.0,
+    976.0,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 31,
+   "first_seen_step": 3352,
+   "repro": {
+    "demo": "demos/GEN1000027-soft-02.lmp",
+    "save": null,
+    "episode": 117,
+    "env_seed": 1,
+    "tic_range": [
+     158,
+     222
+    ],
+    "steps": 55,
+    "replayed_from_tic": 36
+   },
+   "evidence": {
+    "episode": 117,
+    "hops": 4,
+    "sectors": [
+     2,
+     4
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r02 near (112, 976)."
+  },
+  {
+   "id": "GEN1000027-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.69,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1321.7596740722656,
+    865.3753356933594,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 20,
+   "first_seen_step": 638684,
+   "repro": {
+    "demo": "demos/GEN1000027-oob-01.lmp",
+    "save": null,
+    "episode": 1379,
+    "env_seed": 1,
+    "tic_range": [
+     1178,
+     1338
+    ],
+    "steps": 334,
+    "replayed_from_tic": 842
+   },
+   "evidence": {
+    "episode": 1379,
+    "exit_point": [
+     1321.7596740722656,
+     865.3753356933594
+    ],
+    "depth_beyond_mu": 112.0
+   },
+   "summary": "The player left the level in r22 near (1322, 865) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000027-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.64,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    393.09107971191406,
+    488.83363342285156,
+    0.0
+   ],
+   "room": "r11",
+   "cluster_size": 18,
+   "first_seen_step": 30184,
+   "repro": {
+    "demo": "demos/GEN1000027-inv-01.lmp",
+    "save": null,
+    "episode": 726,
+    "env_seed": 0,
+    "tic_range": [
+     108,
+     108
+    ],
+    "steps": 27,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 726,
+    "health": 100.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r01_r11"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r11 near (393, 489)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP28",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 92,
+ "temperature": 1.0
+}
