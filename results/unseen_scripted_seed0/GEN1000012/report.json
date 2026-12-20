@@ -4,21 +4,21 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.8847583643122676,
+  "cell": 0.9368029739776952,
   "entity": 0.6666666666666666,
   "connection": 0.875,
-  "abstract_states": 418
+  "abstract_states": 340
  },
  "findings": [
   {
    "id": "GEN1000012-soft-01",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.93,
+   "severity": 0.95,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
@@ -27,21 +27,22 @@
     0.0
    ],
    "room": "r12",
-   "cluster_size": 9,
-   "first_seen_step": 24032,
+   "cluster_size": 36,
+   "first_seen_step": 24292,
    "repro": {
     "demo": "demos/GEN1000012-soft-01.lmp",
     "save": null,
-    "episode": 172,
-    "env_seed": 0,
+    "episode": 17,
+    "env_seed": 3,
     "tic_range": [
-     790,
-     858
+     522,
+     586
     ],
-    "steps": 214
+    "steps": 146,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 172,
+    "episode": 17,
     "hops": 4,
     "sectors": [
      1,
@@ -58,26 +59,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    374.2192687988281,
-    829.1659545898438,
+    364.1983184814453,
+    800.0198669433594,
     0.0
    ],
    "room": "r02",
    "cluster_size": 1,
-   "first_seen_step": 3668056,
+   "first_seen_step": 3532064,
    "repro": {
     "demo": "demos/GEN1000012-stuck-01.lmp",
     "save": null,
-    "episode": 325,
-    "env_seed": 0,
+    "episode": 326,
+    "env_seed": 3,
     "tic_range": [
-     8758,
-     8758
+     9458,
+     9458
     ],
-    "steps": 2189
+    "steps": 2364,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 325,
+    "episode": 326,
     "sector": 0,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -85,12 +87,12 @@
      "r02"
     ]
    },
-   "summary": "The player fell into a pit in r02 near (374, 829): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r02 near (364, 800): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP13",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 10,
+ "raw_findings": 37,
  "temperature": 1.0
 }

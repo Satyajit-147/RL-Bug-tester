@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.8235294117647058,
+  "cell": 0.8288770053475936,
   "entity": 0.7142857142857143,
   "connection": 0.8,
-  "abstract_states": 234
+  "abstract_states": 251
  },
  "findings": [
   {
@@ -27,21 +27,22 @@
     0.0
    ],
    "room": "r21",
-   "cluster_size": 22,
-   "first_seen_step": 529992,
+   "cluster_size": 30,
+   "first_seen_step": 67780,
    "repro": {
     "demo": "demos/GEN1000030-inv-01.lmp",
     "save": null,
-    "episode": 336,
-    "env_seed": 0,
+    "episode": 53,
+    "env_seed": 3,
     "tic_range": [
      102,
      102
     ],
-    "steps": 25
+    "steps": 25,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 336,
+    "episode": 53,
     "health": 200.0,
     "ammo": 50.0,
     "keys": [],
@@ -50,17 +51,56 @@
     "previous_health": 100.0
    },
    "summary": "Invariant `health_cap` broke in r21 near (1145, 458)."
+  },
+  {
+   "id": "GEN1000030-unreach-01",
+   "oracle": "unreachable",
+   "kind": "broken_trigger",
+   "severity": 0.64,
+   "confidence_raw": 0.85,
+   "confidence_calibrated": 0.85,
+   "position": [
+    1280.0,
+    512.0,
+    0.0
+   ],
+   "room": "r21",
+   "cluster_size": 2,
+   "first_seen_step": 1763084,
+   "repro": {
+    "demo": "demos/GEN1000030-unreach-01.lmp",
+    "save": null,
+    "episode": 163,
+    "env_seed": 3,
+    "tic_range": [
+     0,
+     10514
+    ],
+    "steps": 2628,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 163,
+    "rooms": [
+     "r31"
+    ],
+    "cells_unvisited": 30,
+    "failed_attempts": {
+     "p_r21_r31": 5
+    }
+   },
+   "summary": "Repeated tries to open the way into r31 failed in r21 near (1280, 512)."
   }
  ],
  "coverage_gaps": [
   {
    "room": "r31",
    "cells_unvisited": 30,
-   "portals_attempted": 7
+   "portals_attempted": 35
   }
  ],
  "map_lump": "MAP31",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 22,
+ "raw_findings": 32,
  "temperature": 1.0
 }

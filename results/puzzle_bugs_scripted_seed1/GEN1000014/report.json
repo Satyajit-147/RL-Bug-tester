@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1109.4,
+ "wall_clock_s": 2385.5,
  "coverage": {
-  "cell": 0.23809523809523808,
+  "cell": 0.3231292517006803,
   "entity": 0.0,
-  "connection": 0.16666666666666666,
-  "abstract_states": 117
+  "connection": 0.3333333333333333,
+  "abstract_states": 170
  },
  "findings": [
   {
@@ -22,27 +22,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    979.8970642089844,
-    1446.9347229003906,
+    979.9531555175781,
+    1446.7020111083984,
     0.0
    ],
    "room": "r23",
-   "cluster_size": 17,
+   "cluster_size": 37,
    "first_seen_step": 256,
    "repro": {
     "demo": "demos/GEN1000014-stuck-01.lmp",
     "save": null,
-    "episode": 94,
-    "env_seed": 1002,
+    "episode": 19,
+    "env_seed": 1001,
     "tic_range": [
-     86,
-     86
+     166,
+     166
     ],
-    "steps": 21,
+    "steps": 41,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 94,
+    "episode": 19,
     "sector": 5,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -57,11 +57,6 @@
   {
    "room": "r03",
    "cells_unvisited": 48,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 56,
    "portals_attempted": 0
   },
   {
@@ -82,6 +77,6 @@
  ],
  "map_lump": "MAP15",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 17,
+ "raw_findings": 37,
  "temperature": 1.0
 }

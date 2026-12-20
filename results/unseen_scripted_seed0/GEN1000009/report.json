@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.30434782608695654,
-  "entity": 0.25,
-  "connection": 0.2857142857142857,
-  "abstract_states": 166
+  "cell": 0.8731884057971014,
+  "entity": 1.0,
+  "connection": 1.0,
+  "abstract_states": 441
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1172.3753204345703,
-    1599.9940643310547,
+    1170.4186553955078,
+    1599.9825286865234,
     0.0
    ],
    "room": "r33",
-   "cluster_size": 36,
-   "first_seen_step": 48324,
+   "cluster_size": 33,
+   "first_seen_step": 47476,
    "repro": {
     "demo": "demos/GEN1000009-stuck-01.lmp",
     "save": null,
-    "episode": 236,
+    "episode": 201,
     "env_seed": 3,
     "tic_range": [
-     90,
-     90
+     186,
+     186
     ],
-    "steps": 22
+    "steps": 46,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 236,
+    "episode": 201,
     "sector": 7,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,7 +50,45 @@
      "r33"
     ]
    },
-   "summary": "The player fell into a pit in r33 near (1172, 1600): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r33 near (1170, 1600): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000009-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.46,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1339.6493682861328,
+    1157.8513946533203,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 1,
+   "first_seen_step": 252820,
+   "repro": {
+    "demo": "demos/GEN1000009-inv-01.lmp",
+    "save": null,
+    "episode": 22,
+    "env_seed": 2,
+    "tic_range": [
+     4462,
+     4462
+    ],
+    "steps": 1115,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 22,
+    "health": 200.0,
+    "ammo": 54.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r32 near (1340, 1158)."
   },
   {
    "id": "GEN1000009-stuck-02",
@@ -59,26 +98,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1302.380111694336,
-    1599.5999603271484,
+    1280.6914978027344,
+    1541.4410400390625,
     -64.0
    ],
    "room": "r33",
    "cluster_size": 1,
-   "first_seen_step": 1593220,
+   "first_seen_step": 571652,
    "repro": {
     "demo": "demos/GEN1000009-stuck-02.lmp",
     "save": null,
-    "episode": 135,
+    "episode": 48,
     "env_seed": 2,
     "tic_range": [
-     254,
-     254
+     9490,
+     9490
     ],
-    "steps": 63
+    "steps": 2372,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 135,
+    "episode": 48,
     "sector": 7,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -86,38 +126,12 @@
      "r33"
     ]
    },
-   "summary": "The player fell into a pit in r33 near (1302, 1600): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r33 near (1281, 1541): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
- "coverage_gaps": [
-  {
-   "room": "r02",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r03",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 35,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r22",
-   "cells_unvisited": 49,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r32",
-   "cells_unvisited": 35,
-   "portals_attempted": 0
-  }
- ],
+ "coverage_gaps": [],
  "map_lump": "MAP10",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 37,
+ "raw_findings": 35,
  "temperature": 1.0
 }

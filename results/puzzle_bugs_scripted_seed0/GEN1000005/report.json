@@ -4,21 +4,21 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1118.9,
+ "wall_clock_s": 2388.7,
  "coverage": {
-  "cell": 0.27037037037037037,
-  "entity": 0.16666666666666666,
-  "connection": 0.3333333333333333,
-  "abstract_states": 133
+  "cell": 0.35555555555555557,
+  "entity": 0.3333333333333333,
+  "connection": 0.5555555555555556,
+  "abstract_states": 143
  },
  "findings": [
   {
    "id": "GEN1000005-soft-01",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.79,
+   "severity": 0.77,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
@@ -27,22 +27,22 @@
     0.0
    ],
    "room": "r31",
-   "cluster_size": 2,
-   "first_seen_step": 191492,
+   "cluster_size": 1,
+   "first_seen_step": 264780,
    "repro": {
     "demo": "demos/GEN1000005-soft-01.lmp",
     "save": null,
-    "episode": 15,
-    "env_seed": 1,
+    "episode": 21,
+    "env_seed": 0,
     "tic_range": [
-     5930,
-     6006
+     678,
+     754
     ],
-    "steps": 1501,
+    "steps": 188,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 15,
+    "episode": 21,
     "hops": 4,
     "sectors": [
      6,
@@ -52,6 +52,43 @@
    "summary": "The player bounced between teleports 4 times in r31 near (1264, 496)."
   },
   {
+   "id": "GEN1000005-soft-02",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.72,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    983.6690070361964,
+    548.6133225624089,
+    -95.47546941247728
+   ],
+   "room": "r21",
+   "cluster_size": 9,
+   "first_seen_step": 53900,
+   "repro": {
+    "demo": "demos/GEN1000005-soft-02.lmp",
+    "save": null,
+    "episode": 3,
+    "env_seed": 2,
+    "tic_range": [
+     810,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 3,
+    "sector": 4,
+    "rooms": [
+     "r21"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r21: every way out was tried and failed."
+  },
+  {
    "id": "GEN1000005-stuck-01",
    "oracle": "stuck",
    "kind": "vertical_trap",
@@ -59,27 +96,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1142.6690368652344,
-    623.9758453369141,
+    1127.7828674316406,
+    607.5600128173828,
     0.0
    ],
    "room": "r21",
-   "cluster_size": 17,
-   "first_seen_step": 62260,
+   "cluster_size": 26,
+   "first_seen_step": 26696,
    "repro": {
     "demo": "demos/GEN1000005-stuck-01.lmp",
     "save": null,
-    "episode": 69,
-    "env_seed": 1,
+    "episode": 132,
+    "env_seed": 3,
     "tic_range": [
-     5458,
-     5458
+     434,
+     434
     ],
-    "steps": 1364,
+    "steps": 108,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 69,
+    "episode": 132,
     "sector": 4,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -87,7 +124,45 @@
      "r21"
     ]
    },
-   "summary": "The player fell into a pit in r21 near (1143, 624): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r21 near (1128, 608): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000005-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1016.3701477050781,
+    636.7684936523438,
+    -96.0
+   ],
+   "room": "r21",
+   "cluster_size": 1,
+   "first_seen_step": 317616,
+   "repro": {
+    "demo": "demos/GEN1000005-stuck-02.lmp",
+    "save": null,
+    "episode": 26,
+    "env_seed": 3,
+    "tic_range": [
+     434,
+     434
+    ],
+    "steps": 108,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 26,
+    "sector": 4,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r21"
+    ]
+   },
+   "summary": "The player fell into a pit in r21 near (1016, 637): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -102,16 +177,6 @@
    "portals_attempted": 0
   },
   {
-   "room": "r20",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r30",
-   "cells_unvisited": 36,
-   "portals_attempted": 0
-  },
-  {
    "room": "r32",
    "cells_unvisited": 30,
    "portals_attempted": 0
@@ -119,6 +184,6 @@
  ],
  "map_lump": "MAP06",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 19,
+ "raw_findings": 37,
  "temperature": 1.0
 }

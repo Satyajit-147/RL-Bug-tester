@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.9743589743589743,
+  "cell": 0.9633699633699634,
   "entity": 1.0,
   "connection": 1.0,
-  "abstract_states": 761
+  "abstract_states": 858
  },
  "findings": [
   {
@@ -22,23 +22,24 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1166.5711975097656,
+    1165.7193145751953,
     607.9830474853516,
     0.0
    ],
    "room": "end",
-   "cluster_size": 12,
-   "first_seen_step": 255916,
+   "cluster_size": 15,
+   "first_seen_step": 267888,
    "repro": {
     "demo": "demos/MAP08-inv-01.lmp",
     "save": null,
     "episode": 318,
     "env_seed": 1,
     "tic_range": [
-     406,
-     406
+     394,
+     394
     ],
-    "steps": 101
+    "steps": 98,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 318,
@@ -51,7 +52,7 @@
     ],
     "previous_health": 100.0
    },
-   "summary": "Invariant `locked_needs_key` broke in end near (1167, 608)."
+   "summary": "Invariant `locked_needs_key` broke in end near (1166, 608)."
   },
   {
    "id": "MAP08-oob-01",
@@ -61,75 +62,77 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1636.9803771972656,
-    1209.0403900146484,
+    1637.4876861572266,
+    1168.4835357666016,
     0.0
    ],
    "room": "annex",
-   "cluster_size": 70,
-   "first_seen_step": 284540,
+   "cluster_size": 135,
+   "first_seen_step": 234140,
    "repro": {
     "demo": "demos/MAP08-oob-01.lmp",
     "save": null,
-    "episode": 87,
-    "env_seed": 1,
+    "episode": 278,
+    "env_seed": 0,
     "tic_range": [
-     1166,
-     1226
+     1058,
+     1154
     ],
-    "steps": 306
+    "steps": 288,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 87,
+    "episode": 278,
     "exit_point": [
-     1636.9803771972656,
-     1209.0403900146484
+     1637.4876861572266,
+     1168.4835357666016
     ],
     "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in annex near (1637, 1209) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in annex near (1637, 1168) and travelled 112 mu into undefined space."
   },
   {
    "id": "MAP08-inv-02",
    "oracle": "invariant",
    "kind": "health_cap",
-   "severity": 0.6,
+   "severity": 0.58,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    160.7841339111328,
-    635.3974914550781,
+    163.07089233398438,
+    572.8705596923828,
     48.0
    ],
    "room": "upper",
-   "cluster_size": 8,
-   "first_seen_step": 271772,
+   "cluster_size": 7,
+   "first_seen_step": 263504,
    "repro": {
     "demo": "demos/MAP08-inv-02.lmp",
     "save": null,
-    "episode": 84,
-    "env_seed": 3,
+    "episode": 26,
+    "env_seed": 0,
     "tic_range": [
-     1122,
-     1122
+     1106,
+     1106
     ],
-    "steps": 280
+    "steps": 276,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 84,
+    "episode": 26,
     "health": 200.0,
-    "ammo": 50.0,
+    "ammo": 49.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in upper near (161, 635)."
+   "summary": "Invariant `health_cap` broke in upper near (163, 573)."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP08",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 90,
+ "raw_findings": 157,
  "temperature": 1.0
 }

@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.4418604651162791,
+  "cell": 0.751937984496124,
   "entity": 0.5,
-  "connection": 0.4,
-  "abstract_states": 242
+  "connection": 0.8,
+  "abstract_states": 415
  },
  "findings": [
   {
@@ -22,46 +22,37 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    560.6563415527344,
-    -36.854705810546875,
+    555.3142852783203,
+    -19.550979614257812,
     0.0
    ],
    "room": "r10",
-   "cluster_size": 36,
-   "first_seen_step": 164512,
+   "cluster_size": 241,
+   "first_seen_step": 52712,
    "repro": {
     "demo": "demos/GEN1000004-oob-01.lmp",
     "save": null,
-    "episode": 169,
+    "episode": 4,
     "env_seed": 2,
     "tic_range": [
      150,
-     230
+     226
     ],
-    "steps": 57
+    "steps": 56,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 169,
+    "episode": 4,
     "exit_point": [
-     560.6563415527344,
-     -36.854705810546875
+     555.3142852783203,
+     -19.550979614257812
     ],
     "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in r10 near (561, -37) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in r10 near (555, -20) and travelled 112 mu into undefined space."
   }
  ],
  "coverage_gaps": [
-  {
-   "room": "r11",
-   "cells_unvisited": 40,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 40,
-   "portals_attempted": 0
-  },
   {
    "room": "r22",
    "cells_unvisited": 64,
@@ -70,6 +61,6 @@
  ],
  "map_lump": "MAP05",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 36,
+ "raw_findings": 241,
  "temperature": 1.0
 }

@@ -4,44 +4,45 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.9878048780487805,
+  "cell": 0.991869918699187,
   "entity": 1.0,
   "connection": 1.0,
-  "abstract_states": 382
+  "abstract_states": 396
  },
  "findings": [
   {
    "id": "MAP05-inv-01",
    "oracle": "invariant",
    "kind": "health_cap",
-   "severity": 0.83,
+   "severity": 0.85,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    702.5333404541016,
-    231.98922729492188,
+    715.3516082763672,
+    241.7978973388672,
     0.0
    ],
    "room": "armory",
-   "cluster_size": 9,
-   "first_seen_step": 431900,
+   "cluster_size": 12,
+   "first_seen_step": 87488,
    "repro": {
     "demo": "demos/MAP05-inv-01.lmp",
     "save": null,
-    "episode": 329,
-    "env_seed": 3,
+    "episode": 349,
+    "env_seed": 2,
     "tic_range": [
-     566,
-     566
+     254,
+     254
     ],
-    "steps": 141
+    "steps": 63,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 329,
+    "episode": 349,
     "health": 200.0,
     "ammo": 50.0,
     "keys": [],
@@ -49,38 +50,39 @@
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in armory near (703, 232)."
+   "summary": "Invariant `health_cap` broke in armory near (715, 242)."
   },
   {
    "id": "MAP05-inv-02",
    "oracle": "invariant",
    "kind": "locked_needs_key",
-   "severity": 0.77,
+   "severity": 0.83,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    704.0874328613281,
-    528.9039001464844,
+    704.0065002441406,
+    520.4112243652344,
     0.0
    ],
    "room": "vault",
-   "cluster_size": 6,
-   "first_seen_step": 729620,
+   "cluster_size": 9,
+   "first_seen_step": 900768,
    "repro": {
     "demo": "demos/MAP05-inv-02.lmp",
     "save": null,
-    "episode": 116,
-    "env_seed": 0,
+    "episode": 97,
+    "env_seed": 3,
     "tic_range": [
-     2918,
-     2918
+     1262,
+     1262
     ],
-    "steps": 729
+    "steps": 315,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 116,
+    "episode": 97,
     "health": 100.0,
-    "ammo": 48.0,
+    "ammo": 49.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [
@@ -88,12 +90,12 @@
     ],
     "previous_health": 100.0
    },
-   "summary": "Invariant `locked_needs_key` broke in vault near (704, 529)."
+   "summary": "Invariant `locked_needs_key` broke in vault near (704, 520)."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP05",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 15,
+ "raw_findings": 21,
  "temperature": 1.0
 }

@@ -4,21 +4,21 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.6103896103896104,
-  "entity": 0.3333333333333333,
-  "connection": 0.8333333333333334,
-  "abstract_states": 211
+  "cell": 0.8409090909090909,
+  "entity": 0.6666666666666666,
+  "connection": 1.0,
+  "abstract_states": 291
  },
  "findings": [
   {
    "id": "MAP06-soft-01",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.81,
+   "severity": 0.91,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
@@ -27,21 +27,22 @@
     0.0
    ],
    "room": "tele_a",
-   "cluster_size": 3,
-   "first_seen_step": 348344,
+   "cluster_size": 8,
+   "first_seen_step": 147632,
    "repro": {
     "demo": "demos/MAP06-soft-01.lmp",
     "save": null,
-    "episode": 241,
+    "episode": 97,
     "env_seed": 0,
     "tic_range": [
-     818,
-     898
+     554,
+     638
     ],
-    "steps": 224
+    "steps": 159,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 241,
+    "episode": 97,
     "hops": 4,
     "sectors": [
      3,
@@ -58,12 +59,12 @@
    "confidence_raw": 0.8,
    "confidence_calibrated": 0.8,
    "position": [
-    250.65931135608304,
-    720.1149624439562,
-    -63.37445510026155
+    257.70779608656557,
+    731.3184831308764,
+    -63.41592128801431
    ],
    "room": "pit",
-   "cluster_size": 11,
+   "cluster_size": 14,
    "first_seen_step": 33068,
    "repro": {
     "demo": "demos/MAP06-soft-02.lmp",
@@ -71,10 +72,11 @@
     "episode": 3,
     "env_seed": 1,
     "tic_range": [
-     1342,
+     1574,
      10514
     ],
-    "steps": 2628
+    "steps": 2628,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 3,
@@ -87,15 +89,9 @@
    "summary": "The player ended episodes stranded in pit: every way out was tried and failed."
   }
  ],
- "coverage_gaps": [
-  {
-   "room": "exitroom",
-   "cells_unvisited": 48,
-   "portals_attempted": 0
-  }
- ],
+ "coverage_gaps": [],
  "map_lump": "MAP06",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 14,
+ "raw_findings": 22,
  "temperature": 1.0
 }

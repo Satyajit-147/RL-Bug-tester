@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1109.4,
+ "wall_clock_s": 2385.5,
  "coverage": {
-  "cell": 0.48514851485148514,
+  "cell": 0.44554455445544555,
   "entity": 0.4444444444444444,
   "connection": 0.4,
-  "abstract_states": 171
+  "abstract_states": 191
  },
  "findings": [],
  "coverage_gaps": [

@@ -56,7 +56,8 @@ def test_t2_scripted_on_clean_map01_finds_nothing(tmp_path: Path) -> None:
     assert rep["coverage"]["cell"] > 0.05
 
 
-def test_curriculum_switches_maps_within_and_across_wads(tmp_path: Path) -> None:
+@pytest.mark.parametrize("record", [False, True])
+def test_curriculum_switches_maps_within_and_across_wads(tmp_path: Path, record: bool) -> None:
     cfg = load_config(REPO / "configs" / "t1_random_map03.yaml", {
         "maps": {"generated": {"split": "train", "count": 2},
                  "curriculum": [{"until": 10, "maps": ["MAP01", "MAP02"], "weights": [1, 1],
@@ -67,7 +68,7 @@ def test_curriculum_switches_maps_within_and_across_wads(tmp_path: Path) -> None
     st = stages(cfg.maps, entries)
     assert st[0].weights[gen[0]] == pytest.approx(0.5)
     cov = make_coverage(entries, {"MAP01", "MAP02", *gen})
-    env = make_env(cfg, entries, st, cov, None, 0, tmp_path / "rec")
+    env = make_env(cfg, entries, st, cov, None, 0, tmp_path / "rec" if record else None)
     try:
         qa = env.qa
         seen = []
@@ -82,11 +83,12 @@ def test_curriculum_switches_maps_within_and_across_wads(tmp_path: Path) -> None
             seen.append(qa.supervisor.restarts)
         # The env starts on the first map by name, a generated one, so going to MAP01 is
         # already a WAD change. MAP01 -> MAP02 shares a WAD (no restart); corpus <->
-        # generated pack does not.
-        assert seen == [1, 1, 2, 2, 3]
-        env.reset()
-        demos = sorted(p.name for p in (tmp_path / "rec" / "demos").glob("*.lmp"))
-        assert len(demos) == 5 and demos[0].startswith("GEN")  # moved out of the temp dir
+        # generated pack does not. While recording every switch restarts (D62).
+        assert seen == ([1, 2, 3, 4, 5] if record else [1, 1, 2, 2, 3])
+        if record:
+            env.reset()
+            demos = sorted(p.name for p in (tmp_path / "rec" / "demos").glob("*.lmp"))
+            assert len(demos) == 5 and demos[0].startswith("GEN")  # moved out of the temp dir
     finally:
         env.close()
         for c in cov.values():

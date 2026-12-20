@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 3900000,
- "wall_clock_s": 2409.4,
+ "wall_clock_s": 3370.3,
  "coverage": {
-  "cell": 0.7580645161290323,
-  "entity": 0.4,
+  "cell": 0.9654377880184332,
+  "entity": 0.8,
   "connection": 1.0,
-  "abstract_states": 529
+  "abstract_states": 849
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1035.7933654785156,
-    232.56277465820312,
+    1049.0717163085938,
+    241.67926025390625,
     0.0
    ],
    "room": "r20",
-   "cluster_size": 10,
-   "first_seen_step": 633748,
+   "cluster_size": 22,
+   "first_seen_step": 160748,
    "repro": {
     "demo": "demos/GEN1000002-inv-01.lmp",
     "save": null,
-    "episode": 248,
+    "episode": 207,
     "env_seed": 0,
     "tic_range": [
-     374,
-     374
+     302,
+     302
     ],
-    "steps": 93
+    "steps": 75,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 248,
+    "episode": 207,
     "health": 100.0,
     "ammo": 50.0,
     "keys": [],
@@ -51,48 +52,49 @@
     ],
     "previous_health": 100.0
    },
-   "summary": "Invariant `locked_needs_key` broke in r20 near (1036, 233)."
+   "summary": "Invariant `locked_needs_key` broke in r20 near (1049, 242)."
   },
   {
    "id": "GEN1000002-oob-01",
    "oracle": "out_of_bounds",
    "kind": "outside_level",
-   "severity": 0.53,
+   "severity": 0.55,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    532.23486328125,
-    661.5790405273438,
+    538.3080902099609,
+    644.7900543212891,
     0.0
    ],
    "room": "r01",
-   "cluster_size": 2,
-   "first_seen_step": 3304212,
+   "cluster_size": 3,
+   "first_seen_step": 3700148,
    "repro": {
     "demo": "demos/GEN1000002-oob-01.lmp",
     "save": null,
-    "episode": 286,
-    "env_seed": 2,
+    "episode": 341,
+    "env_seed": 3,
     "tic_range": [
-     10034,
-     10458
+     10334,
+     10586
     ],
-    "steps": 2614
+    "steps": 2646,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 286,
+    "episode": 341,
     "exit_point": [
-     532.23486328125,
-     661.5790405273438
+     538.3080902099609,
+     644.7900543212891
     ],
     "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in r01 near (532, 662) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in r01 near (538, 645) and travelled 112 mu into undefined space."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP03",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 12,
+ "raw_findings": 25,
  "temperature": 1.0
 }

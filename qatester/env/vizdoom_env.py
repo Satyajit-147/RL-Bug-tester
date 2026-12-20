@@ -201,14 +201,17 @@ class QADoomEnv(gym.Env[Obs, np.int64]):
         """Switch to another map before the next reset (the training curriculum).
 
         Findings judged across episodes are finalized for the old map first. A map in the
-        same WAD is a 5 ms `set_doom_map`; another WAD restarts the engine."""
+        same WAD is a 5 ms `set_doom_map`; another WAD restarts the engine, and so does any
+        switch while demos are recorded: after `set_doom_map`, a recorded episode's depth
+        buffer is wrong on every step, though the game itself runs on the new map
+        (measured on ViZDoom 1.3.0-1.3.3, D62). A restart takes 0.4 s."""
         cfg_path = Path(cfg_path)
         if cfg_path == self.cfg_path:
             return
         self.finalize_oracles()
         same_wad = wad_of(cfg_path) == wad_of(self.cfg_path)
         self._configure_map(cfg_path, groundtruth, coverage, name)
-        if same_wad:
+        if same_wad and self.record_dir is None:
             self.game.set_doom_map(doom_map_of(cfg_path))
             self.game.set_episode_timeout(self.time_limit)
         else:

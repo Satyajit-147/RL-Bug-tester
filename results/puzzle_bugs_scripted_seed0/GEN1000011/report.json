@@ -4,14 +4,14 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1118.9,
+ "wall_clock_s": 2388.7,
  "coverage": {
-  "cell": 0.8586956521739131,
-  "entity": 0.625,
+  "cell": 0.9637681159420289,
+  "entity": 0.875,
   "connection": 1.0,
-  "abstract_states": 332
+  "abstract_states": 412
  },
  "findings": [
   {
@@ -22,77 +22,77 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1360.4482116699219,
-    1506.362548828125,
+    1427.1806335449219,
+    1516.5084228515625,
     0.0
    ],
    "room": "r33",
-   "cluster_size": 55,
-   "first_seen_step": 42056,
+   "cluster_size": 266,
+   "first_seen_step": 23656,
    "repro": {
     "demo": "demos/GEN1000011-oob-01.lmp",
     "save": null,
-    "episode": 26,
-    "env_seed": 2,
+    "episode": 118,
+    "env_seed": 3,
     "tic_range": [
-     746,
-     818
+     498,
+     558
     ],
-    "steps": 204,
+    "steps": 139,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 26,
+    "episode": 118,
     "exit_point": [
-     1360.4482116699219,
-     1506.362548828125
+     1427.1806335449219,
+     1516.5084228515625
     ],
     "depth_beyond_mu": 112.0
    },
-   "summary": "The player left the level in r33 near (1360, 1506) and travelled 112 mu into undefined space."
+   "summary": "The player left the level in r33 near (1427, 1517) and travelled 112 mu into undefined space."
   },
   {
    "id": "GEN1000011-inv-01",
    "oracle": "invariant",
    "kind": "health_cap",
-   "severity": 0.5,
+   "severity": 0.46,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    768.7885437011719,
-    542.3764495849609,
+    762.0943908691406,
+    518.3924102783203,
     0.0
    ],
    "room": "r11",
-   "cluster_size": 3,
-   "first_seen_step": 545844,
+   "cluster_size": 1,
+   "first_seen_step": 1425096,
    "repro": {
     "demo": "demos/GEN1000011-inv-01.lmp",
     "save": null,
-    "episode": 129,
-    "env_seed": 0,
+    "episode": 118,
+    "env_seed": 3,
     "tic_range": [
-     2470,
-     2470
+     5382,
+     5382
     ],
-    "steps": 617,
+    "steps": 1345,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 129,
+    "episode": 118,
     "health": 200.0,
-    "ammo": 50.0,
+    "ammo": 59.0,
     "keys": [],
     "killcount": 0,
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in r11 near (769, 542)."
+   "summary": "Invariant `health_cap` broke in r11 near (762, 518)."
   }
  ],
  "coverage_gaps": [],
  "map_lump": "MAP12",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 58,
+ "raw_findings": 267,
  "temperature": 1.0
 }

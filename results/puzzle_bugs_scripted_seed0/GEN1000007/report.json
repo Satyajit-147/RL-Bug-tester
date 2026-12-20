@@ -4,47 +4,121 @@
  "wad_sha256": {
   "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
  },
- "git_sha": "unknown",
+ "git_sha": "2346d4dc4f8a0512dc613eefdd727dd2cdf915dd",
  "env_steps": 1800000,
- "wall_clock_s": 1118.9,
+ "wall_clock_s": 2388.7,
  "coverage": {
-  "cell": 0.630188679245283,
+  "cell": 0.769811320754717,
   "entity": 0.6,
   "connection": 0.875,
-  "abstract_states": 292
+  "abstract_states": 353
  },
  "findings": [
+  {
+   "id": "GEN1000007-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
+   "position": [
+    161.3849313060032,
+    118.52001927911303,
+    -95.47506639126586
+   ],
+   "room": "r00",
+   "cluster_size": 32,
+   "first_seen_step": 31504,
+   "repro": {
+    "demo": "demos/GEN1000007-soft-01.lmp",
+    "save": null,
+    "episode": 124,
+    "env_seed": 0,
+    "tic_range": [
+     2214,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 124,
+    "sector": 0,
+    "rooms": [
+     "r00"
+    ],
+    "episodes_confined_here": 2
+   },
+   "summary": "The player ended episodes stranded in r00: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000007-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.72,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    527.9783172607422,
+    -16.1416015625,
+    0.0
+   ],
+   "room": "r10",
+   "cluster_size": 1,
+   "first_seen_step": 1481024,
+   "repro": {
+    "demo": "demos/GEN1000007-oob-01.lmp",
+    "save": null,
+    "episode": 122,
+    "env_seed": 2,
+    "tic_range": [
+     4218,
+     4306
+    ],
+    "steps": 1076,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 122,
+    "exit_point": [
+     527.9783172607422,
+     -16.1416015625
+    ],
+    "depth_beyond_mu": 111.9
+   },
+   "summary": "The player left the level in r10 near (528, -16) and travelled 112 mu into undefined space."
+  },
   {
    "id": "GEN1000007-inv-01",
    "oracle": "invariant",
    "kind": "health_cap",
-   "severity": 0.67,
+   "severity": 0.69,
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    463.9343719482422,
-    444.42254638671875,
+    483.65362548828125,
+    392.9684295654297,
     0.0
    ],
    "room": "r11",
-   "cluster_size": 1,
-   "first_seen_step": 341928,
+   "cluster_size": 2,
+   "first_seen_step": 1248576,
    "repro": {
     "demo": "demos/GEN1000007-inv-01.lmp",
     "save": null,
-    "episode": 26,
-    "env_seed": 1,
+    "episode": 103,
+    "env_seed": 3,
     "tic_range": [
-     7686,
-     7686
+     3662,
+     3662
     ],
-    "steps": 1921,
+    "steps": 915,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 26,
+    "episode": 103,
     "health": 200.0,
-    "ammo": 45.0,
+    "ammo": 50.0,
     "keys": [
      "key_red"
     ],
@@ -52,44 +126,7 @@
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in r11 near (464, 444)."
-  },
-  {
-   "id": "GEN1000007-soft-01",
-   "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.56,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
-   "position": [
-    85.14746344164753,
-    149.36516274995978,
-    -95.42771265404268
-   ],
-   "room": "r00",
-   "cluster_size": 1,
-   "first_seen_step": 1565708,
-   "repro": {
-    "demo": "demos/GEN1000007-soft-01.lmp",
-    "save": null,
-    "episode": 120,
-    "env_seed": 3,
-    "tic_range": [
-     2462,
-     15764
-    ],
-    "steps": 3941,
-    "replayed_from_tic": null
-   },
-   "evidence": {
-    "episode": 120,
-    "sector": 0,
-    "rooms": [
-     "r00"
-    ],
-    "episodes_confined_here": 1
-   },
-   "summary": "The player ended episodes stranded in r00: every way out was tried and failed."
+   "summary": "Invariant `health_cap` broke in r11 near (484, 393)."
   },
   {
    "id": "GEN1000007-stuck-01",
@@ -99,27 +136,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    306.6266326904297,
-    171.01206970214844,
+    307.0257873535156,
+    185.08474731445312,
     0.0
    ],
    "room": "r00",
-   "cluster_size": 31,
-   "first_seen_step": 18956,
+   "cluster_size": 32,
+   "first_seen_step": 17024,
    "repro": {
     "demo": "demos/GEN1000007-stuck-01.lmp",
     "save": null,
-    "episode": 27,
-    "env_seed": 1,
+    "episode": 120,
+    "env_seed": 3,
     "tic_range": [
-     1998,
-     1998
+     1010,
+     1010
     ],
-    "steps": 499,
+    "steps": 252,
     "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 27,
+    "episode": 120,
     "sector": 0,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -127,7 +164,45 @@
      "r00"
     ]
    },
-   "summary": "The player fell into a pit in r00 near (307, 171): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r00 near (307, 185): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000007-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.44,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    192.07098388671875,
+    159.5548858642578,
+    -96.0
+   ],
+   "room": "r00",
+   "cluster_size": 5,
+   "first_seen_step": 253888,
+   "repro": {
+    "demo": "demos/GEN1000007-stuck-02.lmp",
+    "save": null,
+    "episode": 38,
+    "env_seed": 3,
+    "tic_range": [
+     1322,
+     1322
+    ],
+    "steps": 330,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 38,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (192, 160): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -139,6 +214,6 @@
  ],
  "map_lump": "MAP08",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 33,
+ "raw_findings": 72,
  "temperature": 1.0
 }
