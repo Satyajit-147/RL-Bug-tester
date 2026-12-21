@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.1111111111111111,
+  "cell": 0.10555555555555556,
   "entity": 0.2,
   "connection": 0.0,
-  "abstract_states": 50
+  "abstract_states": 38
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    1817.2247924804688,
-    1668.5018920898438,
-    26.0
+    1812.0998077392578,
+    1673.1863403320312,
+    8.0
    ],
    "room": "r33",
    "cluster_size": 5,
-   "first_seen_step": 410406,
+   "first_seen_step": 410354,
    "repro": {
     "demo": "demos/GEN9-inv-01.lmp",
     "save": null,
-    "episode": 81,
+    "episode": 226,
     "env_seed": 0,
     "tic_range": [
-     58,
-     58
+     54,
+     54
     ],
-    "steps": 14
+    "steps": 13,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 81,
+    "episode": 226,
     "health": 200.0,
     "ammo": 50.0,
     "keys": [],
@@ -49,7 +50,7 @@
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in r33 near (1817, 1669)."
+   "summary": "Invariant `health_cap` broke in r33 near (1812, 1673)."
   }
  ],
  "coverage_gaps": [

@@ -1,0 +1,48 @@
+{
+ "run_id": "puzzle_goexplore_ppo_retrained_half_seed0",
+ "map": "GEN1000007",
+ "wad_sha256": {
+  "qa_scenarios_fixed.wad": "238325d609d5a3a52b0cc24f3769f95da6c28299340539e6d4705ae2bec66692"
+ },
+ "git_sha": "unknown",
+ "env_steps": 900000,
+ "wall_clock_s": 1307.3,
+ "coverage": {
+  "cell": 0.4528301886792453,
+  "entity": 0.2,
+  "connection": 0.375,
+  "abstract_states": 260
+ },
+ "findings": [],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r03",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r11",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r12",
+   "cells_unvisited": 35,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP08",
+ "wad": "qa_scenarios_fixed.wad",
+ "raw_findings": 0,
+ "temperature": 1.0
+}

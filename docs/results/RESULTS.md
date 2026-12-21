@@ -32,18 +32,19 @@ The PPO tiers trained for 600k steps. The random, scripted and Go-Explore tester
 |---|---|---|---|---|---|---|---|
 | Random (T1) | 39 | 65 | 1 | 98% | 51 / 66 | 77% | 69% |
 | Scripted (T2) | 39 | 62 | 0 | 100% | 48 / 66 | 73% | 68% |
+| Go-Explore + patience (T4p) | 39 | 102 | 8 | 92% | 55 / 66 | 83% | 87% |
 
 Planted bugs found, by type:
 
-| Bug type | Random (T1) | Scripted (T2) |
-|---|---|---|
-| leaky wall | 6 / 10 | 7 / 10 |
-| trap pit | 11 / 12 | 11 / 12 |
-| dead switch | 2 / 8 | 1 / 8 |
-| broken lock | 11 / 11 | 11 / 11 |
-| one-way lift | 6 / 7 | 5 / 7 |
-| teleport loop | 9 / 10 | 8 / 10 |
-| bad pickup | 6 / 8 | 5 / 8 |
+| Bug type | Random (T1) | Scripted (T2) | Go-Explore + patience (T4p) |
+|---|---|---|---|
+| leaky wall | 6 / 10 | 7 / 10 | 9 / 10 |
+| trap pit | 11 / 12 | 11 / 12 | 12 / 12 |
+| dead switch | 2 / 8 | 1 / 8 | 3 / 8 |
+| broken lock | 11 / 11 | 11 / 11 | 11 / 11 |
+| one-way lift | 6 / 7 | 5 / 7 | 3 / 7 |
+| teleport loop | 9 / 10 | 8 / 10 | 10 / 10 |
+| bad pickup | 6 / 8 | 5 / 8 | 7 / 8 |
 
 ![Bugs found by type](unseen_by_kind.png)
 
@@ -51,6 +52,6 @@ Planted bugs found, by type:
 
 | Seed | Bug reports | False alarms | Precision | Planted bugs found | Recall |
 |---|---|---|---|---|---|
-| 0 | 21 | 0 | 100% | 20 / 119 | 17% |
-| 1 | 30 | 0 | 100% | 28 / 119 | 24% |
+| 0 | 27 | 0 | 100% | 27 / 119 | 23% |
+| 1 | 42 | 0 | 100% | 38 / 119 | 32% |
 

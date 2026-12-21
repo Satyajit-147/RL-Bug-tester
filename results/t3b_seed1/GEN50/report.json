@@ -6,14 +6,51 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
   "cell": 0.6736842105263158,
-  "entity": 0.6,
+  "entity": 0.4,
   "connection": 0.6666666666666666,
-  "abstract_states": 332
+  "abstract_states": 327
  },
  "findings": [
+  {
+   "id": "GEN50-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.77,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    496.0,
+    1552.0,
+    0.0
+   ],
+   "room": "r13",
+   "cluster_size": 1,
+   "first_seen_step": 1061598,
+   "repro": {
+    "demo": "demos/GEN50-soft-01.lmp",
+    "save": null,
+    "episode": 192,
+    "env_seed": 1000,
+    "tic_range": [
+     12338,
+     12442
+    ],
+    "steps": 3110,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 192,
+    "hops": 4,
+    "sectors": [
+     1,
+     0
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r13 near (496, 1552)."
+  },
   {
    "id": "GEN50-stuck-01",
    "oracle": "stuck",
@@ -22,26 +59,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    1250.6996765136719,
-    1149.8758392333984,
+    1261.9169464111328,
+    1107.9144592285156,
     0.0
    ],
    "room": "r22",
    "cluster_size": 1,
-   "first_seen_step": 1056710,
+   "first_seen_step": 1227588,
    "repro": {
     "demo": "demos/GEN50-stuck-01.lmp",
     "save": null,
-    "episode": 192,
-    "env_seed": 1000,
+    "episode": 224,
+    "env_seed": 1001,
     "tic_range": [
-     6862,
-     6862
+     10990,
+     10990
     ],
-    "steps": 1715
+    "steps": 2747,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 192,
+    "episode": 224,
     "sector": 2,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,7 +87,7 @@
      "r22"
     ]
    },
-   "summary": "The player fell into a pit in r22 near (1251, 1150): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r22 near (1262, 1108): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -66,6 +104,6 @@
  ],
  "map_lump": "MAP19",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 2,
  "temperature": 1.0
 }

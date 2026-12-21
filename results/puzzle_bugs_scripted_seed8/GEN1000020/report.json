@@ -1,0 +1,66 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed8",
+ "map": "GEN1000020",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1020.4,
+ "coverage": {
+  "cell": 0.8308080808080808,
+  "entity": 0.7,
+  "connection": 0.8571428571428571,
+  "abstract_states": 545
+ },
+ "findings": [
+  {
+   "id": "GEN1000020-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
+   "position": [
+    1153.212564042777,
+    1023.6982396527756,
+    -63.393388429752065
+   ],
+   "room": "r22",
+   "cluster_size": 23,
+   "first_seen_step": 146664,
+   "repro": {
+    "demo": "demos/GEN1000020-soft-01.lmp",
+    "save": null,
+    "episode": 90,
+    "env_seed": 8002,
+    "tic_range": [
+     4338,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 90,
+    "sector": 4,
+    "rooms": [
+     "r22"
+    ],
+    "episodes_confined_here": 2
+   },
+   "summary": "The player ended episodes stranded in r22: every way out was tried and failed."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 42,
+   "portals_attempted": 2
+  }
+ ],
+ "map_lump": "MAP21",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 23,
+ "temperature": 1.0
+}

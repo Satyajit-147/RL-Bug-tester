@@ -1,0 +1,98 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed8",
+ "map": "GEN1000011",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1020.4,
+ "coverage": {
+  "cell": 0.9492753623188406,
+  "entity": 0.75,
+  "connection": 1.0,
+  "abstract_states": 407
+ },
+ "findings": [
+  {
+   "id": "GEN1000011-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1444.6189727783203,
+    1494.8817749023438,
+    0.0
+   ],
+   "room": "r33",
+   "cluster_size": 311,
+   "first_seen_step": 1244,
+   "repro": {
+    "demo": "demos/GEN1000011-oob-01.lmp",
+    "save": null,
+    "episode": 43,
+    "env_seed": 8001,
+    "tic_range": [
+     558,
+     646
+    ],
+    "steps": 161,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 43,
+    "exit_point": [
+     1444.6189727783203,
+     1494.8817749023438
+    ],
+    "depth_beyond_mu": 111.9
+   },
+   "summary": "The player left the level in r33 near (1445, 1495) and travelled 112 mu into undefined space."
+  },
+  {
+   "id": "GEN1000011-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.46,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    744.5505218505859,
+    479.9198303222656,
+    26.0
+   ],
+   "room": "r11",
+   "cluster_size": 1,
+   "first_seen_step": 432532,
+   "repro": {
+    "demo": "demos/GEN1000011-inv-01.lmp",
+    "save": null,
+    "episode": 33,
+    "env_seed": 8000,
+    "tic_range": [
+     9138,
+     9138
+    ],
+    "steps": 2284,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 33,
+    "health": 200.0,
+    "ammo": 54.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r11 near (745, 480)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP12",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 312,
+ "temperature": 1.0
+}

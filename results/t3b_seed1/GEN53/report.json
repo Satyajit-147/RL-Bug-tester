@@ -6,54 +6,145 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.778393351800554,
-  "entity": 0.5,
-  "connection": 1.0,
-  "abstract_states": 406
+  "cell": 0.5152354570637119,
+  "entity": 0.125,
+  "connection": 0.6666666666666666,
+  "abstract_states": 268
  },
  "findings": [
   {
    "id": "GEN53-soft-01",
    "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.56,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
+   "kind": "teleport_loop",
+   "severity": 0.83,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
    "position": [
-    1556.9831511155264,
-    986.458174023361,
-    -54.44378698224852
+    656.0,
+    656.0,
+    30.0
    ],
-   "room": "r32",
-   "cluster_size": 1,
-   "first_seen_step": 876240,
+   "room": "r11",
+   "cluster_size": 4,
+   "first_seen_step": 865304,
    "repro": {
     "demo": "demos/GEN53-soft-01.lmp",
+    "save": null,
+    "episode": 262,
+    "env_seed": 1001,
+    "tic_range": [
+     1434,
+     1510
+    ],
+    "steps": 377,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 262,
+    "hops": 4,
+    "sectors": [
+     3,
+     4
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r11 near (656, 656)."
+  },
+  {
+   "id": "GEN53-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.79,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    432.0,
+    1104.0,
+    0.0
+   ],
+   "room": "r12",
+   "cluster_size": 2,
+   "first_seen_step": 1550886,
+   "repro": {
+    "demo": "demos/GEN53-soft-02.lmp",
+    "save": null,
+    "episode": 271,
+    "env_seed": 1000,
+    "tic_range": [
+     3106,
+     3182
+    ],
+    "steps": 795,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 271,
+    "hops": 4,
+    "sectors": [
+     4,
+     3
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r12 near (432, 1104)."
+  },
+  {
+   "id": "GEN53-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.72,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    138.70599365234375,
+    1240.8164978027344,
+    0.0
+   ],
+   "room": "r02",
+   "cluster_size": 1,
+   "first_seen_step": 868550,
+   "repro": {
+    "demo": "demos/GEN53-oob-01.lmp",
     "save": null,
     "episode": 160,
     "env_seed": 1000,
     "tic_range": [
-     2526,
-     14014
+     13082,
+     13110
     ],
-    "steps": 3503
+    "steps": 3277,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 160,
-    "sector": 7,
-    "rooms": [
-     "r32"
+    "exit_point": [
+     138.70599365234375,
+     1240.8164978027344
     ],
-    "episodes_confined_here": 1
+    "depth_beyond_mu": 29.6
    },
-   "summary": "The player ended episodes stranded in r32: every way out was tried and failed."
+   "summary": "The player left the level in r02 near (139, 1241) and travelled 30 mu into undefined space."
   }
  ],
- "coverage_gaps": [],
+ "coverage_gaps": [
+  {
+   "room": "r00",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r22",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r32",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  }
+ ],
  "map_lump": "MAP22",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 7,
  "temperature": 1.0
 }

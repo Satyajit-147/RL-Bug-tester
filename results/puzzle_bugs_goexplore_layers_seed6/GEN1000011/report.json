@@ -1,0 +1,98 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed6",
+ "map": "GEN1000011",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1056.7,
+ "coverage": {
+  "cell": 1.0,
+  "entity": 0.875,
+  "connection": 1.0,
+  "abstract_states": 434
+ },
+ "findings": [
+  {
+   "id": "GEN1000011-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1360.0002746582031,
+    1489.1943054199219,
+    35.0
+   ],
+   "room": "r33",
+   "cluster_size": 30,
+   "first_seen_step": 167344,
+   "repro": {
+    "demo": "demos/GEN1000011-oob-01.lmp",
+    "save": null,
+    "episode": 85,
+    "env_seed": 6002,
+    "tic_range": [
+     1266,
+     1326
+    ],
+    "steps": 331,
+    "replayed_from_tic": 978
+   },
+   "evidence": {
+    "episode": 85,
+    "exit_point": [
+     1360.0002746582031,
+     1489.1943054199219
+    ],
+    "depth_beyond_mu": 59.2
+   },
+   "summary": "The player left the level in r33 near (1360, 1489) and travelled 59 mu into undefined space."
+  },
+  {
+   "id": "GEN1000011-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.52,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    721.5651397705078,
+    505.2433776855469,
+    0.0
+   ],
+   "room": "r11",
+   "cluster_size": 4,
+   "first_seen_step": 1373208,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 648,
+    "env_seed": 6003,
+    "tic_range": [
+     3928,
+     3928
+    ],
+    "steps": 982,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 648,
+    "health": 200.0,
+    "ammo": 34.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r11 near (722, 505)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP12",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 34,
+ "temperature": 1.0
+}

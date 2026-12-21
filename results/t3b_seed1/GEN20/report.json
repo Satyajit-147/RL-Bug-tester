@@ -6,25 +6,90 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.5365853658536586,
-  "entity": 0.0,
-  "connection": 0.6,
-  "abstract_states": 220
+  "cell": 0.6536585365853659,
+  "entity": 0.2,
+  "connection": 0.8,
+  "abstract_states": 432
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN20-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.79,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1328.0,
+    1616.0,
+    0.0
+   ],
+   "room": "r33",
+   "cluster_size": 2,
+   "first_seen_step": 1077152,
+   "repro": {
+    "demo": "demos/GEN20-soft-01.lmp",
+    "save": null,
+    "episode": 199,
+    "env_seed": 1001,
+    "tic_range": [
+     582,
+     702
+    ],
+    "steps": 175,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 199,
+    "hops": 4,
+    "sectors": [
+     8,
+     6
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r33 near (1328, 1616)."
+  },
+  {
+   "id": "GEN20-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.77,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1104.0,
+    1328.0,
+    0.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 1930052,
+   "repro": {
+    "demo": "demos/GEN20-soft-02.lmp",
+    "save": null,
+    "episode": 330,
+    "env_seed": 1001,
+    "tic_range": [
+     10998,
+     11098
+    ],
+    "steps": 2774,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 330,
+    "hops": 4,
+    "sectors": [
+     6,
+     8
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r23 near (1104, 1328)."
+  }
+ ],
  "coverage_gaps": [
-  {
-   "room": "r11",
-   "cells_unvisited": 48,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 40,
-   "portals_attempted": 0
-  },
   {
    "room": "r21",
    "cells_unvisited": 36,
@@ -38,6 +103,6 @@
  ],
  "map_lump": "MAP21",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 3,
  "temperature": 1.0
 }

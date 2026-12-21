@@ -1,0 +1,137 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000009",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 1.0,
+  "entity": 1.0,
+  "connection": 1.0,
+  "abstract_states": 547
+ },
+ "findings": [
+  {
+   "id": "GEN1000009-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.64,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1273.1012725830078,
+    1163.011962890625,
+    0.0
+   ],
+   "room": "r32",
+   "cluster_size": 13,
+   "first_seen_step": 244492,
+   "repro": {
+    "demo": "demos/GEN1000009-inv-01.lmp",
+    "save": null,
+    "episode": 117,
+    "env_seed": 3,
+    "tic_range": [
+     946,
+     946
+    ],
+    "steps": 236,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 117,
+    "health": 200.0,
+    "ammo": 42.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r32 near (1273, 1163)."
+  },
+  {
+   "id": "GEN1000009-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1206.2714080810547,
+    1588.0551452636719,
+    -64.0
+   ],
+   "room": "r33",
+   "cluster_size": 23,
+   "first_seen_step": 32172,
+   "repro": {
+    "demo": "demos/GEN1000009-stuck-01.lmp",
+    "save": null,
+    "episode": 1457,
+    "env_seed": 0,
+    "tic_range": [
+     262,
+     262
+    ],
+    "steps": 65,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 1457,
+    "sector": 7,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r33"
+    ]
+   },
+   "summary": "The player fell into a pit in r33 near (1206, 1588): its floor is 64 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000009-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.42,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1351.2786560058594,
+    1459.4090576171875,
+    -64.0
+   ],
+   "room": "r33",
+   "cluster_size": 4,
+   "first_seen_step": 1069192,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 635,
+    "env_seed": 3,
+    "tic_range": [
+     1040,
+     1040
+    ],
+    "steps": 260,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 635,
+    "sector": 7,
+    "floor": -64.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r33"
+    ]
+   },
+   "summary": "The player fell into a pit in r33 near (1351, 1459): its floor is 64 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP10",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 40,
+ "temperature": 1.0
+}

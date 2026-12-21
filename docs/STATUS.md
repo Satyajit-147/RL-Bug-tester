@@ -63,13 +63,14 @@ the hand-made MAP01-MAP06 (MAP01 has no bugs). About 100k steps per map; 66 plan
 |---|---|---|---|---|---|---|
 | T1 Random | 65 | 1 | 98% | 51 / 66 | 77% | 69% |
 | T2 Scripted (rerun after the D62 fix) | 62 | 0 | 100% | 48 / 66 | 73% | 68% |
-| T4 Go-Explore + patience, 7 hand-made maps only | 15 | 1* | 93% | 10 / 11 | 91% | 90% |
+| T4 Go-Explore + patience | 102 | 8* | 92% | **55 / 66** | **83%** | **87%** |
 
-\* The one counted false alarm (MAP06) is the planted one-way lift itself, reported at its
-exact place by the *unreachable* family ("the lift fails from the pit, 9 failed presses")
-instead of the expected *softlock* family; the scoring rule counts the family strictly.
-Go-Explore + patience on the 32 generated maps was still running on Kaggle at the time of
-writing (`configs/unseen_goexplore_patience_gen.yaml`).
+\* Every counted false alarm sits at a real bug (D63). 6 are a planted one-way lift
+reported at its exact place by the *unreachable* family ("the lift fails from the pit, 9
+failed presses") instead of the expected *softlock* family, and 2 are *unreachable* reports
+160 and 256 mu from a trap pit; the scoring rule counts the family strictly. Counting
+*unreachable* for a one-way lift would give 58 / 66 at 98% precision. Go-Explore on the
+generated maps alone: 45 / 55; on the 7 hand-made maps: 10 / 11.
 
 By type (random / scripted): trap pits 11/12 and 11/12, broken locks 11/11 and 11/11,
 teleport loops 9/10 and 8/10, one-way lifts 6/7 and 5/7, bad pickups 6/8 and 5/8, leaky
@@ -84,23 +85,23 @@ unexplained.
 ### Bug finding on puzzle levels (D60)
 
 The 18 switch-door maps of the puzzle benchmark, bugged builds (36 planted bugs), 100k
-steps per map; random and Go-Explore 10 seeds (D61), the others 2:
+steps per map, 10 seeds each (D61, D63):
 
 | Tester | Seeds | Bugs found | Coverage | vs random |
 |---|---|---|---|---|
 | T1 Random | 10 | 25.9 / 36 (72%) | 61.3% | |
-| T2 Scripted | 2 | 24.5 / 36 (68%) | 61.2% | same, p = 0.53 |
+| T2 Scripted | 10 | 24.9 / 36 (69%) | 62.0% | same, p = 0.64 |
 | T4 Go-Explore + patience | 10 | 27.7 / 36 (77%) | 74.6% | same, p = 0.18 |
-| T4 + layer novelty | 2 | 27.0 / 36 (75%) | 74.0% | same, p = 0.56 |
+| T4 + layer novelty | 10 | 27.7 / 36 (77%) | 75.5% | same, p = 0.20 |
 
 Go-Explore reaches 13 points more of each level but finds about the same bugs: random play
 already reaches most of them at this budget. The one type it finds more of is bad pickups
 (37 vs 21 of 50, each of the 5 bugs at least as often), items in corners. Dead switches:
-random 34/70, Go-Explore 28/70, scripted 2/14. **No report from any tester was away from a
+random 34/70, Go-Explore 28/70, scripted 7/70. **No report from any tester was away from a
 planted bug**; strict scoring counts 22 Go-Explore reports as false alarms because they
 name a real one-way lift or trap pit under another detector family (same as E6's MAP06
 case). Scripted first came out at 17 bugs and 40% coverage: it was playing blind, with a
-wrong depth image after every map switch (D62, fixed); the rerun finds 24.5.
+wrong depth image after every map switch (D62, fixed); with the fix it finds 24.9.
 
 ### Bug detectors (precision)
 
@@ -114,12 +115,11 @@ wrong depth image after every map switch (D62, fixed); the rerun finds 24.5.
 
 ### The trained curriculum agent (T3b on 71 maps, 2M steps, 2 seeds)
 
-Precision **100%** (21 and 30 reports, all real). Recall **17% and 24%** of 119 planted bugs.
-By type: trap pits 7-9/22, one-way lifts 4-7/16, bad pickups 4/16, leaky walls 2-3/12,
-teleport loops 1-5/23, broken locks 1/11, dead switches 0/19. It never reaches a level's
-goal: reaching the bugs, not judging them, is the bottleneck. Caveat (D62): it was
-trained before the map-switch fix, and 27% of its training steps (33% after 1.2M) saw a
-wrong depth image; a retrained agent may do better. Not rerun yet.
+Retrained after the D62 fix (D63); the first agent had seen a wrong depth image on 27%
+of its training steps. Precision **100%** (27 and 42 reports, all real). Recall **23% and
+32%** of 119 planted bugs (17% and 24% before the fix), coverage 44% and 52%. It still
+hardly ever reaches a level's goal (0 and 3 goals in the last ~240 training episodes):
+reaching the bugs, not judging them, is the bottleneck.
 
 ### Go-Explore + PPO, Option A: the trained agent as the explorer (D59)
 
@@ -145,6 +145,12 @@ run than random play (62 cells vs 40) but takes the *same route* every time (new
 per run equal, ~15), and opens a door in 6% of runs against 51%. Go-Explore needs
 restarts that spread out and doors that open. A frozen agent cannot add skills it does
 not have; Option B (training PPO from archive restarts) is what would.
+
+**Rerun with the retrained agent (D63)**, against plain Go-Explore at 10 seeds (63.6%):
+alone **48.7%** (worse on 17 of 18 maps, p < 0.001), half the restarts 61.8% (worse on 13
+of 18, p = 0.10). One of the two retrained agents now presses switches (a door opened in
+36% of runs, 3% before), but both still add fewer new cells per run than random play. The
+negative result holds.
 
 ### Why M7 failed (D44, D45)
 
@@ -276,10 +282,9 @@ exit works, but whether that report was real was not checked.
 | **E5 absolute-position ablation** (E3, E4, the other E5 ablations, E7 and calibration are done, above) | an observation change plus PPO retraining on GPU, 3 seeds: ~6 GPU hours |
 | **E6** on unseen maps | ✅ done for T1, T2 and T4 + patience (above); the trained PPO agent was not evaluated there |
 | More seeds for E3-E5 | 5 seeds per variant now (D61), still no significant differences; 10 would need ~2.5× the runs |
-| More seeds for scripted, layer novelty on the bugged maps, and Option A (D59) | still 2 seeds each; random and Go-Explore have 10 (D61) |
+| More seeds for Option A (D59) | 2 seeds (one per trained agent); the other puzzle-map testers have 10 (D61, D63) |
 | **PPO in the demo app** | CPU PyTorch locally + a checkpoint from the Kaggle outputs |
 | Higher recall from PPO | research: the agent must reach more of each level |
-| **Retrain the curriculum PPO agent** (T3b) with the D62 fix: about a third of its late training saw a wrong depth image | ~2 GPU sessions (2 seeds, 2M steps); then rerun D59 and `check_explorer.py` |
 | **Learned Fixer** (F2-F6 in [FIXER_PLAN.md](FIXER_PLAN.md)) | the loop runs with a non-learned Fixer; an LLM Fixer (Qwen + GRPO, rewarded by QA's re-test) and the Planter that makes the loop co-evolve are designed, not built |
 | **LLM co-evolution, full run** (repo `Sanjayazhagan/game-qa-coevolution`) | Phase 2 trained twice: the GRPO planner barely beats untrained Qwen (scale run: 69% vs 63% of the oracle on training levels, 63% vs 76% on unseen ones). Phase 3 co-evolution ran once as a 1-round check (Mistake Book 3, QA findings 0); the 8-round run crashed on a checkpoint bug, since fixed, and was not rerun (~3.5 GPU hours) |
 

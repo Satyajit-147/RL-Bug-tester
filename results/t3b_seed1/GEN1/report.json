@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.6887417218543046,
-  "entity": 0.42857142857142855,
-  "connection": 1.0,
-  "abstract_states": 216
+  "cell": 0.5629139072847682,
+  "entity": 0.5714285714285714,
+  "connection": 0.8333333333333334,
+  "abstract_states": 180
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    360.0401153564453,
-    1460.0650787353516,
+    372.5101623535156,
+    1479.9788055419922,
     0.0
    ],
    "room": "r03",
    "cluster_size": 3,
-   "first_seen_step": 298594,
+   "first_seen_step": 297562,
    "repro": {
     "demo": "demos/GEN1-stuck-01.lmp",
     "save": null,
-    "episode": 150,
+    "episode": 105,
     "env_seed": 1001,
     "tic_range": [
-     1126,
-     1126
+     438,
+     438
     ],
-    "steps": 281
+    "steps": 109,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 150,
+    "episode": 105,
     "sector": 0,
     "floor": -64.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,10 +50,16 @@
      "r03"
     ]
    },
-   "summary": "The player fell into a pit in r03 near (360, 1460): its floor is 64 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r03 near (373, 1480): its floor is 64 mu below every way out and nothing lifts them back."
   }
  ],
- "coverage_gaps": [],
+ "coverage_gaps": [
+  {
+   "room": "r31",
+   "cells_unvisited": 36,
+   "portals_attempted": 0
+  }
+ ],
  "map_lump": "MAP02",
  "wad": "qa_scenarios_buggy.wad",
  "raw_findings": 3,

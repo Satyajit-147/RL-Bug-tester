@@ -6,38 +6,61 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.23529411764705882,
-  "entity": 0.3333333333333333,
-  "connection": 0.0,
-  "abstract_states": 56
+  "cell": 0.5966386554621849,
+  "entity": 0.2222222222222222,
+  "connection": 0.5714285714285714,
+  "abstract_states": 164
  },
- "findings": [],
- "coverage_gaps": [
+ "findings": [
   {
-   "room": "r02",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r03",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
+   "id": "GEN28-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.56,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    784.0,
+    944.0,
+    0.0
+   ],
    "room": "r12",
-   "cells_unvisited": 56,
-   "portals_attempted": 0
-  },
+   "cluster_size": 1,
+   "first_seen_step": 1855758,
+   "repro": {
+    "demo": "demos/GEN28-soft-01.lmp",
+    "save": null,
+    "episode": 310,
+    "env_seed": 0,
+    "tic_range": [
+     1142,
+     1202
+    ],
+    "steps": 300,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 310,
+    "hops": 4,
+    "sectors": [
+     2,
+     0
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r12 near (784, 944)."
+  }
+ ],
+ "coverage_gaps": [
   {
    "room": "r23",
    "cells_unvisited": 42,
-   "portals_attempted": 2
+   "portals_attempted": 0
   }
  ],
  "map_lump": "MAP29",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 1,
  "temperature": 1.0
 }

@@ -1,0 +1,60 @@
+{
+ "run_id": "unseen_goexplore_patience_seed0",
+ "map": "GEN1000025",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 3200000,
+ "wall_clock_s": 1772.3,
+ "coverage": {
+  "cell": 0.9315476190476191,
+  "entity": 0.0,
+  "connection": 1.0,
+  "abstract_states": 417
+ },
+ "findings": [
+  {
+   "id": "GEN1000025-soft-01",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.58,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    112.0,
+    272.0,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 2,
+   "first_seen_step": 2561284,
+   "repro": {
+    "demo": "demos/GEN1000025-soft-01.lmp",
+    "save": null,
+    "episode": 1479,
+    "env_seed": 0,
+    "tic_range": [
+     6008,
+     6068
+    ],
+    "steps": 1517,
+    "replayed_from_tic": 5086
+   },
+   "evidence": {
+    "episode": 1479,
+    "hops": 4,
+    "sectors": [
+     0,
+     2
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r00 near (112, 272)."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP26",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 2,
+ "temperature": 1.0
+}

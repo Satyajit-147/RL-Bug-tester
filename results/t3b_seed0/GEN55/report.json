@@ -6,14 +6,93 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.26706231454005935,
-  "entity": 0.3333333333333333,
-  "connection": 0.2,
-  "abstract_states": 285
+  "cell": 0.6498516320474778,
+  "entity": 0.6666666666666666,
+  "connection": 0.6,
+  "abstract_states": 446
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN55-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    567.493949863783,
+    1373.7092868692928,
+    -59.373056994818654
+   ],
+   "room": "r13",
+   "cluster_size": 1,
+   "first_seen_step": 330758,
+   "repro": {
+    "demo": "demos/GEN55-soft-01.lmp",
+    "save": null,
+    "episode": 58,
+    "env_seed": 1,
+    "tic_range": [
+     6506,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 58,
+    "sector": 1,
+    "rooms": [
+     "r13"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r13: every way out was tried and failed."
+  },
+  {
+   "id": "GEN55-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.48,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    993.054443359375,
+    930.3472290039062,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 2,
+   "first_seen_step": 325552,
+   "repro": {
+    "demo": "demos/GEN55-inv-01.lmp",
+    "save": null,
+    "episode": 58,
+    "env_seed": 1,
+    "tic_range": [
+     5358,
+     5358
+    ],
+    "steps": 1339,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 58,
+    "health": 200.0,
+    "ammo": 4.0,
+    "keys": [
+     "key_blue",
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r22 near (993, 930)."
+  }
+ ],
  "coverage_gaps": [
   {
    "room": "r10",
@@ -21,33 +100,13 @@
    "portals_attempted": 0
   },
   {
-   "room": "r13",
-   "cells_unvisited": 49,
-   "portals_attempted": 0
-  },
-  {
    "room": "r20",
    "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r22",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r23",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r30",
-   "cells_unvisited": 35,
    "portals_attempted": 0
   }
  ],
  "map_lump": "MAP24",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 3,
  "temperature": 1.0
 }

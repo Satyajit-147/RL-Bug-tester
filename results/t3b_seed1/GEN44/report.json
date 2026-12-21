@@ -6,42 +6,43 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.5949367088607594,
-  "entity": 0.4,
-  "connection": 0.7142857142857143,
-  "abstract_states": 141
+  "cell": 0.7932489451476793,
+  "entity": 0.6,
+  "connection": 1.0,
+  "abstract_states": 188
  },
  "findings": [
   {
    "id": "GEN44-soft-01",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.77,
+   "severity": 0.79,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
     784.0,
     560.0,
-    0.0
+    30.0
    ],
    "room": "r11",
-   "cluster_size": 1,
-   "first_seen_step": 897916,
+   "cluster_size": 2,
+   "first_seen_step": 433424,
    "repro": {
     "demo": "demos/GEN44-soft-01.lmp",
     "save": null,
-    "episode": 165,
-    "env_seed": 1000,
+    "episode": 79,
+    "env_seed": 1001,
     "tic_range": [
-     1294,
-     1370
+     5526,
+     5610
     ],
-    "steps": 342
+    "steps": 1402,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 165,
+    "episode": 79,
     "hops": 4,
     "sectors": [
      2,
@@ -51,15 +52,9 @@
    "summary": "The player bounced between teleports 4 times in r11 near (784, 560)."
   }
  ],
- "coverage_gaps": [
-  {
-   "room": "r10",
-   "cells_unvisited": 42,
-   "portals_attempted": 0
-  }
- ],
+ "coverage_gaps": [],
  "map_lump": "MAP13",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 2,
  "temperature": 1.0
 }

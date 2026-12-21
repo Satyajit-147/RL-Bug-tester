@@ -1,0 +1,60 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed9",
+ "map": "GEN1000004",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1063.9,
+ "coverage": {
+  "cell": 0.9224806201550387,
+  "entity": 0.625,
+  "connection": 1.0,
+  "abstract_states": 714
+ },
+ "findings": [
+  {
+   "id": "GEN1000004-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.69,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    496.0233917236328,
+    -23.970794677734375,
+    0.0
+   ],
+   "room": "r10",
+   "cluster_size": 62,
+   "first_seen_step": 2948,
+   "repro": {
+    "demo": "demos/GEN1000004-oob-01.lmp",
+    "save": null,
+    "episode": 564,
+    "env_seed": 9001,
+    "tic_range": [
+     132,
+     150
+    ],
+    "steps": 37,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 564,
+    "exit_point": [
+     496.0233917236328,
+     -23.970794677734375
+    ],
+    "depth_beyond_mu": 29.9
+   },
+   "summary": "The player left the level in r10 near (496, -24) and travelled 30 mu into undefined space."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP05",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 62,
+ "temperature": 1.0
+}

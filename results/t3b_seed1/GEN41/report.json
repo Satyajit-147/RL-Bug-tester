@@ -6,19 +6,19 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.4260204081632653,
-  "entity": 0.375,
-  "connection": 0.5555555555555556,
-  "abstract_states": 246
+  "cell": 0.6173469387755102,
+  "entity": 0.5,
+  "connection": 0.7777777777777778,
+  "abstract_states": 435
  },
  "findings": [
   {
    "id": "GEN41-soft-01",
    "oracle": "softlock",
    "kind": "teleport_loop",
-   "severity": 0.77,
+   "severity": 0.85,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
@@ -27,21 +27,22 @@
     0.0
    ],
    "room": "r31",
-   "cluster_size": 1,
-   "first_seen_step": 978760,
+   "cluster_size": 5,
+   "first_seen_step": 686048,
    "repro": {
     "demo": "demos/GEN41-soft-01.lmp",
     "save": null,
-    "episode": 179,
+    "episode": 246,
     "env_seed": 1000,
     "tic_range": [
-     814,
-     878
+     3870,
+     3954
     ],
-    "steps": 219
+    "steps": 988,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 179,
+    "episode": 246,
     "hops": 4,
     "sectors": [
      5,
@@ -58,23 +59,13 @@
    "portals_attempted": 0
   },
   {
-   "room": "r20",
-   "cells_unvisited": 64,
-   "portals_attempted": 0
-  },
-  {
    "room": "r23",
    "cells_unvisited": 48,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r30",
-   "cells_unvisited": 56,
    "portals_attempted": 0
   }
  ],
  "map_lump": "MAP10",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 5,
  "temperature": 1.0
 }

@@ -6,14 +6,55 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.4973958333333333,
-  "entity": 0.2,
-  "connection": 0.4,
-  "abstract_states": 317
+  "cell": 0.4921875,
+  "entity": 0.5,
+  "connection": 0.6,
+  "abstract_states": 315
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN2-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.48,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    986.8027801513672,
+    128.0204315185547,
+    0.0
+   ],
+   "room": "r20",
+   "cluster_size": 2,
+   "first_seen_step": 1610448,
+   "repro": {
+    "demo": "demos/GEN2-inv-01.lmp",
+    "save": null,
+    "episode": 317,
+    "env_seed": 1,
+    "tic_range": [
+     12398,
+     12398
+    ],
+    "steps": 3099,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 317,
+    "health": 100.0,
+    "ammo": 0.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r10_r20"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r20 near (987, 128)."
+  }
+ ],
  "coverage_gaps": [
   {
    "room": "r00",
@@ -26,23 +67,13 @@
    "portals_attempted": 0
   },
   {
-   "room": "r20",
-   "cells_unvisited": 25,
-   "portals_attempted": 0
-  },
-  {
    "room": "r21",
    "cells_unvisited": 35,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r30",
-   "cells_unvisited": 40,
    "portals_attempted": 0
   }
  ],
  "map_lump": "MAP03",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 2,
  "temperature": 1.0
 }

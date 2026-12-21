@@ -1,0 +1,106 @@
+{
+ "run_id": "puzzle_bugs_scripted_seed5",
+ "map": "GEN1000020",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1081.9,
+ "coverage": {
+  "cell": 0.8611111111111112,
+  "entity": 0.8,
+  "connection": 0.8571428571428571,
+  "abstract_states": 685
+ },
+ "findings": [
+  {
+   "id": "GEN1000020-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.74,
+   "confidence_raw": 0.95,
+   "confidence_calibrated": 0.95,
+   "position": [
+    1140.9193248243662,
+    999.2345636318709,
+    -63.26146960089519
+   ],
+   "room": "r22",
+   "cluster_size": 32,
+   "first_seen_step": 14000,
+   "repro": {
+    "demo": "demos/GEN1000020-soft-01.lmp",
+    "save": null,
+    "episode": 128,
+    "env_seed": 5001,
+    "tic_range": [
+     3294,
+     14014
+    ],
+    "steps": 3503,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 128,
+    "sector": 4,
+    "rooms": [
+     "r22"
+    ],
+    "episodes_confined_here": 2
+   },
+   "summary": "The player ended episodes stranded in r22: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000020-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.71,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    876.0013732910156,
+    1457.1892547607422,
+    0.0
+   ],
+   "room": "r13",
+   "cluster_size": 3,
+   "first_seen_step": 226736,
+   "repro": {
+    "demo": "demos/GEN1000020-inv-01.lmp",
+    "save": null,
+    "episode": 141,
+    "env_seed": 5000,
+    "tic_range": [
+     1918,
+     1918
+    ],
+    "steps": 479,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 141,
+    "health": 100.0,
+    "ammo": 68.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r23_r13"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r13 near (876, 1457)."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r32",
+   "cells_unvisited": 42,
+   "portals_attempted": 5
+  }
+ ],
+ "map_lump": "MAP21",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 35,
+ "temperature": 1.0
+}

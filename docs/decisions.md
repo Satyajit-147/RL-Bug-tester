@@ -1260,7 +1260,44 @@ Pinning ViZDoom was the plan, but the version is not the cause.
   switches stay inside the corpus WAD. Its blind episodes did not reach goals less often
   (5.2% vs 1.3% after 1.2M, but on easier maps), so the effect on the agent is unknown.
   D59's negative result for it as Go-Explore's explorer stands for this agent, not for a
-  retrained one. Retraining is pending.
+  retrained one. Retrained in D63.
+
+### D63. After the D62 fix: retrained T3b, 10 seeds everywhere, E6 Go-Explore (2026-12-20)
+
+- **T3b retrained** (Kaggle kernel `rl-qa-tester-t3b-retrain`: same config, seeds 0 and
+  1, 2M steps, 2.85 h). Same 71 evaluation maps and answer keys as before. Recall 17% →
+  23% (seed 0) and 24% → 32% (seed 1), still 0 false alarms; coverage about the same
+  (44.3% and 51.6%). It still rarely reaches a goal in training: after 1.2M steps, 0 and 3
+  goals in about 240 episodes per seed (6 before). `results/t3b_seed{0,1}` now hold the
+  retrained runs.
+- **Scripted (T2) on the bugged puzzle maps, 10 seeds** (seeds 2-9 on Kaggle with the
+  fix): 24.9 of 36 bugs on average (24-26), coverage 62.0%. Level with random play (25.9,
+  p = 0.64). Seeds 5-9 take their answer keys from seed 2: the download stopped short of
+  their `runs/` folders, and every seed builds identical keys (checked on seeds 2-4 and
+  against seed 0).
+- **Layer novelty on the bugged puzzle maps, 10 seeds:** 27.7 of 36 bugs, the same as
+  Go-Explore without it (27.7), coverage 75.5% vs 74.6%. It helps coverage on the
+  bug-free builds (D61) but not bug finding.
+- **E6: Go-Explore + patience on all 39 unseen maps** (the first kernel crashed before
+  the D56/D58 fixes; rerun `rl-qa-tester-unseen-goexplore-v2`, seed 0). 55 of 66 bugs
+  (random 51, scripted 48), coverage 87.0% (69.2%, 68.2%), 8 false alarms in 102 reports
+  (precision 92%). Generated maps 45 of 55, hand-made 10 of 11. All 8 false alarms sit at
+  real bugs: 6 are `unreachable` reports exactly on a one-way lift, whose key expects
+  `softlock` (so Go-Explore finds only 3 of 7 lifts by the key), and 2 are `unreachable`
+  reports 160 and 256 mu from a trap pit. The matching rule is left as it is; counting
+  `unreachable` for a one-way lift would give 58 of 66 at 98% precision.
+- **D59 rerun with the retrained agent** (`configs/puzzle_goexplore_ppo_retrained*.yaml`,
+  Kaggle kernels `rl-qa-tester-d59-retrained-{full,half}`; seed s uses the seed-s agent).
+  The negative result holds. Alone it explores 48.7% (seeds 43.0% and 54.3%; the old agent
+  46.0%), worse than plain Go-Explore (63.6%, 10 seeds) on 17 of 18 maps, two-sided
+  p < 0.001. On half the restarts, 61.8% (61.7% and 62.0%; old 64.1%), worse on 13 of 18,
+  p = 0.10. `scripts/check_explorer.py` (`results/check_explorer_retrained_seed{0,1}.json`)
+  shows why, on one Go-Explore horizon from each puzzle map's start: the retrained agents
+  add fewer new cells per run than random play (10.3 and 12.5 vs 14.3 and 15.6). Seed 1
+  learned to use switches, which the first agents had not (USE pressed with something
+  usable ahead 19% of the time vs 3% before; a door opened in 36% of runs vs 3%), but
+  random play still opens one in about half its runs. Seed 0 did not (4%, 5%). Fixing the
+  depth image helped the agent judge more bugs; it did not make it a good explorer.
 
 ## Open issues found in PLAN.md
 

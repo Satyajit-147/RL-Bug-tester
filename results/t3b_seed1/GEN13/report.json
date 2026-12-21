@@ -6,49 +6,87 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.5255813953488372,
+  "cell": 0.43953488372093025,
   "entity": 0.3333333333333333,
   "connection": 0.5,
-  "abstract_states": 289
+  "abstract_states": 300
  },
  "findings": [
   {
    "id": "GEN13-soft-01",
    "oracle": "softlock",
-   "kind": "confined",
-   "severity": 0.56,
-   "confidence_raw": 0.8,
-   "confidence_calibrated": 0.8,
+   "kind": "teleport_loop",
+   "severity": 0.79,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
    "position": [
-    1213.2652388847732,
-    632.2227772288998,
-    -60.87849610270518
+    1520.0,
+    1232.0,
+    0.0
    ],
-   "room": "r21",
-   "cluster_size": 1,
-   "first_seen_step": 1044578,
+   "room": "r32",
+   "cluster_size": 2,
+   "first_seen_step": 1035882,
    "repro": {
     "demo": "demos/GEN13-soft-01.lmp",
     "save": null,
     "episode": 192,
     "env_seed": 1001,
     "tic_range": [
-     7046,
-     15764
+     346,
+     414
     ],
-    "steps": 3941
+    "steps": 103,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 192,
-    "sector": 3,
-    "rooms": [
-     "r21"
-    ],
-    "episodes_confined_here": 1
+    "hops": 4,
+    "sectors": [
+     7,
+     4
+    ]
    },
-   "summary": "The player ended episodes stranded in r21: every way out was tried and failed."
+   "summary": "The player bounced between teleports 4 times in r32 near (1520, 1232)."
+  },
+  {
+   "id": "GEN13-soft-02",
+   "oracle": "softlock",
+   "kind": "teleport_loop",
+   "severity": 0.56,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    1296.0,
+    1232.0,
+    0.0
+   ],
+   "room": "r22",
+   "cluster_size": 1,
+   "first_seen_step": 1911302,
+   "repro": {
+    "demo": "demos/GEN13-soft-02.lmp",
+    "save": null,
+    "episode": 327,
+    "env_seed": 1000,
+    "tic_range": [
+     3338,
+     3426
+    ],
+    "steps": 856,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 327,
+    "hops": 4,
+    "sectors": [
+     4,
+     7
+    ]
+   },
+   "summary": "The player bounced between teleports 4 times in r22 near (1296, 1232)."
   }
  ],
  "coverage_gaps": [
@@ -68,6 +106,11 @@
    "portals_attempted": 0
   },
   {
+   "room": "r21",
+   "cells_unvisited": 56,
+   "portals_attempted": 0
+  },
+  {
    "room": "r30",
    "cells_unvisited": 40,
    "portals_attempted": 0
@@ -75,6 +118,6 @@
  ],
  "map_lump": "MAP14",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 1,
+ "raw_findings": 3,
  "temperature": 1.0
 }

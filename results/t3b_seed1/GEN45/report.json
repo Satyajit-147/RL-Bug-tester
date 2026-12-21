@@ -6,42 +6,80 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.5720823798627003,
-  "entity": 0.2,
-  "connection": 0.6,
-  "abstract_states": 259
+  "cell": 0.7185354691075515,
+  "entity": 0.4,
+  "connection": 0.8,
+  "abstract_states": 517
  },
  "findings": [
+  {
+   "id": "GEN45-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    793.6201152441433,
+    1455.5304816174284,
+    -61.30233868695407
+   ],
+   "room": "r13",
+   "cluster_size": 1,
+   "first_seen_step": 1252728,
+   "repro": {
+    "demo": "demos/GEN45-soft-01.lmp",
+    "save": null,
+    "episode": 227,
+    "env_seed": 1001,
+    "tic_range": [
+     1574,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 227,
+    "sector": 2,
+    "rooms": [
+     "r13"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r13: every way out was tried and failed."
+  },
   {
    "id": "GEN45-stuck-01",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.4,
+   "severity": 0.42,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    941.4111938476562,
-    672.0286560058594,
+    947.2366790771484,
+    680.4577178955078,
     0.0
    ],
    "room": "r11",
-   "cluster_size": 3,
-   "first_seen_step": 475038,
+   "cluster_size": 4,
+   "first_seen_step": 477774,
    "repro": {
     "demo": "demos/GEN45-stuck-01.lmp",
     "save": null,
-    "episode": 89,
+    "episode": 130,
     "env_seed": 1000,
     "tic_range": [
-     1758,
-     1758
+     342,
+     342
     ],
-    "steps": 439
+    "steps": 85,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 89,
+    "episode": 130,
     "sector": 0,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,7 +87,7 @@
      "r11"
     ]
    },
-   "summary": "The player fell into a pit in r11 near (941, 672): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r11 near (947, 680): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
@@ -57,20 +95,10 @@
    "room": "r12",
    "cells_unvisited": 42,
    "portals_attempted": 0
-  },
-  {
-   "room": "r30",
-   "cells_unvisited": 56,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r31",
-   "cells_unvisited": 48,
-   "portals_attempted": 0
   }
  ],
  "map_lump": "MAP14",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 3,
+ "raw_findings": 5,
  "temperature": 1.0
 }

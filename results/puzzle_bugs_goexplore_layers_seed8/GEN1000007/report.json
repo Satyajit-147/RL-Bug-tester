@@ -1,0 +1,267 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed8",
+ "map": "GEN1000007",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1079.0,
+ "coverage": {
+  "cell": 0.5471698113207547,
+  "entity": 0.4,
+  "connection": 0.625,
+  "abstract_states": 378
+ },
+ "findings": [
+  {
+   "id": "GEN1000007-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.9,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    500.0421447753906,
+    -50.08476257324219,
+    0.0
+   ],
+   "room": "r10",
+   "cluster_size": 23,
+   "first_seen_step": 412300,
+   "repro": {
+    "demo": "demos/GEN1000007-oob-01.lmp",
+    "save": null,
+    "episode": 274,
+    "env_seed": 8000,
+    "tic_range": [
+     646,
+     698
+    ],
+    "steps": 174,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 274,
+    "exit_point": [
+     500.0421447753906,
+     -50.08476257324219
+    ],
+    "depth_beyond_mu": 110.6
+   },
+   "summary": "The player left the level in r10 near (500, -50) and travelled 111 mu into undefined space."
+  },
+  {
+   "id": "GEN1000007-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.69,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    456.87168884277344,
+    384.0122833251953,
+    0.0
+   ],
+   "room": "r11",
+   "cluster_size": 2,
+   "first_seen_step": 593896,
+   "repro": {
+    "demo": "demos/GEN1000007-inv-01.lmp",
+    "save": null,
+    "episode": 274,
+    "env_seed": 8000,
+    "tic_range": [
+     2114,
+     2114
+    ],
+    "steps": 528,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 274,
+    "health": 200.0,
+    "ammo": 34.0,
+    "keys": [
+     "key_red"
+    ],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r11 near (457, 384)."
+  },
+  {
+   "id": "GEN1000007-soft-01",
+   "oracle": "softlock",
+   "kind": "confined",
+   "severity": 0.56,
+   "confidence_raw": 0.8,
+   "confidence_calibrated": 0.8,
+   "position": [
+    125.0549983983994,
+    148.34172822189444,
+    -92.35853585358535
+   ],
+   "room": "r00",
+   "cluster_size": 1,
+   "first_seen_step": 573296,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 263,
+    "env_seed": 8000,
+    "tic_range": [
+     2348,
+     15764
+    ],
+    "steps": 3941,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 263,
+    "sector": 0,
+    "rooms": [
+     "r00"
+    ],
+    "episodes_confined_here": 1
+   },
+   "summary": "The player ended episodes stranded in r00: every way out was tried and failed."
+  },
+  {
+   "id": "GEN1000007-stuck-01",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.54,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    299.6445007324219,
+    160.6223602294922,
+    0.0
+   ],
+   "room": "r00",
+   "cluster_size": 19,
+   "first_seen_step": 466860,
+   "repro": {
+    "demo": "demos/GEN1000007-stuck-01.lmp",
+    "save": null,
+    "episode": 713,
+    "env_seed": 8000,
+    "tic_range": [
+     1148,
+     1148
+    ],
+    "steps": 287,
+    "replayed_from_tic": 704
+   },
+   "evidence": {
+    "episode": 713,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (300, 161): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000007-stuck-02",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.42,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    51.85017395019531,
+    50.26976013183594,
+    -96.0
+   ],
+   "room": "r00",
+   "cluster_size": 4,
+   "first_seen_step": 1089964,
+   "repro": {
+    "demo": "demos/GEN1000007-stuck-02.lmp",
+    "save": null,
+    "episode": 555,
+    "env_seed": 8001,
+    "tic_range": [
+     2988,
+     2988
+    ],
+    "steps": 747,
+    "replayed_from_tic": 3126
+   },
+   "evidence": {
+    "episode": 555,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (52, 50): its floor is 96 mu below every way out and nothing lifts them back."
+  },
+  {
+   "id": "GEN1000007-stuck-03",
+   "oracle": "stuck",
+   "kind": "vertical_trap",
+   "severity": 0.36,
+   "confidence_raw": 0.9,
+   "confidence_calibrated": 0.9,
+   "position": [
+    16.010025024414062,
+    280.7666931152344,
+    -96.0
+   ],
+   "room": "r00",
+   "cluster_size": 1,
+   "first_seen_step": 1799716,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 852,
+    "env_seed": 8001,
+    "tic_range": [
+     2964,
+     2964
+    ],
+    "steps": 741,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 852,
+    "sector": 0,
+    "floor": -96.0,
+    "lowest_neighbour_floor": -0.0,
+    "rooms": [
+     "r00"
+    ]
+   },
+   "summary": "The player fell into a pit in r00 near (16, 281): its floor is 96 mu below every way out and nothing lifts them back."
+  }
+ ],
+ "coverage_gaps": [
+  {
+   "room": "r01",
+   "cells_unvisited": 25,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r03",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r13",
+   "cells_unvisited": 30,
+   "portals_attempted": 0
+  }
+ ],
+ "map_lump": "MAP08",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 50,
+ "temperature": 1.0
+}

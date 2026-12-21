@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.9227642276422764,
-  "entity": 0.75,
-  "connection": 1.0,
-  "abstract_states": 453
+  "cell": 0.6829268292682927,
+  "entity": 0.5,
+  "connection": 0.5,
+  "abstract_states": 510
  },
  "findings": [
   {
@@ -22,23 +22,24 @@
    "confidence_raw": 1.0,
    "confidence_calibrated": 1.0,
    "position": [
-    708.5110321044922,
-    277.5618133544922,
+    700.9396209716797,
+    271.04917907714844,
     0.0
    ],
    "room": "armory",
-   "cluster_size": 32,
-   "first_seen_step": 218026,
+   "cluster_size": 39,
+   "first_seen_step": 217238,
    "repro": {
     "demo": "demos/MAP05-inv-01.lmp",
     "save": null,
     "episode": 204,
     "env_seed": 1000,
     "tic_range": [
-     90,
-     90
+     78,
+     78
     ],
-    "steps": 22
+    "steps": 19,
+    "replayed_from_tic": null
    },
    "evidence": {
     "episode": 204,
@@ -49,51 +50,23 @@
     "portals_traversed": [],
     "previous_health": 100.0
    },
-   "summary": "Invariant `health_cap` broke in armory near (709, 278)."
-  },
-  {
-   "id": "MAP05-inv-02",
-   "oracle": "invariant",
-   "kind": "locked_needs_key",
-   "severity": 0.73,
-   "confidence_raw": 1.0,
-   "confidence_calibrated": 1.0,
-   "position": [
-    708.1834869384766,
-    526.4994506835938,
-    0.0
-   ],
-   "room": "vault",
-   "cluster_size": 4,
-   "first_seen_step": 311956,
-   "repro": {
-    "demo": "demos/MAP05-inv-02.lmp",
-    "save": null,
-    "episode": 79,
-    "env_seed": 1000,
-    "tic_range": [
-     782,
-     782
-    ],
-    "steps": 195
-   },
-   "evidence": {
-    "episode": 79,
-    "health": 200.0,
-    "ammo": 33.0,
-    "keys": [],
-    "killcount": 0,
-    "portals_traversed": [
-     "p_armory_vault"
-    ],
-    "previous_health": 200.0
-   },
-   "summary": "Invariant `locked_needs_key` broke in vault near (708, 526)."
+   "summary": "Invariant `health_cap` broke in armory near (701, 271)."
   }
  ],
- "coverage_gaps": [],
+ "coverage_gaps": [
+  {
+   "room": "exitroom",
+   "cells_unvisited": 36,
+   "portals_attempted": 0
+  },
+  {
+   "room": "vault",
+   "cells_unvisited": 42,
+   "portals_attempted": 0
+  }
+ ],
  "map_lump": "MAP05",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 36,
+ "raw_findings": 39,
  "temperature": 1.0
 }

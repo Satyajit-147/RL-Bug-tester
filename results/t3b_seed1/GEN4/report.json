@@ -6,38 +6,62 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9256.6,
+ "wall_clock_s": 9929.7,
  "coverage": {
-  "cell": 0.14186851211072665,
-  "entity": 0.0,
-  "connection": 0.14285714285714285,
-  "abstract_states": 40
+  "cell": 0.42214532871972316,
+  "entity": 0.75,
+  "connection": 0.7142857142857143,
+  "abstract_states": 124
  },
- "findings": [],
+ "findings": [
+  {
+   "id": "GEN4-inv-01",
+   "oracle": "invariant",
+   "kind": "health_cap",
+   "severity": 0.67,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1127.0648651123047,
+    1679.521011352539,
+    0.0
+   ],
+   "room": "r23",
+   "cluster_size": 1,
+   "first_seen_step": 1926718,
+   "repro": {
+    "demo": "demos/GEN4-inv-01.lmp",
+    "save": null,
+    "episode": 330,
+    "env_seed": 1000,
+    "tic_range": [
+     966,
+     966
+    ],
+    "steps": 241,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 330,
+    "health": 200.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `health_cap` broke in r23 near (1127, 1680)."
+  }
+ ],
  "coverage_gaps": [
   {
-   "room": "r02",
-   "cells_unvisited": 56,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r12",
-   "cells_unvisited": 64,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r21",
-   "cells_unvisited": 30,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r22",
-   "cells_unvisited": 48,
+   "room": "r33",
+   "cells_unvisited": 49,
    "portals_attempted": 0
   }
  ],
  "map_lump": "MAP05",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 0,
+ "raw_findings": 1,
  "temperature": 1.0
 }

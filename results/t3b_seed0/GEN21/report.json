@@ -6,21 +6,15 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.7172413793103448,
-  "entity": 0.3333333333333333,
-  "connection": 0.7142857142857143,
-  "abstract_states": 306
+  "cell": 0.6275862068965518,
+  "entity": 0.6666666666666666,
+  "connection": 0.8571428571428571,
+  "abstract_states": 260
  },
  "findings": [],
- "coverage_gaps": [
-  {
-   "room": "r30",
-   "cells_unvisited": 40,
-   "portals_attempted": 0
-  }
- ],
+ "coverage_gaps": [],
  "map_lump": "MAP22",
  "wad": "qa_scenarios_buggy.wad",
  "raw_findings": 0,

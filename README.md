@@ -27,7 +27,7 @@ level, QA re-tests, and a fix is kept only if the bug is gone and nothing else b
 5. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how every part works, module by module.
 6. [CONTRIBUTING.md](CONTRIBUTING.md): how to make changes without breaking anything.
 7. [docs/decisions.md](docs/decisions.md): the log of every deviation from the plan
-   (D1–D62), and why. [docs/PLAN.md](docs/PLAN.md) is the original build specification;
+   (D1–D63), and why. [docs/PLAN.md](docs/PLAN.md) is the original build specification;
    [docs/FIXER_PLAN.md](docs/FIXER_PLAN.md) is the plan for the Fixer.
 
 ## Headline results so far
@@ -36,10 +36,10 @@ level, QA re-tests, and a fix is kept only if the bug is gone and nothing else b
 |---|---|
 | Bug detectors | **0 false alarms** on 104 bug-free maps over 1.76M steps. All 90 recorded bug reports from training replay deterministically (89 of 90 exactly). |
 | Go-Explore on MAP07 (12 rooms, 4 planted bugs) | **92% of the map explored, 3 of 4 bugs found, 0 false alarms, on all 5 seeds**, against 40-64% explored for the other testers (one-sided Mann-Whitney p = 0.004). With *patience*: **4 of 4** on every seed. Milestone M8 passed. |
-| 39 maps no tester was tuned on (66 planted bugs) | Random and scripted testers find **73-77% of planted bugs at 98-100% precision**. Go-Explore + patience on the 7 hand-made maps among them: **10 of 11**. |
+| 39 maps no tester was tuned on (66 planted bugs) | Go-Explore + patience finds **55 of 66 (83%)** and explores 87% of each map; its 8 false alarms all sit at real bugs, under another detector family (precision 92%). Random and scripted testers: **73-77% at 98-100% precision**, about 69% explored. |
 | Fixer loop (non-learned Fixer, 8 generated levels, 16 planted bugs) | **13 of 16 bugs repaired** (engine-verified), every level still finishable. |
-| Trained PPO tester (curriculum, 71 maps) | Precision 100% (51 of 51 reports real), recall 17-24%: it judges well, but doesn't reach most bugs. Trained before the D62 fix: a third of its late training saw a wrong depth image; not retrained yet. |
-| Ablations (E3, E4, E5) and puzzle levels | Best settings: Go-Explore with the default *mixed* restart choice; for PPO, reward balance α from 0.5 to 1 are level at 5 seeds (D61), and α ≤ 0.25 never leaves the first room. Layer novelty on switch-door maps: 63.6% → 65.4% (10 seeds, one-sided p = 0.049); the trained PPO agent as Go-Explore's explorer (D59): 46.0% alone (significantly worse), 64.1% on half the restarts. On the bugged switch-door maps (D60, D61; 10 seeds) Go-Explore explores more than random play (74.6% vs 61.3%) but finds about the same bugs (27.7 vs 25.9 of 36, p = 0.18), more only of bad pickups. No improvement is significant after correction; see [docs/results/ABLATIONS.md](docs/results/ABLATIONS.md). |
+| Trained PPO tester (curriculum, 71 maps) | Precision 100% (69 of 69 reports real), recall 23-32% (17-24% before it was retrained with the D62 fix): it judges well, but doesn't reach most bugs. |
+| Ablations (E3, E4, E5) and puzzle levels | Best settings: Go-Explore with the default *mixed* restart choice; for PPO, reward balance α from 0.5 to 1 are level at 5 seeds (D61), and α ≤ 0.25 never leaves the first room. Layer novelty on switch-door maps: 63.6% → 65.4% (10 seeds, one-sided p = 0.049); the trained PPO agent as Go-Explore's explorer (D59): 46.0% alone (significantly worse), 64.1% on half the restarts; retrained after the D62 fix (D63), 48.7% and 61.8%, the same conclusion. On the bugged switch-door maps (D60, D61; 10 seeds) Go-Explore explores more than random play (74.6% vs 61.3%) but finds about the same bugs (27.7 vs 25.9 of 36, p = 0.18), more only of bad pickups. No improvement is significant after correction; see [docs/results/ABLATIONS.md](docs/results/ABLATIONS.md). |
 | Regression (E7) and calibration | The Bug Book drops **19 of 19** bugs once they are fixed and never confirms one on the fixed build. Detector confidence calibrated: ECE 0.082 → 0.0007. |
 | Curiosity bonus (M7) | Did **not** significantly improve exploration over plain PPO (p = 0.50). An honest negative result, explained in [docs/STATUS.md](docs/STATUS.md). |
 

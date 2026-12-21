@@ -1,0 +1,100 @@
+{
+ "run_id": "puzzle_bugs_goexplore_layers_seed3",
+ "map": "GEN1000002",
+ "wad_sha256": {
+  "qa_scenarios_buggy.wad": "a5acb4979ac643fe3566192469a6e4239822fdf5129088b9740292b86b2cd454"
+ },
+ "git_sha": "unknown",
+ "env_steps": 1800000,
+ "wall_clock_s": 1052.1,
+ "coverage": {
+  "cell": 0.9907834101382489,
+  "entity": 0.8,
+  "connection": 1.0,
+  "abstract_states": 1178
+ },
+ "findings": [
+  {
+   "id": "GEN1000002-inv-01",
+   "oracle": "invariant",
+   "kind": "locked_needs_key",
+   "severity": 0.85,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    1034.8563537597656,
+    233.88882446289062,
+    0.0
+   ],
+   "room": "r20",
+   "cluster_size": 20,
+   "first_seen_step": 716,
+   "repro": {
+    "demo": "demos/GEN1000002-inv-01.lmp",
+    "save": null,
+    "episode": 380,
+    "env_seed": 3000,
+    "tic_range": [
+     120,
+     120
+    ],
+    "steps": 30,
+    "replayed_from_tic": 0
+   },
+   "evidence": {
+    "episode": 380,
+    "health": 100.0,
+    "ammo": 50.0,
+    "keys": [],
+    "killcount": 0,
+    "portals_traversed": [
+     "p_r10_r20"
+    ],
+    "previous_health": 100.0
+   },
+   "summary": "Invariant `locked_needs_key` broke in r20 near (1035, 234)."
+  },
+  {
+   "id": "GEN1000002-oob-01",
+   "oracle": "out_of_bounds",
+   "kind": "outside_level",
+   "severity": 0.65,
+   "confidence_raw": 1.0,
+   "confidence_calibrated": 1.0,
+   "position": [
+    553.1340026855469,
+    643.0742950439453,
+    0.0
+   ],
+   "room": "r01",
+   "cluster_size": 8,
+   "first_seen_step": 583736,
+   "repro": {
+    "demo": null,
+    "save": null,
+    "episode": 757,
+    "env_seed": 3000,
+    "tic_range": [
+     2564,
+     2604
+    ],
+    "steps": 651,
+    "replayed_from_tic": null
+   },
+   "evidence": {
+    "episode": 757,
+    "exit_point": [
+     553.1340026855469,
+     643.0742950439453
+    ],
+    "depth_beyond_mu": 110.6
+   },
+   "summary": "The player left the level in r01 near (553, 643) and travelled 111 mu into undefined space."
+  }
+ ],
+ "coverage_gaps": [],
+ "map_lump": "MAP03",
+ "wad": "qa_scenarios_buggy.wad",
+ "raw_findings": 28,
+ "temperature": 1.0
+}

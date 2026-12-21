@@ -6,12 +6,12 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.5309278350515464,
-  "entity": 0.0,
-  "connection": 0.5555555555555556,
-  "abstract_states": 206
+  "cell": 0.5515463917525774,
+  "entity": 0.16666666666666666,
+  "connection": 0.6666666666666666,
+  "abstract_states": 311
  },
  "findings": [
   {
@@ -22,26 +22,27 @@
    "confidence_raw": 0.8,
    "confidence_calibrated": 0.8,
    "position": [
-    1620.8813838556207,
-    1345.9570001545378,
-    -63.633420063602195
+    1626.242458057707,
+    1286.474240983605,
+    -60.0
    ],
    "room": "r33",
    "cluster_size": 1,
-   "first_seen_step": 894072,
+   "first_seen_step": 570962,
    "repro": {
     "demo": "demos/GEN15-soft-01.lmp",
     "save": null,
-    "episode": 159,
-    "env_seed": 0,
+    "episode": 101,
+    "env_seed": 1,
     "tic_range": [
-     182,
+     190,
      14014
     ],
-    "steps": 3503
+    "steps": 3503,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 159,
+    "episode": 101,
     "sector": 7,
     "rooms": [
      "r33"
@@ -65,11 +66,6 @@
   {
    "room": "r03",
    "cells_unvisited": 48,
-   "portals_attempted": 0
-  },
-  {
-   "room": "r22",
-   "cells_unvisited": 42,
    "portals_attempted": 0
   }
  ],

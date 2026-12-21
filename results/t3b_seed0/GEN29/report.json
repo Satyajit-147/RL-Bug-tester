@@ -6,42 +6,43 @@
  },
  "git_sha": "unknown",
  "env_steps": 2000896,
- "wall_clock_s": 9325.3,
+ "wall_clock_s": 9946.3,
  "coverage": {
-  "cell": 0.3129251700680272,
-  "entity": 0.2,
-  "connection": 0.3,
-  "abstract_states": 92
+  "cell": 0.2585034013605442,
+  "entity": 0.0,
+  "connection": 0.2,
+  "abstract_states": 76
  },
  "findings": [
   {
    "id": "GEN29-stuck-01",
    "oracle": "stuck",
    "kind": "vertical_trap",
-   "severity": 0.42,
+   "severity": 0.4,
    "confidence_raw": 0.9,
    "confidence_calibrated": 0.9,
    "position": [
-    559.9864501953125,
-    1166.1764221191406,
+    483.83335876464844,
+    1160.4096374511719,
     0.0
    ],
    "room": "r13",
-   "cluster_size": 4,
-   "first_seen_step": 1167750,
+   "cluster_size": 3,
+   "first_seen_step": 1164260,
    "repro": {
     "demo": "demos/GEN29-stuck-01.lmp",
     "save": null,
-    "episode": 326,
-    "env_seed": 0,
+    "episode": 234,
+    "env_seed": 1,
     "tic_range": [
-     638,
-     638
+     1578,
+     1578
     ],
-    "steps": 159
+    "steps": 394,
+    "replayed_from_tic": null
    },
    "evidence": {
-    "episode": 326,
+    "episode": 234,
     "sector": 6,
     "floor": -96.0,
     "lowest_neighbour_floor": -0.0,
@@ -49,13 +50,18 @@
      "r13"
     ]
    },
-   "summary": "The player fell into a pit in r13 near (560, 1166): its floor is 96 mu below every way out and nothing lifts them back."
+   "summary": "The player fell into a pit in r13 near (484, 1160): its floor is 96 mu below every way out and nothing lifts them back."
   }
  ],
  "coverage_gaps": [
   {
    "room": "r00",
    "cells_unvisited": 30,
+   "portals_attempted": 0
+  },
+  {
+   "room": "r01",
+   "cells_unvisited": 35,
    "portals_attempted": 0
   },
   {
@@ -81,6 +87,6 @@
  ],
  "map_lump": "MAP30",
  "wad": "qa_scenarios_buggy.wad",
- "raw_findings": 4,
+ "raw_findings": 3,
  "temperature": 1.0
 }
