@@ -57,7 +57,9 @@ EXPERIMENTS: dict[str, tuple[str, list[tuple[str, str]]]] = {
 PUZZLE = [("puzzle_goexplore_base", "Go-Explore"),
           ("puzzle_goexplore_layers", "+ layer novelty"),
           ("puzzle_goexplore_ppo", "+ PPO explorer"),
-          ("puzzle_goexplore_ppo_half", "+ PPO on half the restarts")]
+          ("puzzle_goexplore_ppo_half", "+ PPO on half the restarts"),
+          ("puzzle_goexplore_ppo_retrained", "+ retrained PPO explorer (D63)"),
+          ("puzzle_goexplore_ppo_retrained_half", "+ retrained PPO on half the restarts (D63)")]
 PUZZLE_BUGS = [("puzzle_bugs_random", "T1 Random"),  # the baseline
                ("puzzle_bugs_scripted", "T2 Scripted"),
                ("puzzle_bugs_goexplore", "T4 Go-Explore + patience"),

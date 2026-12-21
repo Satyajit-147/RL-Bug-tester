@@ -146,6 +146,12 @@ per run equal, ~15), and opens a door in 6% of runs against 51%. Go-Explore need
 restarts that spread out and doors that open. A frozen agent cannot add skills it does
 not have; Option B (training PPO from archive restarts) is what would.
 
+**Rerun with the retrained agent (D63)**, against plain Go-Explore at 10 seeds (63.6%):
+alone **48.7%** (worse on 17 of 18 maps, p < 0.001), half the restarts 61.8% (worse on 13
+of 18, p = 0.10). One of the two retrained agents now presses switches (a door opened in
+36% of runs, 3% before), but both still add fewer new cells per run than random play. The
+negative result holds.
+
 ### Why M7 failed (D44, D45)
 
 - First run: the novelty bonus was 20-100× the task reward, so the agent ignored keys and
@@ -279,7 +285,6 @@ exit works, but whether that report was real was not checked.
 | More seeds for Option A (D59) | 2 seeds (one per trained agent); the other puzzle-map testers have 10 (D61, D63) |
 | **PPO in the demo app** | CPU PyTorch locally + a checkpoint from the Kaggle outputs |
 | Higher recall from PPO | research: the agent must reach more of each level |
-| Rerun Option A (D59) and `check_explorer.py` with the retrained T3b agent (D63) | running on Kaggle (`rl-qa-tester-d59-retrained-{full,half}`) |
 | **Learned Fixer** (F2-F6 in [FIXER_PLAN.md](FIXER_PLAN.md)) | the loop runs with a non-learned Fixer; an LLM Fixer (Qwen + GRPO, rewarded by QA's re-test) and the Planter that makes the loop co-evolve are designed, not built |
 | **LLM co-evolution, full run** (repo `Sanjayazhagan/game-qa-coevolution`) | Phase 2 trained twice: the GRPO planner barely beats untrained Qwen (scale run: 69% vs 63% of the oracle on training levels, 63% vs 76% on unseen ones). Phase 3 co-evolution ran once as a 1-round check (Mistake Book 3, QA findings 0); the 8-round run crashed on a checkpoint bug, since fixed, and was not rerun (~3.5 GPU hours) |
 
